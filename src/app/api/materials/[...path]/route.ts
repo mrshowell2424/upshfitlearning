@@ -38,7 +38,10 @@ export const dynamic = "force-dynamic";
  * this decodes them back. Keep this in step with BINARY in
  * scripts/seed-reading-materials.ts.
  */
-const BINARY_TYPES = new Set(["application/pdf"]);
+const BINARY_TYPES = new Set([
+  "application/pdf",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+]);
 
 /** base64 text back to the bytes it stands for. */
 function decodeBase64(text: string): ArrayBuffer {

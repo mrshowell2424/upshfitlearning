@@ -293,9 +293,9 @@
      "day": 3,
      "wrf": [
       "camera",
-      "paper",
+      "answer",
       "standing",
-      "teacher",
+      "underneath",
       "practice",
       "carrying"
      ],
@@ -309,9 +309,9 @@
     {
      "day": 4,
      "wrf": [
-      "underneath",
+      "easy",
       "eating",
-      "answer",
+      "paper",
       "meaning",
       "carry",
       "cocoa"
@@ -329,7 +329,7 @@
       "always",
       "around",
       "rather",
-      "heater",
+      "teacher",
       "waiting",
       "idea"
      ],
@@ -756,6 +756,11 @@
     ],
     "syll": [
      [
+      "outside",
+      "out",
+      "side"
+     ],
+     [
       "person",
       "per",
       "son"
@@ -769,11 +774,6 @@
       "anything",
       "any",
       "thing"
-     ],
-     [
-      "outside",
-      "out",
-      "side"
      ]
     ]
    },
@@ -916,11 +916,11 @@
      "day": 2,
      "wrf": [
       "table",
-      "together",
+      "number",
       "cannot",
       "meaning",
       "until",
-      "beside"
+      "outside"
      ],
      "nwf": [
       "befole",
@@ -951,9 +951,9 @@
      "wrf": [
       "very",
       "better",
-      "into",
+      "between",
       "around",
-      "another",
+      "story",
       "water"
      ],
      "nwf": [
@@ -967,9 +967,9 @@
      "day": 5,
      "wrf": [
       "after",
-      "whether",
+      "sentence",
       "spiral",
-      "story",
+      "explain",
       "oven",
       "instead"
      ],
@@ -1540,8 +1540,8 @@
      "wrf": [
       "instead",
       "everything",
-      "used",
-      "between",
+      "vocabulary",
+      "into",
       "also",
       "behind"
      ],
@@ -1591,7 +1591,7 @@
      "wrf": [
       "under",
       "figure",
-      "another",
+      "story",
       "better",
       "open",
       "question"
@@ -1609,7 +1609,7 @@
       "cannot",
       "lower",
       "until",
-      "paper",
+      "answer",
       "meaning",
       "every"
      ],
@@ -3417,7 +3417,7 @@
      "day": 3,
      "wrf": [
       "anything",
-      "shipped",
+      "whisker",
       "sandwich",
       "lighthouse",
       "shavings",
@@ -3434,7 +3434,7 @@
      "day": 4,
      "wrf": [
       "themselves",
-      "cherry",
+      "childish",
       "washed",
       "shipment",
       "breathing",
@@ -3885,11 +3885,6 @@
       "box"
      ],
      [
-      "outside",
-      "out",
-      "side"
-     ],
-     [
       "person",
       "per",
       "son"
@@ -3903,6 +3898,11 @@
       "quarterback",
       "quarter",
       "back"
+     ],
+     [
+      "outside",
+      "out",
+      "side"
      ]
     ]
    },
@@ -5170,9 +5170,14 @@
     ],
     "syll": [
      [
-      "daytime",
-      "day",
-      "time"
+      "anything",
+      "any",
+      "thing"
+     ],
+     [
+      "lighthouse",
+      "light",
+      "house"
      ],
      [
       "countryside",
@@ -5180,19 +5185,14 @@
       "side"
      ],
      [
-      "undermine",
-      "under",
-      "mine"
+      "daytime",
+      "day",
+      "time"
      ],
      [
       "underside",
       "under",
       "side"
-     ],
-     [
-      "lighthouse",
-      "light",
-      "house"
      ]
     ]
    },
@@ -5317,12 +5317,12 @@
     {
      "day": 1,
      "wrf": [
+      "nickname",
       "inside",
-      "pancake",
-      "unlikely",
-      "tuned",
-      "wishbone",
-      "wartime"
+      "mountainside",
+      "unlike",
+      "sided",
+      "template"
      ],
      "nwf": [
       "oupside",
@@ -5334,12 +5334,12 @@
     {
      "day": 2,
      "wrf": [
-      "misuse",
-      "appellate",
-      "keynote",
-      "underside",
-      "bedtime",
-      "sides"
+      "likely",
+      "unused",
+      "hoped",
+      "whites",
+      "roadside",
+      "timed"
      ],
      "nwf": [
       "sumshine",
@@ -5351,12 +5351,12 @@
     {
      "day": 3,
      "wrf": [
-      "bedside",
+      "jawbone",
+      "underside",
       "unshaded",
-      "confused",
-      "pastime",
-      "sided",
-      "shaded"
+      "tuned",
+      "fused",
+      "hillside"
      ],
      "nwf": [
       "snaller",
@@ -5368,12 +5368,12 @@
     {
      "day": 4,
      "wrf": [
-      "undermine",
-      "boned",
       "daytime",
-      "mines",
-      "timely",
-      "template"
+      "bedside",
+      "inflate",
+      "refuse",
+      "subside",
+      "ropes"
      ],
      "nwf": [
       "smowball",
@@ -5385,12 +5385,12 @@
     {
      "day": 5,
      "wrf": [
-      "unmake",
       "sunshine",
-      "noted",
-      "translate",
-      "determined",
-      "whites"
+      "wishbone",
+      "boned",
+      "unlikely",
+      "sides",
+      "pancake"
      ],
      "nwf": [
       "quarity",
@@ -5815,29 +5815,29 @@
     ],
     "syll": [
      [
-      "alongside",
-      "along",
+      "mountainside",
+      "mountain",
       "side"
      ],
      [
-      "daytime",
-      "day",
-      "time"
+      "roadside",
+      "road",
+      "side"
      ],
      [
-      "cupcake",
-      "cup",
+      "streetcar",
+      "street",
+      "car"
+     ],
+     [
+      "outside",
+      "out",
+      "side"
+     ],
+     [
+      "pancake",
+      "pan",
       "cake"
-     ],
-     [
-      "bedtime",
-      "bed",
-      "time"
-     ],
-     [
-      "footnote",
-      "foot",
-      "note"
      ]
     ]
    },
@@ -6460,28 +6460,28 @@
     ],
     "syll": [
      [
-      "override",
+      "overall",
       "over",
-      "ride"
-     ],
-     [
-      "downhill",
-      "down",
-      "hill"
-     ],
-     [
-      "daytime",
-      "day",
-      "time"
-     ],
-     [
-      "alongside",
-      "along",
-      "side"
+      "all"
      ],
      [
       "countryside",
       "country",
+      "side"
+     ],
+     [
+      "classroom",
+      "class",
+      "room"
+     ],
+     [
+      "underside",
+      "under",
+      "side"
+     ],
+     [
+      "roadside",
+      "road",
       "side"
      ]
     ]
@@ -7109,24 +7109,24 @@
       "box"
      ],
      [
-      "bedside",
-      "bed",
+      "snowball",
+      "snow",
+      "ball"
+     ],
+     [
+      "alongside",
+      "along",
       "side"
      ],
      [
-      "outside",
-      "out",
-      "side"
+      "downhill",
+      "down",
+      "hill"
      ],
      [
-      "countryside",
-      "country",
-      "side"
-     ],
-     [
-      "undermine",
-      "under",
-      "mine"
+      "something",
+      "some",
+      "thing"
      ]
     ]
    },
@@ -7749,14 +7749,14 @@
     ],
     "syll": [
      [
-      "sideways",
-      "side",
-      "ways"
+      "footnote",
+      "foot",
+      "note"
      ],
      [
-      "daytime",
-      "day",
-      "time"
+      "quarterback",
+      "quarter",
+      "back"
      ],
      [
       "classroom",
@@ -7764,14 +7764,14 @@
       "room"
      ],
      [
-      "hillside",
-      "hill",
+      "mountainside",
+      "mountain",
       "side"
      ],
      [
-      "backbone",
-      "back",
-      "bone"
+      "sideways",
+      "side",
+      "ways"
      ]
     ]
    },
@@ -7915,9 +7915,9 @@
      "wrf": [
       "anything",
       "behind",
-      "reading",
+      "away",
       "question",
-      "used",
+      "vocabulary",
       "usually"
      ],
      "nwf": [
@@ -7947,12 +7947,12 @@
     {
      "day": 4,
      "wrf": [
-      "outside",
+      "beside",
       "nothing",
       "often",
       "spiral",
       "before",
-      "together"
+      "number"
      ],
      "nwf": [
       "carves",
@@ -7964,12 +7964,12 @@
     {
      "day": 5,
      "wrf": [
-      "paper",
+      "answer",
       "window",
       "building",
       "different",
       "morning",
-      "away"
+      "whether"
      ],
      "nwf": [
       "stlategy",
@@ -8394,9 +8394,19 @@
     ],
     "syll": [
      [
-      "streetcar",
-      "street",
-      "car"
+      "footnote",
+      "foot",
+      "note"
+     ],
+     [
+      "mailbox",
+      "mail",
+      "box"
+     ],
+     [
+      "keynote",
+      "key",
+      "note"
      ],
      [
       "downhill",
@@ -8404,19 +8414,9 @@
       "hill"
      ],
      [
-      "classroom",
-      "class",
-      "room"
-     ],
-     [
-      "roadside",
-      "road",
+      "outside",
+      "out",
       "side"
-     ],
-     [
-      "mailbox",
-      "mail",
-      "box"
      ]
     ]
    },
@@ -8580,7 +8580,7 @@
       "explain",
       "better",
       "very",
-      "outside"
+      "beside"
      ],
      "nwf": [
       "spales",
@@ -8593,7 +8593,7 @@
      "day": 4,
      "wrf": [
       "table",
-      "beside",
+      "outside",
       "instead",
       "picture",
       "everything",
@@ -9044,24 +9044,24 @@
       "side"
      ],
      [
-      "backbone",
-      "back",
-      "bone"
-     ],
-     [
-      "snowball",
-      "snow",
-      "ball"
-     ],
-     [
-      "bedside",
-      "bed",
+      "underside",
+      "under",
       "side"
      ],
      [
-      "lighthouse",
-      "light",
-      "house"
+      "upstairs",
+      "up",
+      "stairs"
+     ],
+     [
+      "keynote",
+      "key",
+      "note"
+     ],
+     [
+      "backbone",
+      "back",
+      "bone"
      ]
     ]
    },
@@ -9684,28 +9684,28 @@
     ],
     "syll": [
      [
+      "bedtime",
+      "bed",
+      "time"
+     ],
+     [
       "keynote",
       "key",
       "note"
      ],
      [
-      "footnote",
-      "foot",
-      "note"
+      "lighthouse",
+      "light",
+      "house"
      ],
      [
-      "countryside",
-      "country",
-      "side"
+      "wartime",
+      "war",
+      "time"
      ],
      [
-      "overall",
-      "over",
-      "all"
-     ],
-     [
-      "alongside",
-      "along",
+      "upside",
+      "up",
       "side"
      ]
     ]
@@ -10329,19 +10329,14 @@
     ],
     "syll": [
      [
-      "quarterback",
-      "quarter",
-      "back"
+      "uphill",
+      "up",
+      "hill"
      ],
      [
-      "streetcar",
-      "street",
-      "car"
-     ],
-     [
-      "hillside",
-      "hill",
-      "side"
+      "pancake",
+      "pan",
+      "cake"
      ],
      [
       "undermine",
@@ -10349,9 +10344,14 @@
       "mine"
      ],
      [
-      "sideways",
-      "side",
-      "ways"
+      "backbone",
+      "back",
+      "bone"
+     ],
+     [
+      "mountainside",
+      "mountain",
+      "side"
      ]
     ]
    },
@@ -10974,28 +10974,28 @@
     ],
     "syll": [
      [
+      "mailbox",
+      "mail",
+      "box"
+     ],
+     [
+      "keynote",
+      "key",
+      "note"
+     ],
+     [
       "cupcake",
       "cup",
       "cake"
      ],
      [
-      "wartime",
-      "war",
-      "time"
+      "backbone",
+      "back",
+      "bone"
      ],
      [
       "underside",
       "under",
-      "side"
-     ],
-     [
-      "outdoors",
-      "out",
-      "doors"
-     ],
-     [
-      "bedside",
-      "bed",
       "side"
      ]
     ]
@@ -11619,29 +11619,29 @@
     ],
     "syll": [
      [
-      "horseback",
-      "horse",
-      "back"
+      "footnote",
+      "foot",
+      "note"
      ],
      [
-      "downhill",
-      "down",
-      "hill"
+      "undermine",
+      "under",
+      "mine"
      ],
      [
-      "upstairs",
-      "up",
-      "stairs"
+      "snowball",
+      "snow",
+      "ball"
      ],
      [
-      "lighthouse",
-      "light",
-      "house"
-     ],
-     [
-      "hillside",
-      "hill",
+      "countryside",
+      "country",
       "side"
+     ],
+     [
+      "uphill",
+      "up",
+      "hill"
      ]
     ]
    },
@@ -11784,9 +11784,9 @@
      "day": 2,
      "wrf": [
       "argue",
-      "marked",
+      "historical",
       "order",
-      "arrow",
+      "dictionary",
       "scary",
       "author"
      ],
@@ -11804,8 +11804,8 @@
       "glossary",
       "warning",
       "ordinary",
-      "comparison",
-      "apart"
+      "apart",
+      "article"
      ],
      "nwf": [
       "clacking",
@@ -11835,7 +11835,7 @@
      "day": 5,
      "wrf": [
       "awareness",
-      "historical",
+      "marked",
       "harder",
       "narrow",
       "carried",
@@ -12264,9 +12264,14 @@
     ],
     "syll": [
      [
-      "anyway",
-      "any",
-      "way"
+      "pancake",
+      "pan",
+      "cake"
+     ],
+     [
+      "alongside",
+      "along",
+      "side"
      ],
      [
       "footnote",
@@ -12274,19 +12279,14 @@
       "note"
      ],
      [
-      "outside",
-      "out",
-      "side"
+      "snowball",
+      "snow",
+      "ball"
      ],
      [
-      "upstairs",
-      "up",
-      "stairs"
-     ],
-     [
-      "downhill",
-      "down",
-      "hill"
+      "daytime",
+      "day",
+      "time"
      ]
     ]
    },
@@ -12820,29 +12820,29 @@
     ],
     "syll": [
      [
-      "outdoors",
+      "driveway",
+      "drive",
+      "way"
+     ],
+     [
+      "undermine",
+      "under",
+      "mine"
+     ],
+     [
+      "outside",
       "out",
-      "doors"
+      "side"
      ],
      [
-      "streetcar",
-      "street",
-      "car"
+      "underside",
+      "under",
+      "side"
      ],
      [
-      "override",
-      "over",
-      "ride"
-     ],
-     [
-      "something",
-      "some",
-      "thing"
-     ],
-     [
-      "anything",
-      "any",
-      "thing"
+      "haircut",
+      "hair",
+      "cut"
      ]
     ]
    },
@@ -13465,6 +13465,16 @@
     ],
     "syll": [
      [
+      "overall",
+      "over",
+      "all"
+     ],
+     [
+      "roadside",
+      "road",
+      "side"
+     ],
+     [
       "anyway",
       "any",
       "way"
@@ -13478,16 +13488,6 @@
       "highway",
       "high",
       "way"
-     ],
-     [
-      "horseback",
-      "horse",
-      "back"
-     ],
-     [
-      "daytime",
-      "day",
-      "time"
      ]
     ]
    },
@@ -13651,7 +13651,7 @@
       "easiest",
       "repeat",
       "nearest",
-      "heater"
+      "teacher"
      ],
      "nwf": [
       "hairput",
@@ -14110,29 +14110,29 @@
     ],
     "syll": [
      [
-      "snowball",
-      "snow",
-      "ball"
+      "anyway",
+      "any",
+      "way"
+     ],
+     [
+      "pancake",
+      "pan",
+      "cake"
+     ],
+     [
+      "wishbone",
+      "wish",
+      "bone"
+     ],
+     [
+      "outside",
+      "out",
+      "side"
      ],
      [
       "rainstorm",
       "rain",
       "storm"
-     ],
-     [
-      "lighthouse",
-      "light",
-      "house"
-     ],
-     [
-      "upside",
-      "up",
-      "side"
-     ],
-     [
-      "railroad",
-      "rail",
-      "road"
      ]
     ]
    },
@@ -14755,29 +14755,29 @@
     ],
     "syll": [
      [
+      "snowball",
+      "snow",
+      "ball"
+     ],
+     [
+      "quarterback",
+      "quarter",
+      "back"
+     ],
+     [
+      "weekday",
+      "week",
+      "day"
+     ],
+     [
+      "underside",
+      "under",
+      "side"
+     ],
+     [
       "hallway",
       "hall",
       "way"
-     ],
-     [
-      "overload",
-      "over",
-      "load"
-     ],
-     [
-      "bedrock",
-      "bed",
-      "rock"
-     ],
-     [
-      "mankind",
-      "man",
-      "kind"
-     ],
-     [
-      "anything",
-      "any",
-      "thing"
      ]
     ]
    },
@@ -14904,10 +14904,10 @@
      "wrf": [
       "defrost",
       "older",
-      "withhold",
+      "milder",
       "payroll",
       "booster",
-      "solder"
+      "builder"
      ],
      "nwf": [
       "childlen",
@@ -14941,7 +14941,7 @@
       "frosting",
       "controller",
       "remind",
-      "scaffold"
+      "withhold"
      ],
      "nwf": [
       "tonorrow",
@@ -14953,7 +14953,7 @@
     {
      "day": 4,
      "wrf": [
-      "utmost",
+      "scaffold",
       "posted",
       "enrolled",
       "unfolded",
@@ -14973,7 +14973,7 @@
       "rolled",
       "polling",
       "remainder",
-      "milder",
+      "revolt",
       "mildly",
       "holding"
      ],
@@ -15400,29 +15400,29 @@
     ],
     "syll": [
      [
+      "downhill",
+      "down",
+      "hill"
+     ],
+     [
+      "backbone",
+      "back",
+      "bone"
+     ],
+     [
       "outweigh",
       "out",
       "weigh"
      ],
      [
-      "snowball",
-      "snow",
-      "ball"
+      "anything",
+      "any",
+      "thing"
      ],
      [
-      "overload",
-      "over",
-      "load"
-     ],
-     [
-      "bedside",
-      "bed",
-      "side"
-     ],
-     [
-      "person",
-      "per",
-      "son"
+      "nearby",
+      "near",
+      "by"
      ]
     ]
    },
@@ -16050,24 +16050,24 @@
       "car"
      ],
      [
-      "footnote",
-      "foot",
-      "note"
+      "afternoon",
+      "after",
+      "noon"
      ],
      [
-      "backbone",
-      "back",
-      "bone"
+      "setback",
+      "set",
+      "back"
+     ],
+     [
+      "horseback",
+      "horse",
+      "back"
      ],
      [
       "backtrack",
       "back",
       "track"
-     ],
-     [
-      "rainstorm",
-      "rain",
-      "storm"
      ]
     ]
    },
@@ -16690,19 +16690,14 @@
     ],
     "syll": [
      [
-      "snowball",
-      "snow",
-      "ball"
+      "daylight",
+      "day",
+      "light"
      ],
      [
-      "outdoors",
-      "out",
-      "doors"
-     ],
-     [
-      "override",
-      "over",
-      "ride"
+      "mountainside",
+      "mountain",
+      "side"
      ],
      [
       "lifeboat",
@@ -16710,9 +16705,14 @@
       "boat"
      ],
      [
-      "overload",
-      "over",
-      "load"
+      "roadway",
+      "road",
+      "way"
+     ],
+     [
+      "wildcat",
+      "wild",
+      "cat"
      ]
     ]
    },
@@ -16907,7 +16907,7 @@
      "wrf": [
       "regular",
       "barely",
-      "difference",
+      "children",
       "reading",
       "reaching",
       "breathing"
@@ -17335,29 +17335,29 @@
     ],
     "syll": [
      [
-      "weekday",
-      "week",
-      "day"
+      "countryside",
+      "country",
+      "side"
      ],
      [
-      "setback",
-      "set",
-      "back"
+      "rainstorm",
+      "rain",
+      "storm"
      ],
      [
-      "throughout",
-      "through",
-      "out"
+      "cupcake",
+      "cup",
+      "cake"
      ],
      [
-      "undermine",
-      "under",
-      "mine"
+      "gateway",
+      "gate",
+      "way"
      ],
      [
-      "watertight",
-      "water",
-      "tight"
+      "cutaway",
+      "cut",
+      "away"
      ]
     ]
    },
@@ -17894,29 +17894,29 @@
     ],
     "syll": [
      [
-      "oversight",
-      "over",
-      "sight"
-     ],
-     [
       "gateway",
       "gate",
       "way"
      ],
      [
-      "roadway",
-      "road",
+      "mountainside",
+      "mountain",
+      "side"
+     ],
+     [
+      "anyway",
+      "any",
       "way"
      ],
      [
-      "halfway",
-      "half",
-      "way"
+      "outright",
+      "out",
+      "right"
      ],
      [
-      "afternoon",
-      "after",
-      "noon"
+      "broadcast",
+      "broad",
+      "cast"
      ]
     ]
    },
@@ -18537,29 +18537,29 @@
     ],
     "syll": [
      [
+      "underground",
+      "under",
+      "ground"
+     ],
+     [
       "watertight",
       "water",
       "tight"
      ],
      [
-      "uphold",
-      "up",
+      "cutaway",
+      "cut",
+      "away"
+     ],
+     [
+      "household",
+      "house",
       "hold"
      ],
      [
-      "upstairs",
-      "up",
-      "stairs"
-     ],
-     [
-      "overload",
-      "over",
-      "load"
-     ],
-     [
-      "fortnight",
-      "fort",
-      "night"
+      "wildcat",
+      "wild",
+      "cat"
      ]
     ]
    },
@@ -19181,29 +19181,29 @@
     ],
     "syll": [
      [
-      "quarterback",
-      "quarter",
-      "back"
+      "shipbuilding",
+      "ship",
+      "building"
      ],
      [
-      "oversight",
+      "hillside",
+      "hill",
+      "side"
+     ],
+     [
+      "overall",
       "over",
-      "sight"
+      "all"
      ],
      [
-      "underside",
-      "under",
+      "bedside",
+      "bed",
       "side"
      ],
      [
-      "keynote",
-      "key",
-      "note"
-     ],
-     [
-      "alongside",
-      "along",
-      "side"
+      "postmark",
+      "post",
+      "mark"
      ]
     ]
    },
@@ -19831,19 +19831,19 @@
       "bone"
      ],
      [
-      "oversight",
-      "over",
-      "sight"
+      "anyway",
+      "any",
+      "way"
+     ],
+     [
+      "feedback",
+      "feed",
+      "back"
      ],
      [
       "wildcat",
       "wild",
       "cat"
-     ],
-     [
-      "alongside",
-      "along",
-      "side"
      ],
      [
       "throughout",
@@ -19994,7 +19994,7 @@
       "tipped",
       "slippery",
       "little",
-      "sitting",
+      "really",
       "connection"
      ],
      "nwf": [
@@ -20011,7 +20011,7 @@
       "crossing",
       "attention",
       "messy",
-      "arrow",
+      "spelling",
       "filling"
      ],
      "nwf": [
@@ -20468,29 +20468,29 @@
     ],
     "syll": [
      [
-      "oversight",
-      "over",
-      "sight"
-     ],
-     [
-      "mountainside",
-      "mountain",
+      "bedside",
+      "bed",
       "side"
      ],
      [
-      "setback",
-      "set",
-      "back"
+      "underground",
+      "under",
+      "ground"
      ],
      [
-      "outweigh",
-      "out",
-      "weigh"
+      "driveway",
+      "drive",
+      "way"
      ],
      [
-      "backtrack",
-      "back",
-      "track"
+      "classroom",
+      "class",
+      "room"
+     ],
+     [
+      "halfway",
+      "half",
+      "way"
      ]
     ]
    },
@@ -20618,7 +20618,7 @@
       "vocabulary",
       "crossing",
       "growing",
-      "reading",
+      "sentence",
       "across",
       "second"
      ],
@@ -20635,7 +20635,7 @@
       "cover",
       "baking",
       "knowing",
-      "locked",
+      "recess",
       "cocoa",
       "covered"
      ],
@@ -20667,7 +20667,7 @@
      "day": 4,
      "wrf": [
       "nothing",
-      "difference",
+      "children",
       "carry",
       "paragraph",
       "freezing",
@@ -20688,7 +20688,7 @@
       "finger",
       "icing",
       "garden",
-      "recess"
+      "bigger"
      ],
      "nwf": [
       "mispook",
@@ -21113,14 +21113,14 @@
     ],
     "syll": [
      [
-      "sideways",
-      "side",
-      "ways"
+      "shipbuilding",
+      "ship",
+      "building"
      ],
      [
-      "pancake",
-      "pan",
-      "cake"
+      "wildcat",
+      "wild",
+      "cat"
      ],
      [
       "fortnight",
@@ -21128,13 +21128,13 @@
       "night"
      ],
      [
-      "gateway",
-      "gate",
-      "way"
+      "lifeboat",
+      "life",
+      "boat"
      ],
      [
-      "outside",
-      "out",
+      "alongside",
+      "along",
       "side"
      ]
     ]
@@ -21758,29 +21758,29 @@
     ],
     "syll": [
      [
-      "alongside",
-      "along",
+      "hallway",
+      "hall",
+      "way"
+     ],
+     [
+      "bedrock",
+      "bed",
+      "rock"
+     ],
+     [
+      "keynote",
+      "key",
+      "note"
+     ],
+     [
+      "pathway",
+      "path",
+      "way"
+     ],
+     [
+      "countryside",
+      "country",
       "side"
-     ],
-     [
-      "nearby",
-      "near",
-      "by"
-     ],
-     [
-      "postmark",
-      "post",
-      "mark"
-     ],
-     [
-      "setback",
-      "set",
-      "back"
-     ],
-     [
-      "override",
-      "over",
-      "ride"
      ]
     ]
    },
@@ -22313,29 +22313,29 @@
     ],
     "syll": [
      [
-      "hillside",
-      "hill",
-      "side"
-     ],
-     [
-      "feedback",
-      "feed",
-      "back"
-     ],
-     [
-      "cupcake",
-      "cup",
-      "cake"
-     ],
-     [
-      "somehow",
-      "some",
-      "how"
+      "pathway",
+      "path",
+      "way"
      ],
      [
       "hallway",
       "hall",
       "way"
+     ],
+     [
+      "person",
+      "per",
+      "son"
+     ],
+     [
+      "wildlife",
+      "wild",
+      "life"
+     ],
+     [
+      "understood",
+      "under",
+      "stood"
      ]
     ]
    },
@@ -22958,14 +22958,14 @@
     ],
     "syll": [
      [
-      "railroad",
-      "rail",
-      "road"
+      "overload",
+      "over",
+      "load"
      ],
      [
-      "underground",
-      "under",
-      "ground"
+      "cutaway",
+      "cut",
+      "away"
      ],
      [
       "watertight",
@@ -22973,14 +22973,14 @@
       "tight"
      ],
      [
-      "sawdust",
-      "saw",
-      "dust"
+      "wildlife",
+      "wild",
+      "life"
      ],
      [
-      "shipbuilding",
-      "ship",
-      "building"
+      "horseback",
+      "horse",
+      "back"
      ]
     ]
    },
@@ -23517,23 +23517,23 @@
     ],
     "syll": [
      [
-      "daytime",
-      "day",
-      "time"
+      "undermine",
+      "under",
+      "mine"
      ],
      [
-      "nearby",
-      "near",
-      "by"
+      "wishbone",
+      "wish",
+      "bone"
      ],
      [
-      "postdate",
-      "post",
-      "date"
+      "sideways",
+      "side",
+      "ways"
      ],
      [
-      "roadside",
-      "road",
+      "hillside",
+      "hill",
       "side"
      ],
      [
@@ -24076,19 +24076,14 @@
     ],
     "syll": [
      [
-      "payroll",
-      "pay",
-      "roll"
+      "countryside",
+      "country",
+      "side"
      ],
      [
-      "copyright",
-      "copy",
-      "right"
-     ],
-     [
-      "gateway",
-      "gate",
-      "way"
+      "backtrack",
+      "back",
+      "track"
      ],
      [
       "setback",
@@ -24096,9 +24091,14 @@
       "back"
      ],
      [
-      "undermine",
-      "under",
-      "mine"
+      "cupcake",
+      "cup",
+      "cake"
+     ],
+     [
+      "mankind",
+      "man",
+      "kind"
      ]
     ]
    },
@@ -24635,9 +24635,19 @@
     ],
     "syll": [
      [
-      "sawmill",
-      "saw",
-      "mill"
+      "rainstorm",
+      "rain",
+      "storm"
+     ],
+     [
+      "upload",
+      "up",
+      "load"
+     ],
+     [
+      "uphill",
+      "up",
+      "hill"
      ],
      [
       "payroll",
@@ -24645,19 +24655,9 @@
       "roll"
      ],
      [
-      "sidetrack",
-      "side",
-      "track"
-     ],
-     [
-      "bedside",
-      "bed",
-      "side"
-     ],
-     [
-      "backbone",
-      "back",
-      "bone"
+      "understood",
+      "under",
+      "stood"
      ]
     ]
    },
@@ -25193,9 +25193,14 @@
     ],
     "syll": [
      [
-      "mailbox",
-      "mail",
-      "box"
+      "backtrack",
+      "back",
+      "track"
+     ],
+     [
+      "uphill",
+      "up",
+      "hill"
      ],
      [
       "horseback",
@@ -25203,19 +25208,14 @@
       "back"
      ],
      [
-      "something",
-      "some",
-      "thing"
+      "broadcast",
+      "broad",
+      "cast"
      ],
      [
-      "anything",
-      "any",
-      "thing"
-     ],
-     [
-      "household",
-      "house",
-      "hold"
+      "midnight",
+      "mid",
+      "night"
      ]
     ]
    },
@@ -25838,29 +25838,29 @@
     ],
     "syll": [
      [
-      "afternoon",
-      "after",
-      "noon"
+      "overall",
+      "over",
+      "all"
      ],
      [
-      "sawmill",
-      "saw",
-      "mill"
+      "cardboard",
+      "card",
+      "board"
      ],
      [
-      "landholding",
-      "land",
-      "holding"
+      "downhill",
+      "down",
+      "hill"
      ],
      [
-      "broadcast",
-      "broad",
-      "cast"
+      "weekday",
+      "week",
+      "day"
      ],
      [
-      "watertight",
-      "water",
-      "tight"
+      "postwar",
+      "post",
+      "war"
      ]
     ]
    },
@@ -26396,29 +26396,29 @@
     ],
     "syll": [
      [
-      "underground",
-      "under",
-      "ground"
-     ],
-     [
-      "backboard",
-      "back",
-      "board"
-     ],
-     [
-      "outside",
-      "out",
-      "side"
-     ],
-     [
-      "overview",
-      "over",
-      "view"
-     ],
-     [
       "driveway",
       "drive",
       "way"
+     ],
+     [
+      "streetcar",
+      "street",
+      "car"
+     ],
+     [
+      "classroom",
+      "class",
+      "room"
+     ],
+     [
+      "nearby",
+      "near",
+      "by"
+     ],
+     [
+      "downhill",
+      "down",
+      "hill"
      ]
     ]
    },
@@ -26953,29 +26953,29 @@
     ],
     "syll": [
      [
-      "shipbuilding",
-      "ship",
-      "building"
+      "setback",
+      "set",
+      "back"
      ],
      [
-      "hillside",
-      "hill",
-      "side"
+      "starlight",
+      "star",
+      "light"
      ],
      [
-      "sawdust",
-      "saw",
-      "dust"
+      "overview",
+      "over",
+      "view"
      ],
      [
-      "payroll",
-      "pay",
-      "roll"
+      "footnote",
+      "foot",
+      "note"
      ],
      [
-      "nearby",
-      "near",
-      "by"
+      "downhill",
+      "down",
+      "hill"
      ]
     ]
    },
@@ -27510,29 +27510,29 @@
     ],
     "syll": [
      [
-      "haircut",
-      "hair",
-      "cut"
+      "pathway",
+      "path",
+      "way"
      ],
      [
-      "underside",
-      "under",
-      "side"
+      "daytime",
+      "day",
+      "time"
      ],
      [
-      "outright",
+      "overload",
+      "over",
+      "load"
+     ],
+     [
+      "outweigh",
       "out",
-      "right"
+      "weigh"
      ],
      [
-      "countryside",
-      "country",
-      "side"
-     ],
-     [
-      "sawdust",
-      "saw",
-      "dust"
+      "watertight",
+      "water",
+      "tight"
      ]
     ]
    },
@@ -27658,9 +27658,9 @@
      "day": 1,
      "wrf": [
       "different",
-      "children",
+      "difference",
       "everything",
-      "story",
+      "explain",
       "writing",
       "living"
      ],
@@ -27708,7 +27708,7 @@
     {
      "day": 4,
      "wrf": [
-      "sitting",
+      "really",
       "holding",
       "anything",
       "summarize",
@@ -27727,7 +27727,7 @@
      "wrf": [
       "usually",
       "vinegar",
-      "away",
+      "reading",
       "minute",
       "working",
       "without"
@@ -28155,9 +28155,9 @@
     ],
     "syll": [
      [
-      "horseback",
-      "horse",
-      "back"
+      "daytime",
+      "day",
+      "time"
      ],
      [
       "uphold",
@@ -28165,19 +28165,19 @@
       "hold"
      ],
      [
-      "overnight",
-      "over",
-      "night"
+      "roadway",
+      "road",
+      "way"
      ],
      [
-      "cutaway",
-      "cut",
-      "away"
+      "sidetrack",
+      "side",
+      "track"
      ],
      [
-      "nearby",
-      "near",
-      "by"
+      "household",
+      "house",
+      "hold"
      ]
     ]
    },
@@ -28713,29 +28713,29 @@
     ],
     "syll": [
      [
-      "sidetrack",
-      "side",
-      "track"
+      "postwar",
+      "post",
+      "war"
      ],
      [
-      "outweigh",
-      "out",
-      "weigh"
+      "railroad",
+      "rail",
+      "road"
      ],
      [
-      "feedback",
-      "feed",
-      "back"
+      "driveway",
+      "drive",
+      "way"
      ],
      [
-      "upload",
-      "up",
-      "load"
+      "midnight",
+      "mid",
+      "night"
      ],
      [
-      "wishbone",
-      "wish",
-      "bone"
+      "daytime",
+      "day",
+      "time"
      ]
     ]
    },
@@ -28864,7 +28864,7 @@
       "fixable",
       "simple",
       "possible",
-      "syllable",
+      "muscle",
       "doubled"
      ],
      "nwf": [
@@ -28915,7 +28915,7 @@
       "startle",
       "responsible",
       "valuable",
-      "muscle",
+      "syllable",
       "defensible"
      ],
      "nwf": [
@@ -29358,19 +29358,14 @@
     ],
     "syll": [
      [
-      "highway",
-      "high",
+      "mankind",
+      "man",
+      "kind"
+     ],
+     [
+      "pathway",
+      "path",
       "way"
-     ],
-     [
-      "cardboard",
-      "card",
-      "board"
-     ],
-     [
-      "outside",
-      "out",
-      "side"
      ],
      [
       "uphold",
@@ -29378,9 +29373,14 @@
       "hold"
      ],
      [
-      "bedtime",
-      "bed",
-      "time"
+      "weekday",
+      "week",
+      "day"
+     ],
+     [
+      "footnote",
+      "foot",
+      "note"
      ]
     ]
    },
@@ -29917,9 +29917,9 @@
     ],
     "syll": [
      [
-      "override",
-      "over",
-      "ride"
+      "bedtime",
+      "bed",
+      "time"
      ],
      [
       "mountainside",
@@ -29927,19 +29927,19 @@
       "side"
      ],
      [
+      "quarterback",
+      "quarter",
+      "back"
+     ],
+     [
+      "overview",
+      "over",
+      "view"
+     ],
+     [
       "rainstorm",
       "rain",
       "storm"
-     ],
-     [
-      "overload",
-      "over",
-      "load"
-     ],
-     [
-      "daytime",
-      "day",
-      "time"
      ]
     ]
    },
@@ -30561,29 +30561,29 @@
     ],
     "syll": [
      [
-      "throughout",
-      "through",
-      "out"
+      "underside",
+      "under",
+      "side"
+     ],
+     [
+      "sawmill",
+      "saw",
+      "mill"
+     ],
+     [
+      "shipbuilding",
+      "ship",
+      "building"
+     ],
+     [
+      "mailbox",
+      "mail",
+      "box"
      ],
      [
       "hallway",
       "hall",
       "way"
-     ],
-     [
-      "outweigh",
-      "out",
-      "weigh"
-     ],
-     [
-      "gateway",
-      "gate",
-      "way"
-     ],
-     [
-      "wildlife",
-      "wild",
-      "life"
      ]
     ]
    },
@@ -30709,11 +30709,11 @@
      "day": 1,
      "wrf": [
       "decision",
-      "migration",
+      "foundation",
       "action",
       "competition",
       "caption",
-      "foundation"
+      "expansion"
      ],
      "nwf": [
       "comnection",
@@ -30763,7 +30763,7 @@
       "connection",
       "decoration",
       "invasion",
-      "expansion",
+      "migration",
       "commission"
      ],
      "nwf": [
@@ -31205,19 +31205,19 @@
     ],
     "syll": [
      [
-      "override",
-      "over",
-      "ride"
+      "postwar",
+      "post",
+      "war"
      ],
      [
-      "undermine",
-      "under",
-      "mine"
+      "sawdust",
+      "saw",
+      "dust"
      ],
      [
-      "person",
-      "per",
-      "son"
+      "lighthouse",
+      "light",
+      "house"
      ],
      [
       "overall",
@@ -31225,9 +31225,9 @@
       "all"
      ],
      [
-      "oversight",
-      "over",
-      "sight"
+      "broadcast",
+      "broad",
+      "cast"
      ]
     ]
    },
@@ -31356,7 +31356,7 @@
       "testable",
       "predictable",
       "protective",
-      "arguable",
+      "searchable",
       "motive"
      ],
      "nwf": [
@@ -31850,29 +31850,29 @@
     ],
     "syll": [
      [
-      "somehow",
-      "some",
-      "how"
+      "overnight",
+      "over",
+      "night"
      ],
      [
-      "weekday",
-      "week",
-      "day"
+      "wildlife",
+      "wild",
+      "life"
      ],
      [
-      "driveway",
-      "drive",
+      "horseback",
+      "horse",
+      "back"
+     ],
+     [
+      "highway",
+      "high",
       "way"
      ],
      [
-      "undermine",
-      "under",
-      "mine"
-     ],
-     [
-      "classroom",
-      "class",
-      "room"
+      "wartime",
+      "war",
+      "time"
      ]
     ]
    },
@@ -32495,14 +32495,9 @@
     ],
     "syll": [
      [
-      "backboard",
-      "back",
-      "board"
-     ],
-     [
-      "outdoors",
-      "out",
-      "doors"
+      "watertight",
+      "water",
+      "tight"
      ],
      [
       "driveway",
@@ -32510,14 +32505,19 @@
       "way"
      ],
      [
-      "daylight",
-      "day",
-      "light"
+      "streetcar",
+      "street",
+      "car"
      ],
      [
-      "bedrock",
-      "bed",
-      "rock"
+      "postmark",
+      "post",
+      "mark"
+     ],
+     [
+      "backboard",
+      "back",
+      "board"
      ]
     ]
    },
@@ -32678,10 +32678,10 @@
      "wrf": [
       "formal",
       "description",
-      "extracted",
+      "formation",
       "forming",
       "support",
-      "formation"
+      "manuscript"
      ],
      "nwf": [
       "depour",
@@ -33140,19 +33140,19 @@
     ],
     "syll": [
      [
-      "downhill",
-      "down",
-      "hill"
+      "shipbuilding",
+      "ship",
+      "building"
      ],
      [
-      "mankind",
-      "man",
-      "kind"
+      "snowball",
+      "snow",
+      "ball"
      ],
      [
-      "weekday",
-      "week",
-      "day"
+      "underside",
+      "under",
+      "side"
      ],
      [
       "copyright",
@@ -33160,9 +33160,9 @@
       "right"
      ],
      [
-      "cutaway",
-      "cut",
-      "away"
+      "pathway",
+      "path",
+      "way"
      ]
     ]
    },
@@ -33784,29 +33784,29 @@
     ],
     "syll": [
      [
-      "nearby",
-      "near",
-      "by"
+      "copyright",
+      "copy",
+      "right"
      ],
      [
-      "permission",
-      "per",
-      "mission"
+      "alongside",
+      "along",
+      "side"
      ],
      [
-      "keynote",
-      "key",
-      "note"
+      "sideways",
+      "side",
+      "ways"
      ],
      [
-      "midnight",
-      "mid",
-      "night"
+      "throughout",
+      "through",
+      "out"
      ],
      [
-      "backtrack",
-      "back",
-      "track"
+      "mailbox",
+      "mail",
+      "box"
      ]
     ]
    },
@@ -33935,7 +33935,7 @@
       "vivid",
       "reverse",
       "regress",
-      "converting",
+      "irreversible",
       "evidence"
      ],
      "nwf": [
@@ -33966,7 +33966,7 @@
      "day": 3,
      "wrf": [
       "progress",
-      "introduce",
+      "converting",
       "occur",
       "currency",
       "gradually",
@@ -33983,7 +33983,7 @@
      "day": 4,
      "wrf": [
       "aggressive",
-      "irreversible",
+      "conduct",
       "visibly",
       "audio",
       "congress",
@@ -34425,29 +34425,29 @@
     ],
     "syll": [
      [
-      "sideways",
-      "side",
-      "ways"
+      "halfway",
+      "half",
+      "way"
      ],
      [
-      "alongside",
-      "along",
-      "side"
+      "landholding",
+      "land",
+      "holding"
      ],
      [
-      "outweigh",
-      "out",
-      "weigh"
+      "understood",
+      "under",
+      "stood"
      ],
      [
-      "outright",
-      "out",
-      "right"
+      "postmark",
+      "post",
+      "mark"
      ],
      [
-      "cutaway",
-      "cut",
-      "away"
+      "upload",
+      "up",
+      "load"
      ]
     ]
    },
@@ -35070,24 +35070,24 @@
     ],
     "syll": [
      [
-      "haircut",
-      "hair",
-      "cut"
+      "wishbone",
+      "wish",
+      "bone"
      ],
      [
-      "upstairs",
-      "up",
-      "stairs"
+      "backbone",
+      "back",
+      "bone"
      ],
      [
-      "oversight",
-      "over",
-      "sight"
+      "lighthouse",
+      "light",
+      "house"
      ],
      [
-      "throughout",
-      "through",
-      "out"
+      "perform",
+      "per",
+      "form"
      ],
      [
       "sunlight",
@@ -35628,29 +35628,29 @@
     ],
     "syll": [
      [
-      "overall",
-      "over",
-      "all"
+      "watertight",
+      "water",
+      "tight"
      ],
      [
-      "broadcast",
-      "broad",
-      "cast"
-     ],
-     [
-      "afternoon",
-      "after",
-      "noon"
-     ],
-     [
-      "outweigh",
-      "out",
-      "weigh"
-     ],
-     [
-      "highway",
-      "high",
+      "roadway",
+      "road",
       "way"
+     ],
+     [
+      "pancake",
+      "pan",
+      "cake"
+     ],
+     [
+      "uphold",
+      "up",
+      "hold"
+     ],
+     [
+      "bedside",
+      "bed",
+      "side"
      ]
     ]
    },
@@ -36272,24 +36272,24 @@
     ],
     "syll": [
      [
-      "classroom",
-      "class",
-      "room"
+      "uphold",
+      "up",
+      "hold"
      ],
      [
-      "cupcake",
-      "cup",
-      "cake"
+      "footnote",
+      "foot",
+      "note"
      ],
      [
-      "broadcast",
-      "broad",
-      "cast"
+      "permission",
+      "per",
+      "mission"
      ],
      [
-      "feedback",
-      "feed",
-      "back"
+      "highway",
+      "high",
+      "way"
      ],
      [
       "wildcat",
@@ -36917,29 +36917,29 @@
     ],
     "syll": [
      [
-      "oversight",
-      "over",
-      "sight"
-     ],
-     [
-      "nearby",
-      "near",
-      "by"
-     ],
-     [
       "person",
       "per",
       "son"
      ],
      [
-      "gateway",
-      "gate",
-      "way"
+      "permission",
+      "per",
+      "mission"
      ],
      [
-      "alongside",
-      "along",
-      "side"
+      "backbone",
+      "back",
+      "bone"
+     ],
+     [
+      "outweigh",
+      "out",
+      "weigh"
+     ],
+     [
+      "midnight",
+      "mid",
+      "night"
      ]
     ]
    },
@@ -37476,29 +37476,29 @@
     ],
     "syll": [
      [
-      "sideways",
-      "side",
-      "ways"
+      "wartime",
+      "war",
+      "time"
      ],
      [
-      "sawdust",
-      "saw",
-      "dust"
+      "upside",
+      "up",
+      "side"
      ],
      [
-      "shipbuilding",
-      "ship",
-      "building"
+      "broadcast",
+      "broad",
+      "cast"
      ],
      [
-      "gateway",
-      "gate",
-      "way"
+      "pancake",
+      "pan",
+      "cake"
      ],
      [
-      "fortnight",
-      "fort",
-      "night"
+      "daytime",
+      "day",
+      "time"
      ]
     ]
    },
@@ -38120,29 +38120,29 @@
     ],
     "syll": [
      [
-      "mountainside",
-      "mountain",
+      "watertight",
+      "water",
+      "tight"
+     ],
+     [
+      "fortnight",
+      "fort",
+      "night"
+     ],
+     [
+      "cupcake",
+      "cup",
+      "cake"
+     ],
+     [
+      "lifeboat",
+      "life",
+      "boat"
+     ],
+     [
+      "countryside",
+      "country",
       "side"
-     ],
-     [
-      "oversight",
-      "over",
-      "sight"
-     ],
-     [
-      "cardboard",
-      "card",
-      "board"
-     ],
-     [
-      "permission",
-      "per",
-      "mission"
-     ],
-     [
-      "weekday",
-      "week",
-      "day"
      ]
     ]
    },
@@ -38765,29 +38765,29 @@
     ],
     "syll": [
      [
-      "wartime",
-      "war",
-      "time"
+      "downhill",
+      "down",
+      "hill"
      ],
      [
-      "snowball",
-      "snow",
-      "ball"
+      "uphold",
+      "up",
+      "hold"
      ],
      [
-      "overload",
-      "over",
-      "load"
+      "wishbone",
+      "wish",
+      "bone"
      ],
      [
-      "railroad",
-      "rail",
-      "road"
+      "landholding",
+      "land",
+      "holding"
      ],
      [
-      "person",
-      "per",
-      "son"
+      "roadside",
+      "road",
+      "side"
      ]
     ]
    },
@@ -39410,9 +39410,9 @@
     ],
     "syll": [
      [
-      "cupcake",
-      "cup",
-      "cake"
+      "outright",
+      "out",
+      "right"
      ],
      [
       "mountainside",
@@ -39420,19 +39420,19 @@
       "side"
      ],
      [
-      "somehow",
-      "some",
-      "how"
-     ],
-     [
       "pathway",
       "path",
       "way"
      ],
      [
-      "perform",
-      "per",
-      "form"
+      "bedside",
+      "bed",
+      "side"
+     ],
+     [
+      "sawmill",
+      "saw",
+      "mill"
      ]
     ]
    },
@@ -39561,8 +39561,8 @@
       "cosmology",
       "telecast",
       "stratigraphy",
-      "meteorology",
-      "biometric"
+      "etymology",
+      "homophone"
      ],
      "nwf": [
       "palagraph",
@@ -39593,9 +39593,9 @@
      "wrf": [
       "chronology",
       "biosphere",
-      "tautology",
+      "toxicology",
       "biological",
-      "graphically",
+      "biologically",
       "cartographic"
      ],
      "nwf": [
@@ -39608,11 +39608,11 @@
     {
      "day": 4,
      "wrf": [
-      "etymology",
+      "tautology",
       "photon",
       "biochemist",
       "archaeology",
-      "homophone",
+      "megaphone",
       "ology"
      ],
      "nwf": [
@@ -39627,7 +39627,7 @@
      "wrf": [
       "trigraph",
       "photometer",
-      "morphology",
+      "graphically",
       "telescope",
       "biographer",
       "headphone"
@@ -40054,9 +40054,9 @@
     ],
     "syll": [
      [
-      "copyright",
-      "copy",
-      "right"
+      "daytime",
+      "day",
+      "time"
      ],
      [
       "upload",
@@ -40064,19 +40064,19 @@
       "load"
      ],
      [
-      "fortnight",
-      "fort",
-      "night"
-     ],
-     [
-      "watertight",
-      "water",
-      "tight"
-     ],
-     [
       "landholding",
       "land",
       "holding"
+     ],
+     [
+      "postwar",
+      "post",
+      "war"
+     ],
+     [
+      "passport",
+      "pass",
+      "port"
      ]
     ]
    },
@@ -40256,8 +40256,8 @@
       "reroute",
       "souvenir",
       "subgroup",
-      "graphically",
-      "morphology"
+      "biologically",
+      "graphically"
      ],
      "nwf": [
       "psyphology",
@@ -40699,29 +40699,29 @@
     ],
     "syll": [
      [
+      "overview",
+      "over",
+      "view"
+     ],
+     [
       "roadway",
       "road",
       "way"
      ],
      [
-      "upstairs",
-      "up",
-      "stairs"
+      "quarterback",
+      "quarter",
+      "back"
      ],
      [
-      "daylight",
-      "day",
-      "light"
+      "highway",
+      "high",
+      "way"
      ],
      [
-      "underside",
-      "under",
-      "side"
-     ],
-     [
-      "headache",
-      "head",
-      "ache"
+      "payroll",
+      "pay",
+      "roll"
      ]
     ]
    },
@@ -40868,7 +40868,7 @@
       "purpose",
       "second",
       "moving",
-      "anybody"
+      "below"
      ],
      "nwf": [
       "comnection",
@@ -41340,19 +41340,9 @@
     ],
     "syll": [
      [
-      "bedrock",
-      "bed",
-      "rock"
-     ],
-     [
       "permission",
       "per",
       "mission"
-     ],
-     [
-      "backboard",
-      "back",
-      "board"
      ],
      [
       "weekday",
@@ -41360,8 +41350,18 @@
       "day"
      ],
      [
-      "outside",
-      "out",
+      "uphold",
+      "up",
+      "hold"
+     ],
+     [
+      "mailbox",
+      "mail",
+      "box"
+     ],
+     [
+      "countryside",
+      "country",
       "side"
      ]
     ]
@@ -41490,7 +41490,7 @@
       "homework",
       "worried",
       "wording",
-      "workbook",
+      "wordy",
       "worship",
       "worsening"
      ],
@@ -41509,7 +41509,7 @@
       "steelworks",
       "workable",
       "worded",
-      "password"
+      "workbook"
      ],
      "nwf": [
       "honework",
@@ -41524,7 +41524,7 @@
       "worsen",
       "worry",
       "worked",
-      "wordy",
+      "workout",
       "framework",
       "shipworm"
      ],
@@ -41541,7 +41541,7 @@
       "ironwork",
       "workbench",
       "workshop",
-      "workout",
+      "password",
       "working",
       "network"
      ],
@@ -41985,24 +41985,24 @@
     ],
     "syll": [
      [
-      "wartime",
-      "war",
-      "time"
+      "anything",
+      "any",
+      "thing"
      ],
      [
-      "sawdust",
-      "saw",
-      "dust"
+      "anyway",
+      "any",
+      "way"
      ],
      [
-      "starlight",
-      "star",
-      "light"
+      "workbench",
+      "work",
+      "bench"
      ],
      [
-      "broadcast",
-      "broad",
-      "cast"
+      "upload",
+      "up",
+      "load"
      ],
      [
       "snowball",
@@ -42153,7 +42153,7 @@
       "logical",
       "practical",
       "identical",
-      "message",
+      "passage",
       "final"
      ],
      "nwf": [
@@ -42200,7 +42200,7 @@
     {
      "day": 5,
      "wrf": [
-      "passage",
+      "message",
       "shortage",
       "nocturnal",
       "national",
@@ -42627,14 +42627,14 @@
     ],
     "syll": [
      [
-      "afternoon",
-      "after",
-      "noon"
+      "nearby",
+      "near",
+      "by"
      ],
      [
-      "wildcat",
-      "wild",
-      "cat"
+      "weekday",
+      "week",
+      "day"
      ],
      [
       "upload",
@@ -42642,14 +42642,14 @@
       "load"
      ],
      [
-      "workout",
-      "work",
-      "out"
+      "backboard",
+      "back",
+      "board"
      ],
      [
-      "lighthouse",
-      "light",
-      "house"
+      "feedback",
+      "feed",
+      "back"
      ]
     ]
    },
@@ -42811,9 +42811,9 @@
       "clearance",
       "regional",
       "withdrawal",
+      "allowance",
       "seasonal",
-      "chemically",
-      "allowance"
+      "chemically"
      ],
      "nwf": [
       "barance",

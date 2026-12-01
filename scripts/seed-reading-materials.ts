@@ -75,6 +75,10 @@ const TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".pdf": "application/pdf",
+  // The editable deck a teacher downloads from the workbook page. It goes
+  // through this route rather than public/ so the download is behind the
+  // same gate as the material it belongs to.
+  ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 };
 
 /**
@@ -85,7 +89,7 @@ const TYPES: Record<string, string> = {
  * its buttons link to sibling PDFs, and a PDF read as UTF-8 comes back
  * corrupt. Keep this in step with BINARY_TYPES in the route.
  */
-const BINARY = new Set([".pdf"]);
+const BINARY = new Set([".pdf", ".pptx"]);
 
 /**
  * What the canvas exports is not quite what the site should serve.
@@ -6947,6 +6951,40 @@ function recolour(rel: string, source: string): string {
   );
 }
 
+/**
+ * The download button on a workbook page.
+ *
+ * The editable deck for a lesson sits in decks/ under the same name as the
+ * workbook, so a workbook gets a button only when its own deck is actually
+ * there. That is deliberate: a button on all 404 of them pointing at one
+ * lesson's file would be worse than no button.
+ *
+ * Injected here rather than as an adaptation rule, because every rule in
+ * that list is required to match and this one matches one file in four
+ * hundred. It goes in before </body>, which every export has, and hides
+ * itself in print so it cannot land on a sheet a child is given.
+ */
+function deckFor(rel: string): string | null {
+  const m = /^(Workbook (?:Key )?L\d+-[A-Z]?\d+ .+)\.dc\.html$/.exec(rel);
+  if (!m) return null;
+  return `decks/${m[1].replace(/^Workbook Key /, "Workbook ")}.pptx`;
+}
+
+function withDeckButton(rel: string, html: string, have: Set<string>): string {
+  const deck = deckFor(rel);
+  if (!deck || !have.has(deck) || !html.includes("</body>")) return html;
+  const href = "/api/materials/" + deck.split("/").map(encodeURIComponent).join("/");
+  const bar =
+    '<div class="up-deck-dl" style="position:fixed;right:18px;bottom:18px;z-index:9999">' +
+    `<a href="${href}" download style="display:inline-flex;align-items:center;gap:8px;` +
+    "background:#F0F6F9;color:#111111;border:1.5px solid #89BECF;border-radius:999px;" +
+    "padding:11px 20px;font:600 14px/1 Poppins,system-ui,sans-serif;text-decoration:none;" +
+    'min-height:44px;box-sizing:border-box;box-shadow:0 2px 10px rgba(17,17,17,.10)">' +
+    "Download the editable deck</a></div>" +
+    "<style>@media print{.up-deck-dl{display:none!important}}</style>";
+  return html.replace("</body>", bar + "</body>");
+}
+
 async function walk(dir: string): Promise<string[]> {
   const out: string[] = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -6959,6 +6997,14 @@ async function walk(dir: string): Promise<string[]> {
 
 const files = await walk(ROOT);
 console.log(`📚 ${files.length} files under content-reading-materials/\n`);
+
+
+/** Every deck that exists, so a button is only ever a real link. */
+const deckPaths = new Set(
+  files
+    .map((f) => path.relative(ROOT, f).split(path.sep).join("/"))
+    .filter((r) => r.startsWith("decks/") && r.endsWith(".pptx")),
+);
 
 const rows = [];
 for (const full of files) {
@@ -6984,6 +7030,7 @@ for (const full of files) {
   // contains these colours, so recolouring first would stop them matching.
   let content = ext === ".html" ? adapt(rel, raw) : raw;
   if (recolours(rel)) content = kitModel(recolour(rel, content));
+  if (ext === ".html") content = withDeckButton(rel, content, deckPaths);
   rows.push({
     path: rel,
     content,

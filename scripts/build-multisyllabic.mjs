@@ -121,6 +121,14 @@ function corpus() {
       }
       for (const [k, v] of Object.entries(node)) {
         if (k === "grade" || k === "level") continue;
+        // _note and _about are the editorial notes at the top of these
+        // files: who generated it, why a rule is the way it is. They are
+        // documentation, never anything a child reads. Writing one sentence
+        // into reading-read-think's _note put "capstone" into the bank, and
+        // the HARVEST list cannot catch that because read-think is lesson
+        // content and genuinely belongs in the corpus. The prose inside it
+        // does not.
+        if (k.startsWith("_")) continue;
         walk(v, here);
       }
     }
