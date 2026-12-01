@@ -6975,7 +6975,11 @@ function withDeckButton(rel: string, html: string, have: Set<string>): string {
   if (!deck || !have.has(deck) || !html.includes("</body>")) return html;
   const href = "/api/materials/" + deck.split("/").map(encodeURIComponent).join("/");
   const bar =
-    '<div class="up-deck-dl" style="position:fixed;right:18px;bottom:18px;z-index:9999">' +
+    // Bottom LEFT, not right: the materials toolbar the route wraps round
+    // every page sits bottom-right at z-index 2147483000 and covered this
+    // completely. The raw row renders fine on its own, which is exactly why
+    // checking the row instead of what the route serves proved nothing.
+    '<div class="up-deck-dl" style="position:fixed;left:18px;bottom:18px;z-index:2147483100">' +
     `<a href="${href}" download style="display:inline-flex;align-items:center;gap:8px;` +
     "background:#F0F6F9;color:#111111;border:1.5px solid #89BECF;border-radius:999px;" +
     "padding:11px 20px;font:600 14px/1 Poppins,system-ui,sans-serif;text-decoration:none;" +
