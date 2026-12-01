@@ -69,12 +69,6 @@ const BLUE_TEXT = "#2F6FD0";
 const LAVENDER = "#B19FDB";
 const LAVENDER_TEXT = "#4E4168";
 
-const STUDENT_WORKBOOK =
-  "/api/materials/" +
-  encodeURIComponent("Workbook L1-B01 Long vowel words e i o.dc.html");
-const WEEK_DECK =
-  "/api/materials/decks/" +
-  encodeURIComponent("Workbook L1-B01 Long vowel words e i o.pptx");
 const BUILDER = "/api/materials/science-of-reading/lesson-builder.html";
 const RESOURCES = "/science-of-reading/resources";
 // Both run on the article store, so they belong in this hub rather than in
@@ -380,52 +374,6 @@ function Hub() {
             />
           </div>
         </a>
-
-        {/* Under the builder, because these are what it produces: the sheet
-            the class writes on, and the week as slides you can edit. Both go
-            through /api/materials, so they are behind the same gate as every
-            other material. */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 14 }}>
-          <a
-            href={STUDENT_WORKBOOK}
-            target="_blank"
-            rel="noopener"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              minHeight: 44,
-              padding: "0 22px",
-              borderRadius: 999,
-              border: `2px solid ${TEAL_TEXT}`,
-              background: "#FFFFFF",
-              color: TEAL_TEXT,
-              fontSize: 15,
-              fontWeight: 700,
-              textDecoration: "none",
-            }}
-          >
-            Student workbook
-          </a>
-          <a
-            href={WEEK_DECK}
-            download
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              minHeight: 44,
-              padding: "0 22px",
-              borderRadius: 999,
-              border: `2px solid ${TEAL_TEXT}`,
-              background: TEAL_TEXT,
-              color: "#FFFFFF",
-              fontSize: 15,
-              fontWeight: 700,
-              textDecoration: "none",
-            }}
-          >
-            Download the editable deck
-          </a>
-        </div>
 
         <Rope />
 
