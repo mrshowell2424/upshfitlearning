@@ -69,6 +69,9 @@ const BLUE_TEXT = "#2F6FD0";
 const LAVENDER = "#B19FDB";
 const LAVENDER_TEXT = "#4E4168";
 
+const WEEK_DECK =
+  "/api/materials/decks/" +
+  encodeURIComponent("Workbook L1-B01 Long vowel words e i o.pptx");
 const BUILDER = "/api/materials/science-of-reading/lesson-builder.html";
 const RESOURCES = "/science-of-reading/resources";
 // Both run on the article store, so they belong in this hub rather than in
@@ -317,6 +320,47 @@ function Hub() {
             Your resources sorted by skill, from sounds to meaning.
           </p>
         </div>
+
+        {/* The editable decks, above the builder: a teacher who wants the
+            week on paper wants it before they want a tool to make one. The
+            link is into /api/materials, so the download sits behind the same
+            gate as the workbook it belongs to. */}
+        <a
+          href={WEEK_DECK}
+          download
+          style={{
+            display: "block",
+            marginTop: 26,
+            background: "#FFFFFF",
+            border: `3px solid ${RULE}`,
+            borderLeft: `10px solid ${CORAL}`,
+            borderRadius: 16,
+            padding: "22px 26px",
+            textDecoration: "none",
+            color: INK,
+          }}
+        >
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", color: CORAL_TEXT }}>
+            DOWNLOAD AND EDIT
+          </div>
+          <div style={{ fontSize: 25, fontWeight: 800, lineHeight: 1.15, marginTop: 6 }}>
+            A week of reading, as editable slides
+          </div>
+          <p style={{ fontSize: 15, fontWeight: 500, color: MUTED, margin: "8px 0 0", lineHeight: 1.55, maxWidth: "70ch" }}>
+            Twenty-two portrait slides for Long vowel words: e, i, o. Monday to Friday
+            are clickable, each day has one thing you lead and one the class does on its
+            own, and the scaffolds are in the back: parts of speech, types of sentences,
+            punctuation, figurative language. Opens in PowerPoint, Keynote or Google
+            Slides, and every word of it is editable.
+          </p>
+          <p style={{ fontSize: 13, fontWeight: 600, color: CORAL_TEXT, margin: "12px 0 0" }}>
+            Download the PowerPoint
+          </p>
+          <p style={{ fontSize: 12, fontWeight: 500, color: MUTED, margin: "6px 0 0" }}>
+            The decodable passage is UFLI Foundations lesson 66, reproduced with its own
+            copyright line on the slide.
+          </p>
+        </a>
 
         {/* The builder first — it is the thing a teacher opens on a Monday. */}
         <a
