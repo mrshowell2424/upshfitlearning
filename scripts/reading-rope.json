@@ -7,15 +7,15 @@
       "key": "language",
       "name": "Language comprehension",
       "becomes": "increasingly strategic",
-      "ink": "#6B2FB5",
-      "tint": "#F4E9FF"
+      "ink": "#4E4168",
+      "tint": "#F5F2FA"
     },
     {
       "key": "word",
       "name": "Word recognition",
       "becomes": "increasingly automatic",
-      "ink": "#C0432F",
-      "tint": "#FFF0EC"
+      "ink": "#733A32",
+      "tint": "#FCF1F0"
     }
   ],
   "strands": [

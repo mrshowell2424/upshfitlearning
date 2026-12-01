@@ -8,8 +8,8 @@
       "n": 1,
       "name": "Say it",
       "minutes": "2 min",
-      "ink": "#C0432F",
-      "tint": "#FFF0EC",
+      "ink": "#733A32",
+      "tint": "#FCF1F0",
       "steps": [
         {
           "t": "Say the word, then have them say it",
@@ -33,8 +33,8 @@
       "n": 2,
       "name": "Use it",
       "minutes": "5 min",
-      "ink": "#6B2FB5",
-      "tint": "#F4E9FF",
+      "ink": "#4E4168",
+      "tint": "#F5F2FA",
       "steps": [
         {
           "t": "Use it in a sentence about them",
@@ -63,8 +63,8 @@
       "n": 3,
       "name": "Write it",
       "minutes": "3 min",
-      "ink": "#00756C",
-      "tint": "#E6F8F6",
+      "ink": "#345561",
+      "tint": "#F0F6F9",
       "steps": [
         {
           "t": "Write the word",
