@@ -569,6 +569,63 @@ const WHOLE_SKILL_PATTERNS = {
   ],
 };
 
+/**
+ * Where the letter run is not the grapheme the skill teaches.
+ *
+ * Every other list in this bank gets away with matching letters, because
+ * its spellings are its own: a word with ai in it is an ai word. Long u is
+ * not like that. Its three spellings are the most borrowed runs in English,
+ * and matching them by letter filled the sheet with question, squeaking,
+ * vague, tongue, sideways, homework and sewing -- eight words in the first
+ * ten that a child would read with the wrong sound.
+ *
+ * Four of the five ways that happens are rules:
+ *
+ *   qu       q brings its own u. question, squeak, banquet, bouquet.
+ *   gu       and so does hard g. guess, guest.
+ *   -gue -que   the silent ue that keeps them company at the end of a
+ *            word. vague, tongue, league, plaque, unique, catalogue.
+ *   sew      says long o, not long u. sewing, sewer, sewage.
+ *
+ * The fifth is a seam, and it has no rule. In sideways, homework and
+ * rewrite the e ends one part of the word and the w starts the next; in
+ * influence and museum the u ends one syllable and the e starts the next.
+ * Nothing in the spelling separates rewrite from renewal or driveway from
+ * nephew, so those words are named, one at a time.
+ *
+ * argue is named the other way. It ends in -gue like vague and tongue and
+ * is the one common word where that ue is the sound.
+ */
+const LOOKALIKES = {
+  "long-u": {
+    rules: [/qu/, /gu[ei]/, /[gq]ue(s|d|ing|ness|ly)?$/, /sew/],
+    seams: new Set([
+      // a silent e meeting the w of the next word, or re- doing the same
+      "sideways", "sidewalk", "somewhere", "elsewhere", "homework",
+      "framework", "piecework", "typewriter", "driveway", "gateway",
+      "causeway", "farewell", "rewrite", "reward", "rewarding", "rewind",
+      // u ending one syllable, e starting the next
+      "influence", "influenza", "influential", "fluency", "cruelty",
+      "nucleus", "museum", "malleus", "duet", "duel", "pueblo", "silhouette",
+      // borrowed whole, and they kept the sound they came with
+      "milieu",
+      // names, which carry no rule at all
+      "lewis", "pasteur",
+    ]),
+    keep: new Set(["argue", "argued", "argues", "arguing"]),
+  },
+};
+
+/** Whether the word says what the skill teaches, not just spells it. */
+export function saysTheSound(skill, word) {
+  const L = LOOKALIKES[skill];
+  if (!L) return true;
+  const w = String(word).toLowerCase();
+  if (L.keep.has(w)) return true;
+  if (L.seams.has(w)) return false;
+  return !L.rules.some((r) => r.test(w));
+}
+
 export function keysAndPatterns() {
   const out = new Map();
   const partsOf = (id) =>
@@ -714,7 +771,9 @@ if (import.meta.main) {
         patterns.some((a) => alts(x).some((b) => alts(a).some((c) => b.length > c.length && b.includes(c)))),
     );
     const place = Object.fromEntries(patterns.map((q) => [q, placeOf(`${skill}|${q}`, q)]));
-    const carries = (w) => patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
+    const carries = (w) =>
+      saysTheSound(skill, w) &&
+      patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
   // An apostrophe word belongs only to a lesson about apostrophes. Allowing
   // it everywhere put clinton's on a cl-blend list, and a possessive proper
   // noun is not a blend word.

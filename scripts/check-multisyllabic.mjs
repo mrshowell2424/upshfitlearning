@@ -11,7 +11,7 @@
  *   bun run scripts/check-multisyllabic.mjs
  */
 import { readFileSync } from "node:fs";
-import { syllables, hits, placeOf, keysAndPatterns, TRI } from "./build-multisyllabic.mjs";
+import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, TRI } from "./build-multisyllabic.mjs";
 import { unsafeWord, unsafeRealWord } from "./lib/not-nonsense.mjs";
 
 const BANK = JSON.parse(readFileSync("scripts/reading-multisyllabic.json", "utf8"));
@@ -42,7 +42,14 @@ for (const [key, list] of Object.entries(BANK.words)) {
   if (!patterns || !patterns.length) { fail(key, "no pattern recorded for this key"); continue; }
   const skill = key.split("|")[0];
   const place = Object.fromEntries(patterns.map((q) => [q, placeOf(`${skill}|${q}`, q)]));
-  const carries = (w) => patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
+  // Spelling the pattern is not the same as saying it. Long u is the one
+  // skill where the two part company often enough to need its own rule, and
+  // a list that drifts back to matching letters fails here: question,
+  // vague, sideways and sewing all carry ue, ew or eu and none of them is
+  // a long u word.
+  const carries = (w) =>
+    saysTheSound(skill, w) &&
+    patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
 
   // 0. nothing here that cannot be printed in front of a class. The real
   // lists are judged on the whole word, the made-up list on any part of one:
