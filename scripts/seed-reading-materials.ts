@@ -927,8 +927,26 @@ const ADAPTATIONS: Adaptation[] = [
         "        const off = POFF;\n" +
         "        const picked = PCH.map(([k]) => k).filter((k) => !off.includes(k));\n" +
         "        const lit = (k) => !off.includes(k);\n" +
-        "        return { printChips: PCH.map(([k, t]) => ({\n" +
-        "          label: (lit(k) ? '☑ ' : '☐ ') + t,\n" +
+        "        const BYK = {}; PCH.forEach(([k, t]) => { BYK[k] = t; });\n" +
+        // Twenty-four sheets in one flat grid is a list to be read start to
+        // finish. Under headings it is a place to look: the workbook and its
+        // key together, the two spelling tests together, and the rest beside
+        // the part of the lesson they come from.
+        //
+        // Anything not named here still prints. A later rule adding a sheet
+        // would otherwise add a chip nobody could reach, so whatever is left
+        // over lands under "More" rather than being dropped.
+        "        const PGRP = [['The packet', ['wb', 'key']],\n" +
+        "          ['Sounds and words', ['meet', 'sound', 'map', 'sort', 'syllable', " +
+        "'ladder', 'phrase']],\n" +
+        "          ['Reading', ['read', 'decodable', 'fluency', 'mystery']],\n" +
+        "          ['Writing and spelling', ['spell', 'write', 'sentence', 'spl2', 'spl3']],\n" +
+        "          ['Practice and review', ['tenwords', 'continuum', 'spiral', 'mclass', " +
+        "'scores', 'games']]];\n" +
+        "        const SEEN = {}; PGRP.forEach(([, ks]) => ks.forEach((k) => { SEEN[k] = 1; }));\n" +
+        "        const LEFT = PCH.map(([k]) => k).filter((k) => !SEEN[k]);\n" +
+        "        const mk = (k) => ({\n" +
+        "          label: (lit(k) ? '☑ ' : '☐ ') + BYK[k],\n" +
         "          pick: () => this.setState({ poff: off.includes(k) " +
         "? off.filter((x) => x !== k) : off.concat(k) }),\n" +
         // Lit is the filled pill and off is the white one, the same pair the
@@ -940,7 +958,11 @@ const ADAPTATIONS: Adaptation[] = [
         "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;" +
         "border:1.5px solid #4B6049;' + (lit(k) " +
         "? 'background:#4B6049;color:#fff' " +
-        ": 'background:#fff;color:#4B6049') })),\n" +
+        ": 'background:#fff;color:#4B6049') });\n" +
+        "        return { printChips: PCH.map(([k]) => mk(k)),\n" +
+        "          printGroups: PGRP.concat(LEFT.length ? [['More', LEFT]] : [])\n" +
+        "            .map(([t, ks]) => ({ title: t, items: ks.filter((k) => BYK[k]).map(mk) }))\n" +
+        "            .filter((g) => g.items.length),\n" +
         "          printPicked: picked.length ? () => { this.setState({ pdrop: false }); " +
         "doPrint(picked.join(','))(); } : () => {},\n" +
         "          printOpen: () => this.setState({ pdrop: !(this.state && this.state.pdrop) }),\n" +
@@ -1018,12 +1040,17 @@ const ADAPTATIONS: Adaptation[] = [
           '<button type="button" onClick="{{ printOpen }}" style="' + link + '">' +
           "Done</button>" +
           "</div>" +
+          '<sc-for list="{{ printGroups }}" as="g" hint-placeholder-count="5">' +
+          '<div style="display:flex;flex-direction:column;gap:5px">' +
+          '<span style="font-family:Outfit,sans-serif;font-size:11px;font-weight:800;' +
+          'letter-spacing:.12em;text-transform:uppercase;color:#6B7A68;' +
+          'border-bottom:1px solid #E3E8E1;padding-bottom:3px">{{ g.title }}</span>' +
           '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));' +
           'gap:5px">' +
-          '<sc-for list="{{ printChips }}" as="pc" hint-placeholder-count="6">' +
+          '<sc-for list="{{ g.items }}" as="pc" hint-placeholder-count="4">' +
           '<button type="button" onClick="{{ pc.pick }}" style="{{ pc.style }}">' +
           "{{ pc.label }}</button></sc-for>" +
-          "</div>" +
+          "</div></div></sc-for>" +
           '<button type="button" onClick="{{ printPicked }}" style="' + solid + ';width:100%">' +
           "{{ printGo }}</button>" +
           "</div>" +
