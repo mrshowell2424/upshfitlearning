@@ -1608,7 +1608,15 @@ const ADAPTATIONS: Adaptation[] = [
           "        // With the switch on the three lists stay a gradient: the " +
           "shortest multisyllabic words, then the list, then the longest.\n" +
           "        const easy = byLen.slice(0, 6);\n" +
-          "        const hard = isMulti ? byLen.slice(-6).reverse() : (MULTI[id] || []).slice(0, 6);"
+          "        // Off, the harder list still has to be harder. It read\n" +
+          "        // MULTI alone, which holds fifteen skills and whatever an\n" +
+          "        // OG pack fills in, so the seven taught-whole skills --\n" +
+          "        // Long a, Long e, Long i, Long o, Long u, All vowel teams,\n" +
+          "        // R-controlled er ir ur -- printed the card with nothing\n" +
+          "        // under it. msAll is MULTI and the bank together, and on a\n" +
+          "        // part page it is that part's own words rather than the\n" +
+          "        // whole skill's.\n" +
+          "        const hard = isMulti ? byLen.slice(-6).reverse() : msAll.slice(0, 6);"
       );
 
       // The file carries the apostrophe as a literal \u2019 escape inside
