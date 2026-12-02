@@ -926,14 +926,36 @@ const ADAPTATIONS: Adaptation[] = [
         "['spl3', '\u{1F58A}\uFE0F Spelling \u00b7 3rd'], ['games', '\u{1F3B2} Word games']];\n" +
         "        const off = POFF;\n" +
         "        const picked = PCH.map(([k]) => k).filter((k) => !off.includes(k));\n" +
-        "        return { printChips: PCH.map(([k, t]) => ({ label: t,\n" +
+        "        const lit = (k) => !off.includes(k);\n" +
+        "        return { printChips: PCH.map(([k, t]) => ({\n" +
+        "          label: (lit(k) ? '☑ ' : '☐ ') + t,\n" +
         "          pick: () => this.setState({ poff: off.includes(k) " +
         "? off.filter((x) => x !== k) : off.concat(k) }),\n" +
-        "          style: 'font-family:Poppins,sans-serif;font-size:12px;font-weight:700;" +
-        "cursor:pointer;border-radius:999px;padding:4px 9px;white-space:nowrap;flex:0 0 auto;" +
-        "border:1.5px solid #4B6049;' + (off.includes(k) " +
-        "? 'background:#fff;color:#4B6049' : 'background:#4B6049;color:#fff') })),\n" +
-        "          printPicked: picked.length ? doPrint(picked.join(',')) : () => {} }; })(),\n";
+        // Lit is the filled pill and off is the white one, the same pair the
+        // row used and the same the lesson-step buttons use. A paler green
+        // read as white once the page's palette had its say, which left the
+        // chosen and the unchosen looking exactly alike.
+        "          style: 'font-family:Poppins,sans-serif;font-size:13px;font-weight:600;" +
+        "cursor:pointer;border-radius:8px;padding:7px 9px;text-align:left;width:100%;" +
+        "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;" +
+        "border:1.5px solid #4B6049;' + (lit(k) " +
+        "? 'background:#4B6049;color:#fff' " +
+        ": 'background:#fff;color:#4B6049') })),\n" +
+        "          printPicked: picked.length ? () => { this.setState({ pdrop: false }); " +
+        "doPrint(picked.join(','))(); } : () => {},\n" +
+        "          printOpen: () => this.setState({ pdrop: !(this.state && this.state.pdrop) }),\n" +
+        "          printAllOn: () => this.setState({ poff: [] }),\n" +
+        "          printNoneOn: () => this.setState({ poff: PCH.map(([k]) => k) }),\n" +
+        "          printPanel: { display: (this.state && this.state.pdrop) ? 'flex' : 'none',\n" +
+        "            flexDirection: 'column', gap: 10, position: 'absolute', top: '100%', left: 0,\n" +
+        "            marginTop: 6, zIndex: 40, background: '#fff', border: '1.5px solid #C9D3C4',\n" +
+        "            borderRadius: 12, boxShadow: '0 10px 28px rgba(31,46,42,.18)',\n" +
+        "            padding: '12px 14px', width: 'min(660px, 88vw)', maxHeight: '58vh',\n" +
+        "            overflowY: 'auto', boxSizing: 'border-box' },\n" +
+        "          printTrigger: 'Choose… ' + picked.length + ' of ' + PCH.length + " +
+        "((this.state && this.state.pdrop) ? ' ▴' : ' ▾'),\n" +
+        "          printGo: picked.length ? '\u{1F5A8} Print ' + picked.length + " +
+        "(picked.length === 1 ? ' piece' : ' pieces') : 'Nothing chosen' }; })(),\n";
       return out.replace(anchor, anchor + "\n" + chips);
     },
   },
@@ -958,6 +980,17 @@ const ADAPTATIONS: Adaptation[] = [
         "font-family:Outfit,sans-serif;font-size:14px;font-weight:700;border:1.5px solid #4B6049;" +
         "background:#fff;color:#4B6049;padding:8px 14px;border-radius:8px;cursor:pointer;" +
         "white-space:nowrap";
+      const solid =
+        "font-family:Outfit,sans-serif;font-size:14px;font-weight:700;border:0;" +
+        "background:#4B6049;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;" +
+        "white-space:nowrap;box-sizing:border-box";
+      // White reads as secondary here: the page's own stylesheet turns every
+      // button into a black pill unless its inline background is white, so a
+      // transparent "link" came out looking like the primary action.
+      const link =
+        "font-family:Outfit,sans-serif;font-size:12px;font-weight:700;" +
+        "border:1.5px solid #4B6049;background:#fff;color:#4B6049;cursor:pointer;" +
+        "padding:6px 12px;border-radius:8px;white-space:nowrap";
       return html.replace(
         toggle,
         '<div style="display:flex;flex-direction:column;gap:9px;width:100%">' +
@@ -966,17 +999,34 @@ const ADAPTATIONS: Adaptation[] = [
           '<button type="button" onClick="{{ toggleGames }}" style="' + bare + '">' +
           "{{ gamesBtn }}</button>" +
           "</div>" +
-          '<div style="display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;' +
+          '<div style="position:relative;display:flex;flex-wrap:wrap;gap:8px;' +
           'align-items:center;width:100%">' +
           '<span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:800;' +
           'letter-spacing:.1em;color:#4B6049;white-space:nowrap;flex:0 0 auto">PRINT</span>' +
-          '<sc-for list="{{ printChips }}" as="pc" hint-placeholder-count="4">' +
+          '<button type="button" onClick="{{ printOpen }}" style="' + bare + '">' +
+          "{{ printTrigger }}</button>" +
+          '<button type="button" onClick="{{ printPicked }}" style="' + solid + '">' +
+          "{{ printGo }}</button>" +
+          '<div style="{{ printPanel }}">' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+          '<span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:800;' +
+          'letter-spacing:.1em;color:#4B6049">WHAT TO PRINT</span>' +
+          '<button type="button" onClick="{{ printAllOn }}" style="' + link + '">' +
+          "Select all</button>" +
+          '<button type="button" onClick="{{ printNoneOn }}" style="' + link + '">' +
+          "Clear</button>" +
+          '<button type="button" onClick="{{ printOpen }}" style="' + link + '">' +
+          "Done</button>" +
+          "</div>" +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));' +
+          'gap:5px">' +
+          '<sc-for list="{{ printChips }}" as="pc" hint-placeholder-count="6">' +
           '<button type="button" onClick="{{ pc.pick }}" style="{{ pc.style }}">' +
           "{{ pc.label }}</button></sc-for>" +
-          '<button type="button" onClick="{{ printPicked }}" style="' +
-          "font-family:Outfit,sans-serif;font-size:14px;font-weight:700;border:0;" +
-          "background:#4B6049;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;" +
-          'white-space:nowrap;flex:0 0 auto;margin-left:4px">\u{1F5A8} Print</button>' +
+          "</div>" +
+          '<button type="button" onClick="{{ printPicked }}" style="' + solid + ';width:100%">' +
+          "{{ printGo }}</button>" +
+          "</div>" +
           "</div></div>"
       );
     },
