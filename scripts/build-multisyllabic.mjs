@@ -597,6 +597,99 @@ const WHOLE_SKILL_PATTERNS = {
  * is the one common word where that ue is the sound.
  */
 const LOOKALIKES = {
+  // Long o's trouble is ow, and ow is the least predictable run in
+  // English. power and lower, howl and bowl, down and known, tower and
+  // mower are the same five letters saying two different things, and no
+  // rule tells them apart. Four groups do have rules -- down, pow, the
+  // oar of board and cupboard, and broad -- and the rest of the /ow/
+  // words are named. oa and oe are steadier, and fail only at a seam:
+  // micro-wave, no-where, who-ever, do-able, po-et.
+  "long-o": {
+    rules: [/down/, /pow/, /oar/, /broad/],
+    seams: new Set([
+      // ow saying its other sound
+      "flower", "flowering", "sunflower", "tower", "vowel", "towel",
+      "trowel", "crowded", "crowbar", "somehow", "however", "growling",
+      "frowning", "browsing", "browning", "allow", "allowance", "plowing",
+      "chowder", "shower", "waterfowl", "owl", "owlet", "coward", "drowsy",
+      // bow and bowing are both words, said two ways, so neither is safe
+      "bowed", "bowing",
+      // ow saying neither one
+      "toward", "towards",
+      // a seam: the o ends one word and the w, e or a starts the next
+      "microwave", "nowhere", "whoever", "whatsoever", "doable",
+      "coexist", "radioactive",
+      // o and e as two sounds, not one
+      "poetic", "poetry", "koala",
+      // ow saying something else again
+      "knowledge", "acknowledge", "acknowledged", "acknowledgement",
+      "townspeople",
+      // o and e as two sounds
+      "poem", "poet", "poems", "poets",
+      // the single-syllable list has the same split, and no more rule
+      "how", "now", "cow", "vow", "brow", "plow", "chow", "scow",
+      "crown", "brown", "town", "gown", "frown", "clown", "crowd",
+      "growl", "howl", "prowl", "scowl", "fowl", "cowl", "drown", "drow",
+      // oe saying neither
+      "shoe", "canoe", "does",
+      // a name, which carries no rule at all
+      "roanoke",
+    ]),
+    keep: new Set(["bowl", "bowls", "bowling", "bowler"]),
+  },
+  // Long e is the widest list in the sequence and the one with the most
+  // ways to go wrong, because ea alone says four sounds: /ee/ in reading,
+  // /e/ in bread, /ay/ in great and /er/ in learn.
+  //
+  // Most of that is rules, because the /e/ words come in families that
+  // share a whole word: head, stead, heav, ready, break, great, eather,
+  // easure, ealth, sweat, dead, deaf, death, bread, spread, thread.
+  //
+  // ie carries its own rule, the mirror of long i's. Here ie before a
+  // consonant is the right one -- chief, field, piece, believe, yield --
+  // and ie at the end of a word or before d, r or s is the long i of
+  // applied and magpie, or the two sounds of carried and series. That one
+  // rule settles about forty-five words.
+  //
+  // What is left is named: the er of early and learn, which no rule
+  // separates from the ear of near and nearly; the ay of obey and survey;
+  // and the words where e and a are two sounds, as in idea and area.
+  "long-e": {
+    rules: [
+      /eigh/, /iew/, /ie(?![fclvgpz])/,
+      /head/, /stead/, /heav/, /ready/, /break/, /great/,
+      /eather/, /easure/, /ealth/, /sweat/, /dea[dft]/,
+      /bread|spread|thread|dread/, /eau/, /heart/,
+    ],
+    seams: new Set([
+      // ea saying er, which near and nearly do not
+      "early", "earth", "earthquake", "earn", "earning", "earnest",
+      "eardrum", "learn", "learned", "learning", "learner", "search",
+      "searching", "searcher", "searchable", "research", "researcher",
+      "heard", "pearl", "rehearsal",
+      // ea saying air, and tear, which is two words spelled one way
+      "bearing", "bearer", "wearing", "tearing",
+      "bear", "bears", "wear", "wears", "tear", "tears", "pear", "pears",
+      // ea saying e, with no family to put it in
+      "jealous", "weapon", "meadow", "peasant", "pleasant", "unpleasant",
+      "threaten", "ocean", "breath", "breaths", "breathless",
+      // e and a as two sounds
+      "idea", "area", "urea", "linear", "nuclear", "cereal", "pancreas",
+      "creation", "creative", "reaction", "reagent", "delineate",
+      "preamble", "acreage",
+      // ey saying long a
+      "obey", "survey", "surveying", "surveyor", "convey", "grey",
+      "greyhound",
+      // ei saying long a, long i, or neither
+      "heifer", "foreign", "sovereignty", "surveillance", "seismic",
+      "seismograph",
+      // be + ing, not a vowel team
+      "being",
+      // ei saying long a, and the ey of eye saying long i
+      "vein", "veins", "veil", "reign", "rein", "beige", "eye", "eyes",
+    ]),
+    keep: new Set(),
+  },
   // Long i has the same trouble, and one rule more.
   //
   //   eigh   says long a almost everywhere it appears: eighty, eighteen,
