@@ -27,7 +27,8 @@
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { unsafeWord, unsafeRealWord } from "./lib/not-nonsense.mjs";
-import { soundOfLoose as soundOf, boxesOfWord } from "./lib/word-sounds.mjs";
+import { soundOfLoose as soundOf, boxesOfWord, readingsOf } from "./lib/word-sounds.mjs";
+import { splitWord } from "./lib/syllable-split.mjs";
 import { knownGrapheme } from "./lib/grapheme-sounds.mjs";
 
 const read = (f) => JSON.parse(readFileSync(`scripts/${f}`, "utf8"));
@@ -910,7 +911,66 @@ const IE_BASE =
   /(movie|cookie|rookie|calorie|serie|specie|zombie|brownie|genie|prairie|eerie|collie|birdie|newbie|hippie|veggie)/;
 const ONE_SOUND = /^(th|sh|ch|ph|wh|gh|ck)$/;
 
+// Open syllables, read off the repo's own syllable splitter rather than
+// guessed at with a regex. A vowel at the end of a syllable says its long
+// sound, and both halves of that have to be true: the division has to put
+// the vowel last, and the dictionary has to agree the vowel is long.
+//
+// Spelling alone cannot do it. be/tween and se/cret are open before a blend,
+// so any rule counting one consonant drops them; rab/bit and lit/tle are
+// closed, so any rule allowing a cluster keeps them. And vowel-length.json
+// cannot do it alone either: its own note says unstressed counts as open,
+// which is right for dividing ba/nan/a but would put banana on a sheet about
+// long vowels. The splitter says where the syllable ends and the dictionary
+// says what the vowel says.
+const SPLIT_PRON = read("lib/vowel-length.json");
+const NG_SPLIT = new Set(SPLIT_PRON.ngSplit ?? []);
+const FIRST_VOWEL = SPLIT_PRON.words;
+const CMU_V = /^(AA|AE|AH|AO|AW|AY|EH|ER|EY|IH|IY|OW|OY|UH|UW)/;
+// The long sound OF THAT VOWEL, not merely a long sound. va-ri-ous ends its
+// open syllable on an i that says /e/, which teaches long e and not the long
+// i the sheet is for. y is the one letter with two, as in my and happy.
+const LONG_OF = { a: ["EY"], e: ["IY"], i: ["AY"], o: ["OW"], u: ["UW"], y: ["AY", "IY"] };
+
+function hasOpenSyllable(w, pats) {
+  // The sheet's own vowel has to be the one standing open. og1-02|i is about
+  // i, and anything and carrying end their open syllable on a y, so they
+  // belong to neither the i sheet nor a lesson whose ten are he, go and hi.
+  const want = Array.isArray(pats) && pats.length
+    ? new Set(pats.map((q) => String(q).replace(/-/g, "")).filter((q) => q.length === 1))
+    : null;
+  // The site's own vocabulary decides what a word is here, never
+  // /usr/share/dict/words. The splitter reads compounds, and the system
+  // dictionary holds "ween", so a full dictionary divides between as
+  // bet-ween and hides the open syllable the lesson is about.
+  const r = splitWord(w, (x) => FREQ.has(x), (x) => FIRST_VOWEL[x] ?? null, (x) => NG_SPLIT.has(x));
+  if (!r) return false;
+  for (const sounds of readingsOf(w)) {
+    const vs = sounds.filter((p) => CMU_V.test(p));
+    // One vowel sound per syllable. Where the two disagree the split is not
+    // to be trusted -- the splitter reads times as ti/mes and leaves as
+    // lea/ves, each one syllable with one vowel sound -- so that reading is
+    // passed over rather than used to vouch for the word.
+    if (vs.length !== r.types.length) continue;
+    for (let i = 0; i < r.types.length; i++) {
+      if (r.types[i] !== "open") continue;
+      const part = r.parts[i];
+      const letter = part[part.length - 1];
+      if (want && want.size && !want.has(letter)) continue;
+      if (!(LONG_OF[letter] || []).includes(vs[i])) continue;
+      return true;
+    }
+  }
+  return false;
+}
+
 export const BUILDS = {
+  // One syllable ending in its vowel is the lesson itself: he, go, she. For
+  // anything longer the word has to hold a syllable that ends in a long
+  // vowel, which is what lit-tle, ap-ple, rab-bit and writ-ten do not.
+  // One syllable ending on its vowel is the lesson itself: he, go, she. No
+  // vowel may come before it, or cycle and style slip in on their silent e.
+  "og1-02": (w, pats) => /^[^aeiouy]*[aeiouy]$/.test(w) || hasOpenSyllable(w, pats),
   // Two syllables VC/CV: two consonants stand between the vowels and the word
   // splits between them. y is the consonant in can-yon and the vowel in
   // sun-ny, so both readings are tried. A lone x splits too (ex-act): one
@@ -957,9 +1017,9 @@ export const BUILDS = {
 };
 
 /** Whether the word shows the rule the lesson teaches, not just its letters. */
-export function demonstrates(skill, word) {
+export function demonstrates(skill, word, patterns) {
   const rule = BUILDS[skill];
-  return rule ? rule(String(word).toLowerCase()) : true;
+  return rule ? rule(String(word).toLowerCase(), patterns) : true;
 }
 
 // The poison test, run every build: a structure rule has to accept the words
@@ -1124,7 +1184,7 @@ if (import.meta.main) {
     const carries = (w) =>
       saysTheSound(skill, w, patterns) &&
       saysItsSound(skill, patterns, w) &&
-      demonstrates(skill, w) &&
+      demonstrates(skill, w, patterns) &&
       patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
   // An apostrophe word belongs only to a lesson about apostrophes. Allowing
   // it everywhere put clinton's on a cl-blend list, and a possessive proper

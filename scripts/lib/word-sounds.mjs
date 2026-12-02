@@ -45,6 +45,20 @@ export function say(w) {
   return SOUNDS[w] ? fold(SOUNDS[w].split(" ")) : null;
 }
 
+/**
+ * Every reading of a word, folded, including the ones `say` cannot give.
+ *
+ * `words` holds only the words the dictionary reads a single way, so say()
+ * is null for between, below, grocery and piano -- words whose second
+ * reading is the only one that shows what the lesson teaches. between is
+ * B IH T W IY N in speech and B IY T W IY N when it is read carefully, and
+ * it is the careful one a child is being taught to say.
+ */
+export function readingsOf(w) {
+  const all = READINGS[w] || (SOUNDS[w] ? [SOUNDS[w]] : []);
+  return all.map((r) => fold(String(r).split(" ")));
+}
+
 /*
  * THE GRAPHEMES, with three things the unit reader does differently.
  *
