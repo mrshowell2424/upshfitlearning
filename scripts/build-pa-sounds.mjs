@@ -38,8 +38,26 @@ const PASS = JSON.parse(readFileSync("scripts/reading-passages.json", "utf8")).p
 const HEART = JSON.parse(readFileSync("scripts/reading-heart-words.json", "utf8")).words;
 const MULTI = JSON.parse(readFileSync("scripts/reading-multisyllabic.json", "utf8")).words;
 
-/** Every word any part of this repo might put in front of a child. */
+/**
+ * Every word any part of this repo might put in front of a child.
+ *
+ * Seeded with the words already on file, and that is not laziness. The word
+ * bank now asks this dictionary whether a word says its lesson's sound, so
+ * the bank's contents depend on this file and this file's contents depend
+ * on the bank. Rebuilding one then the other walks in a circle forever: a
+ * word the bank drops is dropped from here, which leaves the bank unable
+ * to judge it, which lets it back in, which puts it back here.
+ *
+ * Only growing settles it. A word that has ever been wanted stays, the set
+ * reaches the whole vocabulary of the content and stops, and both files
+ * come out the same twice running. The cost is a few hundred entries for
+ * words the bank no longer prints, in a file of six thousand.
+ */
 const want = new Set();
+try {
+  const had = JSON.parse(readFileSync("scripts/lib/pa-sounds.json", "utf8")).words;
+  for (const w of Object.keys(had)) want.add(w);
+} catch { /* first run, or the file is gone: start from the sources alone */ }
 const add = (w) => {
   const x = String(w).toLowerCase();
   if (/^[a-z]+$/.test(x) && x.length >= 2) want.add(x);
@@ -56,7 +74,14 @@ for (const k of Object.keys(PASS)) {
 }
 for (const c of CONCEPTS) (c.real || []).forEach(add);
 for (const h of HEART) add(h.word);
-for (const k of Object.keys(MULTI)) (MULTI[k].real || []).forEach(add);
+// Both of the bank's lists, not just the long words. The single-syllable
+// list is printed in front of a class too, and the word bank now asks the
+// dictionary whether each word says its lesson's sound -- a word with no
+// entry gets no answer, and is kept on letters alone.
+for (const k of Object.keys(MULTI)) {
+  (MULTI[k].real || []).forEach(add);
+  (MULTI[k].one || []).forEach(add);
+}
 
 /*
  * One pronunciation per word, and only where the dictionary gives one.

@@ -27,6 +27,8 @@
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { unsafeWord, unsafeRealWord } from "./lib/not-nonsense.mjs";
+import { soundOfLoose as soundOf, boxesOfWord } from "./lib/word-sounds.mjs";
+import { knownGrapheme } from "./lib/grapheme-sounds.mjs";
 
 const read = (f) => JSON.parse(readFileSync(`scripts/${f}`, "utf8"));
 const SPLITS = read("reading-skill-splits.json");
@@ -747,6 +749,107 @@ const LOOKALIKES = {
   },
 };
 
+/**
+ * The sound a lesson teaches, read off the lesson's own words.
+ *
+ * The letter rules above are hand-written, and hand-written is the wrong
+ * shape for this: there are two hundred and thirty lists and every one of
+ * them matched letters. og1-02 is the open-syllable lesson, where the
+ * vowel says its name, and forty-seven of its fifty-one words said the
+ * short sound instead. og3-01 teaches soft g and filled up with garden,
+ * green and got. og5-06 teaches the scribal o of love and come and filled
+ * up with only, over and open. og2-08 teaches the ow of cow and filled up
+ * with window, yellow and snowflake.
+ *
+ * None of that needs naming, because the answer is already written down
+ * twice: the lesson's own ten words say which sound it means, and the
+ * pronouncing dictionary says which sound a word makes. So the allowed
+ * sounds are read off the ten, and every candidate is held to them.
+ *
+ * The dictionary has no opinion on two words in three -- a third are not
+ * in it, and many of the rest have more sounds than boxes, which is what a
+ * schwa does to a word. No opinion means the word passes, and the letter
+ * rules above are what still catches it. This narrows the lists; it does
+ * not empty them.
+ */
+const LESSON_WORDS = (() => {
+  const out = new Map();
+  for (const row of SEQ) out.set(row.key, (row.words || []).map((w) => String(w).toLowerCase()));
+  for (const p of SPELL) {
+    const got = out.get(p.key) || [];
+    out.set(p.key, got.concat(
+      (p.parts || []).flatMap((q) => (q.words || []).map((x) => String(x.word).toLowerCase())),
+    ));
+  }
+  return out;
+})();
+
+/**
+ * Sounds a lesson teaches that its own ten do not happen to show.
+ *
+ * The th of this, that and then. The digraph lesson's four words are ship,
+ * chin, thin and when, so the ten say th is /th/ and never /th/ as in
+ * mother -- but the lesson is about the digraph, and both are it. Without
+ * this, twenty-two true th words come off the sheet.
+ */
+const ALSO_SAYS = { th: ["DH"] };
+
+/**
+ * Does the word make one of the sounds this lesson teaches?
+ *
+ * True also means "the dictionary had nothing to say", which is the answer
+ * two times in three. Only a spelling the dictionary resolves, to a sound
+ * the lesson does not teach, comes back false.
+ */
+export function saysItsSound(skill, patterns, word) {
+  const bare = patterns.map((q) => String(q).replace(/-/g, ""));
+  const allow = allowedSounds(skill, bare);
+  const boxes = boxesOfWord(word);
+  let wrong = false;
+  for (const g of bare) {
+    const want = allow.get(g);
+    if (!want) continue;
+    // A letter inside another grapheme is not that grapheme. The g of
+    // nothing and morning belongs to ng, so those words carry no g at all
+    // and were only ever on the soft-g sheet because a letter matched.
+    // Only for a single letter. There the reading is not in doubt: the g of
+    // nothing is inside ng and the word carries no g. For a longer spelling
+    // the reader's own segmentation is the thing in doubt -- it reads
+    // hopeful without finding an o_e -- so the sound check below is left to
+    // judge those on its own.
+    if (boxes && g.length === 1 && knownGrapheme(g) && !boxes.includes(g)) {
+      wrong = true;
+      continue;
+    }
+    const s = soundOf(word, g);
+    if (s === null) continue;
+    if (want.has(s)) return true;
+    wrong = true;
+  }
+  return !wrong;
+}
+
+// Cached: the lesson's ten are read once per skill, not once per candidate.
+// Without this the bank takes minutes instead of seconds, because every
+// word re-derived the whole lesson's sounds before being judged by them.
+const ALLOW_CACHE = new Map();
+const allowedSounds = (skill, graphemes) => {
+  const ck = `${skill}|${graphemes.join(",")}`;
+  if (ALLOW_CACHE.has(ck)) return ALLOW_CACHE.get(ck);
+  const allow = new Map();
+  for (const w of LESSON_WORDS.get(skill) || []) {
+    for (const g of graphemes) {
+      const s = soundOf(w, g);
+      if (s) allow.set(g, (allow.get(g) || new Set()).add(s));
+    }
+  }
+  for (const [g, extra] of Object.entries(ALSO_SAYS)) {
+    if (allow.has(g)) for (const s of extra) allow.get(g).add(s);
+  }
+  ALLOW_CACHE.set(ck, allow);
+  return allow;
+};
+
 /** Whether the word says what the skill teaches, not just spells it. */
 export function saysTheSound(skill, word) {
   const L = LOOKALIKES[skill];
@@ -904,6 +1007,7 @@ if (import.meta.main) {
     const place = Object.fromEntries(patterns.map((q) => [q, placeOf(`${skill}|${q}`, q)]));
     const carries = (w) =>
       saysTheSound(skill, w) &&
+      saysItsSound(skill, patterns, w) &&
       patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
   // An apostrophe word belongs only to a lesson about apostrophes. Allowing
   // it everywhere put clinton's on a cl-blend list, and a possessive proper

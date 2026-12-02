@@ -76,6 +76,17 @@ const SOUNDS_OF = new Map(
   Object.entries(TABLE).map(([g, s]) => [g, new Set(s.split(" "))]),
 );
 
+/**
+ * Is this a spelling the table knows -- one grapheme, saying one sound?
+ *
+ * Blends, suffixes and rimes are not: cl, -ing, un- and old are two or more
+ * sounds, so there is no single box for them and no sound to check. A
+ * caller asking about one of those is told so, and falls back on letters.
+ */
+export function knownGrapheme(g) {
+  return SOUNDS_OF.has(g);
+}
+
 /** Is this spelling allowed to make this sound? */
 export function spells(grapheme, sound) {
   const set = SOUNDS_OF.get(grapheme);

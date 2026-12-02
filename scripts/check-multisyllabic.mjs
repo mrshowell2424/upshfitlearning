@@ -11,7 +11,7 @@
  *   bun run scripts/check-multisyllabic.mjs
  */
 import { readFileSync } from "node:fs";
-import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, TRI } from "./build-multisyllabic.mjs";
+import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, saysItsSound, TRI } from "./build-multisyllabic.mjs";
 import { unsafeWord, unsafeRealWord } from "./lib/not-nonsense.mjs";
 
 const BANK = JSON.parse(readFileSync("scripts/reading-multisyllabic.json", "utf8"));
@@ -47,8 +47,14 @@ for (const [key, list] of Object.entries(BANK.words)) {
   // a list that drifts back to matching letters fails here: question,
   // vague, sideways and sewing all carry ue, ew or eu and none of them is
   // a long u word.
+  // And the pronouncing dictionary, where it has an opinion. A lesson's own
+  // ten words say which sound it means; a word that spells that sound and
+  // says another one does not belong on the sheet. This is what keeps
+  // already off the long e list, power off the long o list, garden off the
+  // soft g list and only off the scribal o list.
   const carries = (w) =>
     saysTheSound(skill, w) &&
+    saysItsSound(skill, patterns, w) &&
     patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
 
   // 0. nothing here that cannot be printed in front of a class. The real
