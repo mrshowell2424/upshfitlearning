@@ -11,7 +11,7 @@
  *   bun run scripts/check-multisyllabic.mjs
  */
 import { readFileSync } from "node:fs";
-import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, saysItsSound, demonstrates, finalYBase, TRI } from "./build-multisyllabic.mjs";
+import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, saysItsSound, demonstrates, finalYBase, SOUND_BLIND, TRI } from "./build-multisyllabic.mjs";
 import { unsafeWord, unsafeRealWord } from "./lib/not-nonsense.mjs";
 
 const BANK = JSON.parse(readFileSync("scripts/reading-multisyllabic.json", "utf8"));
@@ -54,7 +54,9 @@ for (const [key, list] of Object.entries(BANK.words)) {
   // soft g list and only off the scribal o list.
   const carries = (w) =>
     saysTheSound(skill, w, patterns) &&
-    saysItsSound(skill, patterns, w) &&
+    // og3-06 is judged by its rule, not by what a spelling says: see
+    // SOUND_BLIND, which the builder justifies against the lesson's own ten.
+    (SOUND_BLIND.has(skill) || saysItsSound(skill, patterns, w)) &&
     // The structure rules too. Without this the guard read every word's
     // sounds and never asked whether it showed the rule its lesson teaches,
     // which is how a sheet about y changing to i filled up with into,

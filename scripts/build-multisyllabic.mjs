@@ -292,6 +292,12 @@ export function syllables(w) {
   // didn't has one vowel and two syllables: the n carries the second, which
   // don't does not do, so the n has to follow a consonant.
   if (/[^aeiou]n't$/.test(s)) groups += 1;
+  // dry-ing, fly-ing, say-ing, cop-y-ing. The y and the i are one run of
+  // vowel letters and two syllables, so the count read flying, crying,
+  // saying and buying as one syllable each and put them on single-syllable
+  // cards in fifteen lessons. Word-initial y is the consonant, and yield
+  // keeps its one syllable.
+  groups += (s.slice(1).match(/yi/g) || []).length;
   return Math.max(1, groups);
 }
 
@@ -976,6 +982,18 @@ function hasOpenSyllable(w, pats) {
   return false;
 }
 
+/**
+ * Words that look like a final-y form and are not.
+ *
+ * Putting the y back is the rule, and these are where it lands on a word by
+ * accident: a barrier is not built from barry, nor a terrier from terry, a
+ * harrier from harry, a collier from colly or a clothier from clothy. The
+ * dictionary lists every one of those bases, so nothing mechanical tells
+ * them from carrier, crier, flier, drier and fancier, which are all built
+ * the proper way. English has no rule here, only a list.
+ */
+const NOT_FINAL_Y = new Set(["barrier", "terrier", "harrier", "collier", "clothier"]);
+
 /** The word a final-y form was built from, with its y restored. */
 const Y_ENDINGS = [/iers$/, /iest$/, /iness$/, /iful$/, /ies$/, /ied$/, /ier$/, /ily$/];
 export function finalYBase(w) {
@@ -1032,6 +1050,7 @@ export const BUILDS = {
   // about -- it holds city and carry while holding neither cities nor
   // carried, which is why the finished word cannot be looked up directly.
   "og3-06": (w) => {
+    if (NOT_FINAL_Y.has(w)) return false;
     const base = finalYBase(w);
     // Three letters, because the dictionary lists "ly" and would otherwise
     // vouch for lying, as it would for dying and tying if it listed those.
@@ -1078,6 +1097,38 @@ for (const [skill, rule] of Object.entries(BUILDS)) {
   if (bad.length) {
     throw new Error(
       `BUILDS["${skill}"] rejects its own lesson's words: ${bad.join(", ")}`,
+    );
+  }
+}
+
+/**
+ * Lessons the sound check cannot judge.
+ *
+ * saysItsSound asks what a spelling says. og3-06 does not teach a spelling
+ * saying anything: it teaches y changing to i before a suffix. The i of
+ * babies sits inside the grapheme ie, so the check reports that the word
+ * carries no i at all, and it throws out nine of the lesson's own ten --
+ * cried, happier, babies, funniest, tried, puppies, dried, flies, carried.
+ * A check that rejects the words a lesson was written with is asking the
+ * wrong question of it.
+ *
+ * Nothing is loosened by this. demonstrates() governs these lessons and is
+ * the stricter test: every word has to be a real final-y form, proved by
+ * putting the y back and finding a word.
+ */
+export const SOUND_BLIND = new Set(["og3-06"]);
+
+// Each entry has to earn its place: the check must really reject that
+// lesson's own words, and something else must really be judging them.
+for (const skill of SOUND_BLIND) {
+  const own = (LESSON_WORDS.get(skill) || []).filter((w) => /^[a-z]+$/.test(w));
+  const pats = (SPLITS[skill] || []).map((q) => String(q).replace(/-/g, ""));
+  const spurned = own.filter((w) => !saysItsSound(skill, pats, w));
+  if (!BUILDS[skill]) throw new Error(`SOUND_BLIND has ${skill}, which no rule in BUILDS judges`);
+  if (spurned.length * 2 <= own.length) {
+    throw new Error(
+      `SOUND_BLIND has ${skill}, but the sound check keeps ${own.length - spurned.length} ` +
+        `of its ${own.length} authored words, so it is not the wrong question there`,
     );
   }
 }
@@ -1229,7 +1280,7 @@ if (import.meta.main) {
     const place = Object.fromEntries(patterns.map((q) => [q, placeOf(`${skill}|${q}`, q)]));
     const carries = (w) =>
       saysTheSound(skill, w, patterns) &&
-      saysItsSound(skill, patterns, w) &&
+      (SOUND_BLIND.has(skill) || saysItsSound(skill, patterns, w)) &&
       demonstrates(skill, w, patterns) &&
       patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
   // An apostrophe word belongs only to a lesson about apostrophes. Allowing
