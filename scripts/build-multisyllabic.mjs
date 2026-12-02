@@ -597,6 +597,44 @@ const WHOLE_SKILL_PATTERNS = {
  * is the one common word where that ue is the sound.
  */
 const LOOKALIKES = {
+  // Long i has the same trouble, and one rule more.
+  //
+  //   eigh   says long a almost everywhere it appears: eighty, eighteen,
+  //          neighbor, weighed, freight, sleigh. height is the exception
+  //          English is famous for, so it is named.
+  //   iew    says long u: review, preview, interview, viewer.
+  //   ie     before a consonant says long e: chief, field, piece, believe,
+  //          yield, niece. Before n or t it is not one sound at all --
+  //          science, quiet, client, patient, ancient each break between
+  //          the i and the e, and the long i there is the i on its own.
+  //   igh    is reliable, except where the g ends one word and the h
+  //          starts the next. bighead.
+  //
+  // That leaves ie at the end of a word or before d, r or s, which is
+  // where untie and magpie live, and applied, satisfied, qualified and
+  // allies with them. It is also where carried, easier, studied, happiest
+  // and forties live, and nothing separates the two: carry and apply both
+  // end in a consonant and a y, and the y says long e in one and long i in
+  // the other. So those are named, one at a time, the same as long u's
+  // seams.
+  "long-i": {
+    rules: [/eigh/, /iew/, /ie(?![drs]|$)/],
+    seams: new Set([
+      // -y turning to -ie, where the y said long e
+      "easier", "easiest", "carried", "carrier", "buried", "copied",
+      "hurried", "unhurried", "happier", "happiest", "saltier", "studied",
+      "varied", "steadier", "emptier", "worried", "bodied", "forties",
+      // ie saying long e on its own
+      "barrier", "chandelier", "pannier", "glacier", "cashier", "terrier",
+      "frontier", "colliery", "sierra", "series", "species", "prairie",
+      "calorie", "diesel", "pier", "pierce", "soldier", "goldie",
+      // the i says long i and the e is its own sound after it
+      "hierarchy",
+      // g ends one word, h starts the next
+      "bighead",
+    ]),
+    keep: new Set(["height", "heights", "heighten", "heightened"]),
+  },
   "long-u": {
     rules: [/qu/, /gu[ei]/, /[gq]ue(s|d|ing|ness|ly)?$/, /sew/],
     seams: new Set([
