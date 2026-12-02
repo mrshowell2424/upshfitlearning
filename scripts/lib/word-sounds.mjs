@@ -15,7 +15,10 @@ import { readFileSync } from "node:fs";
 import { units } from "./syllable-split.mjs";
 import { badPair, spells } from "./grapheme-sounds.mjs";
 
-const SOUNDS = JSON.parse(readFileSync("scripts/lib/pa-sounds.json", "utf8")).words;
+const PA = JSON.parse(readFileSync("scripts/lib/pa-sounds.json", "utf8"));
+const SOUNDS = PA.words;
+/** Every reading the dictionary gives, including the words `words` drops. */
+const READINGS = PA.readings || {};
 
 /*
  * THE SOUNDS, COUNTED THE WAY A MAPPING BOX COUNTS THEM.
@@ -27,9 +30,8 @@ const SOUNDS = JSON.parse(readFileSync("scripts/lib/pa-sounds.json", "utf8")).wo
  * dictionary, which is why bird never needed this.
  */
 const CMU_VOWEL = /^(AA|AE|AH|AO|AW|AY|EH|ER|EY|IH|IY|OW|OY|UH|UW)$/;
-export function say(w) {
-  const raw = SOUNDS[w] ? SOUNDS[w].split(" ") : null;
-  if (!raw) return null;
+/** One reading, with each vowel-r folded into a single sound. */
+function fold(raw) {
   const out = [];
   for (const p of raw) {
     const prev = out[out.length - 1];
@@ -37,6 +39,10 @@ export function say(w) {
     else out.push(p);
   }
   return out;
+}
+
+export function say(w) {
+  return SOUNDS[w] ? fold(SOUNDS[w].split(" ")) : null;
 }
 
 /*
@@ -193,24 +199,61 @@ export function soundOf(word, grapheme) {
 export function soundOfLoose(word, grapheme) {
   const w = String(word).toLowerCase();
   if (!/^[a-z]+$/.test(w)) return null;
-  const sounds = say(w);
-  if (!sounds) return null;
   const boxes = boxesOfWord(w);
-  if (!boxes || boxes.length > 24 || sounds.length > 24) return null;
+  if (!boxes || boxes.length > 24) return null;
   const t = boxes.indexOf(grapheme);
   if (t < 0) return null;
 
+  const readings = READINGS[w] || (SOUNDS[w] ? [SOUNDS[w]] : []);
+  if (!readings.length) return null;
+
+  // Every reading that can be lined up has to give the same answer. read is
+  // said two ways and the ea differs, so it has none.
+  //
+  // A reading that cannot be lined up at all is passed over rather than
+  // allowed to veto. The sound table is deliberately tight -- it does not
+  // let a say /e/ -- so the second reading of paragraph, P EH R AH G R AE F,
+  // fits nothing, and treating that as a disagreement threw the word away
+  // over a vowel three letters from the one being asked about.
+  // Each reading is tried both ways round the vowel-r fold. The fold is
+  // right when the reader gives ar as one box, as it does in car, and
+  // wrong when it gives a and r as two, as it does in paragraph -- where
+  // folding left seven sounds against eight boxes and no clear answer.
+  let answer = null;
+  for (const r of readings) {
+    const raw = r.split(" ");
+    if (raw.length > 24) continue;
+    const tries = [raw];
+    const folded = fold(raw);
+    if (folded.length !== raw.length) tries.push(folded);
+    for (const sounds of tries) {
+      const got = soundAt(boxes, sounds, t);
+      if (got === null) continue;
+      if (answer === null) answer = got;
+      else if (answer !== got) return null;
+    }
+  }
+  return answer;
+}
+
+/**
+ * The sound box t takes, lining the boxes up against one reading.
+ *
+ * A box may fall silent -- the e of figure, the b of building -- and how
+ * many fall silent is forced, because every sound must be spoken by
+ * exactly one box. Where more than one lining-up is possible and they
+ * disagree about box t, there is no answer.
+ */
+function soundAt(boxes, sounds, t) {
   const n = boxes.length, m = sounds.length;
-  // reach[i][j]: boxes before i have spoken the sounds before j
   const reach = Array.from({ length: n + 1 }, () => new Uint8Array(m + 1));
   reach[0][0] = 1;
   for (let i = 0; i < n; i++)
     for (let j = 0; j <= m; j++) {
       if (!reach[i][j]) continue;
-      reach[i + 1][j] = 1; // this box is silent
+      reach[i + 1][j] = 1;
       if (j < m && spells(boxes[i], sounds[j])) reach[i + 1][j + 1] = 1;
     }
-  // rest[i][j]: boxes from i can speak the sounds from j, ending together
   const rest = Array.from({ length: n + 1 }, () => new Uint8Array(m + 1));
   rest[n][m] = 1;
   for (let i = n - 1; i >= 0; i--)
@@ -224,7 +267,7 @@ export function soundOfLoose(word, grapheme) {
   const got = new Set();
   for (let j = 0; j <= m; j++) {
     if (!reach[t][j]) continue;
-    if (rest[t + 1][j]) return null; // it could be silent: no answer
+    if (rest[t + 1][j]) return null;
     if (j < m && spells(boxes[t], sounds[j]) && rest[t + 1][j + 1]) got.add(sounds[j]);
   }
   return got.size === 1 ? [...got][0] : null;

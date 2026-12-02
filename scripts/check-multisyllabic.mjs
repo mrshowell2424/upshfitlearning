@@ -53,7 +53,7 @@ for (const [key, list] of Object.entries(BANK.words)) {
   // already off the long e list, power off the long o list, garden off the
   // soft g list and only off the scribal o list.
   const carries = (w) =>
-    saysTheSound(skill, w) &&
+    saysTheSound(skill, w, patterns) &&
     saysItsSound(skill, patterns, w) &&
     patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
 

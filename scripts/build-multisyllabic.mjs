@@ -599,6 +599,32 @@ const WHOLE_SKILL_PATTERNS = {
  * is the one common word where that ue is the sound.
  */
 const LOOKALIKES = {
+  // Soft c and g are not a sound the dictionary has to settle. They are a
+  // position: c and g say /s/ and /j/ when e, i or y follows them, and
+  // their hard sounds everywhere else. A word with no c or g in that
+  // position is not a soft c or soft g word at all, whatever its letters,
+  // and that is most of what was on this sheet -- paragraph, playground,
+  // forgot, grocery, argue, guessing, ignore, groove.
+  //
+  // What the position does not settle is the other direction. get, give,
+  // girl, gift, begin, tiger, together, target, forget, gear and geese all
+  // put e or i after a g that stays hard, and English has no rule for
+  // which, only a list. The dictionary catches those it knows; the rest
+  // are named. Soft c has almost none, which is why this is mostly about g.
+  "og3-01": {
+    rules: [],
+    before: { c: /c[eiy]/, g: /g[eiy]/ },
+    seams: new Set([
+      "get", "gets", "getting", "forget", "forgets", "forgetting",
+      "give", "gives", "given", "giving", "forgive", "forgiven",
+      "girl", "girls", "gift", "gifts", "gill", "gild", "gird",
+      "begin", "begins", "beginning", "beginner", "giggle", "giggling",
+      "gear", "gears", "geese", "gecko", "geyser", "gimmick",
+      "tiger", "tigers", "eager", "eagerly", "together", "altogether",
+      "target", "targets", "cygnet",
+    ]),
+    keep: new Set(),
+  },
   // Long o's trouble is ow, and ow is the least predictable run in
   // English. power and lower, howl and bowl, down and known, tower and
   // mower are the same five letters saying two different things, and no
@@ -851,13 +877,21 @@ const allowedSounds = (skill, graphemes) => {
 };
 
 /** Whether the word says what the skill teaches, not just spells it. */
-export function saysTheSound(skill, word) {
+export function saysTheSound(skill, word, patterns) {
   const L = LOOKALIKES[skill];
   if (!L) return true;
   const w = String(word).toLowerCase();
   if (L.keep.has(w)) return true;
   if (L.seams.has(w)) return false;
-  return !L.rules.some((r) => r.test(w));
+  if (L.rules.some((r) => r.test(w))) return false;
+  // Where a spelling only counts in one position, the word has to put it
+  // there. At least one of the lesson's own spellings must qualify.
+  if (L.before && patterns) {
+    const bare = patterns.map((q) => String(q).replace(/-/g, ""));
+    const ruled = bare.filter((g) => L.before[g]);
+    if (ruled.length && !ruled.some((g) => L.before[g].test(w))) return false;
+  }
+  return true;
 }
 
 export function keysAndPatterns() {
@@ -1006,7 +1040,7 @@ if (import.meta.main) {
     );
     const place = Object.fromEntries(patterns.map((q) => [q, placeOf(`${skill}|${q}`, q)]));
     const carries = (w) =>
-      saysTheSound(skill, w) &&
+      saysTheSound(skill, w, patterns) &&
       saysItsSound(skill, patterns, w) &&
       patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
   // An apostrophe word belongs only to a lesson about apostrophes. Allowing
