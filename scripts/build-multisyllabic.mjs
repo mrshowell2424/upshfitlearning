@@ -144,6 +144,12 @@ function corpus() {
   // changed the word bank, which is how the second rule was found.
   const SKIP = new Set([
     "reading-multisyllabic.json",
+    // Spare words for one lesson, and the answer to the question this guard
+    // asks is no: children have NOT met these on this site. That is the
+    // whole reason the file exists. Harvesting them would put babies and
+    // happiest into the corpus every other list is mined from, and claim a
+    // familiarity the content cannot back. og3-06 reads the file directly.
+    "reading-final-y-words.json",
     "reading-hub-counts.json",
     "reading-resources-counts.json",
     // Project planning, for a teacher. Driving questions, student products
@@ -923,6 +929,12 @@ const ONE_SOUND = /^(th|sh|ch|ph|wh|gh|ck)$/;
 // which is right for dividing ba/nan/a but would put banana on a sheet about
 // long vowels. The splitter says where the syllable ends and the dictionary
 // says what the vowel says.
+// Up here because the rules below check words against it as they load.
+const DICT = dictionary();
+
+/** Words a lesson needs that this site's own pages do not happen to use. */
+const EXTRA = read("reading-final-y-words.json").words || {};
+
 const SPLIT_PRON = read("lib/vowel-length.json");
 const NG_SPLIT = new Set(SPLIT_PRON.ngSplit ?? []);
 const FIRST_VOWEL = SPLIT_PRON.words;
@@ -964,6 +976,17 @@ function hasOpenSyllable(w, pats) {
   return false;
 }
 
+/** The word a final-y form was built from, with its y restored. */
+const Y_ENDINGS = [/iers$/, /iest$/, /iness$/, /iful$/, /ies$/, /ied$/, /ier$/, /ily$/];
+export function finalYBase(w) {
+  // y holds its place before -ing, and only where it was the final y:
+  // cry-ing and bury-ing, not delay-ing or enjoy-ing, whose y is half of a
+  // vowel team and never changes.
+  if (/[bcdfghjklmnpqrstvwxz]ying$/.test(w)) return w.slice(0, -3);
+  for (const re of Y_ENDINGS) if (re.test(w)) return w.replace(re, "y");
+  return null;
+}
+
 export const BUILDS = {
   // One syllable ending in its vowel is the lesson itself: he, go, she. For
   // anything longer the word has to hold a syllable that ends in a long
@@ -998,12 +1021,23 @@ export const BUILDS = {
   // Final y rule: the base's y changed to i before the suffix, or held its
   // place before -ing. A word whose i was never a y teaches nothing here.
   // movie and series end in -ies with no y behind them.
-  "og3-06": (w) =>
-    (/(ied|ier|iers|iest|ies|ily|iness|iful)$/.test(w) && !IE_BASE.test(w)) ||
-    // y holds its place before -ing, but only where it was the final y:
-    // cry-ing and bury-ing, not delay-ing or enjoy-ing, whose y is half of
-    // a vowel team and never changes.
-    /[bcdfghjklmnpqrstvwxz]ying$/.test(w),
+  // Put the y back and see whether a word is left. cries gives cry, carried
+  // carry, happiest happy, business busy, beautiful beauty, crying cry.
+  //
+  // Matching the suffix alone was not enough: it took barrier, chandelier
+  // and pier for happier's relatives, oily for happily's, and tied and lied
+  // for tried's, none of which has a y anywhere behind it. It also let
+  // family through on its own -ily. Asking for the base is the rule itself,
+  // and a base word is the one thing /usr/share/dict/words is reliable
+  // about -- it holds city and carry while holding neither cities nor
+  // carried, which is why the finished word cannot be looked up directly.
+  "og3-06": (w) => {
+    const base = finalYBase(w);
+    // Three letters, because the dictionary lists "ly" and would otherwise
+    // vouch for lying, as it would for dying and tying if it listed those.
+    // Nothing in English puts a y on the end of a two-letter base.
+    return !!base && base.length >= 3 && DICT.has(base);
+  },
   // Doubling rule: the consonant doubled because a vowel suffix followed.
   // all and will hold ll for the FLOSS rule; little holds it for consonant-le.
   // ll, ss, ff and zz are left out on purpose: those doubles are already in
@@ -1025,6 +1059,18 @@ export function demonstrates(skill, word, patterns) {
 // The poison test, run every build: a structure rule has to accept the words
 // the lesson was authored with. If it rejects one, the rule is wrong, and
 // shipping it would quietly empty the sheet instead of correcting it.
+// A spare word has to pass the rule of the lesson it is filed under. The
+// list is hand-written, and a hand-written list is where a typo lives: a
+// misspelling would otherwise be printed as a real word for a child to read.
+for (const [skill, list] of Object.entries(EXTRA)) {
+  const bad = list.filter((w) => !demonstrates(skill, String(w).toLowerCase()));
+  if (bad.length) {
+    throw new Error(
+      `reading-final-y-words.json: ${skill} holds words that fail its own lesson: ${bad.join(", ")}`,
+    );
+  }
+}
+
 for (const [skill, rule] of Object.entries(BUILDS)) {
   const own = (LESSON_WORDS.get(skill) || []).filter((w) => /^[a-z]+$/.test(w));
   const bad = own.filter((w) => !rule(w));
@@ -1070,7 +1116,7 @@ export function keysAndPatterns() {
 /* ----------------------------------------------------------------- build */
 
 const { freq: FREQ, grade: GRADE, sentences: SENTS } = corpus();
-const DICT = dictionary();
+
 /**
  * The runs are taken from the words this site uses, not from the whole
  * dictionary. /usr/share/dict/words is wide enough that almost any run
@@ -1194,8 +1240,13 @@ if (import.meta.main) {
       sibs.some((L) => hits(L, w, placeOf(`${skill}|${L}`, L), `${skill}|${L}`));
     const pick = (from) => {
       const got = [];
+      const had = new Set();
       for (const [w] of from) {
         if (got.length >= TARGET) break;
+        // The spare list and the site's vocabulary overlap, and carrying
+        // was printed twice on one sheet before this looked.
+        if (had.has(w)) continue;
+        had.add(w);
         if (!carries(w) || offPattern(w)) continue;
         if (!apos && w.includes("'")) continue;
         if (HEART.has(w)) continue;
@@ -1203,7 +1254,12 @@ if (import.meta.main) {
       }
       return got;
     };
-    const words = pick(POOL);
+    // The site's own vocabulary first, always, and these only once it is
+    // spent: a word a class has met here beats one it has not.
+    const spare = (EXTRA[skill] || []).map((w) => String(w).toLowerCase());
+    const sparePool = spare.filter((w) => syllables(w) >= 2).map((w) => [w, 0]);
+    const spareOnes = spare.filter((w) => syllables(w) === 1).map((w) => [w, 0]);
+    const words = pick(POOL.concat(sparePool));
     /**
      * Sentences for the partner read, when the switch is on.
      *
@@ -1245,7 +1301,7 @@ if (import.meta.main) {
     // single-syllable list, all four of them on the live lesson page.
     bank[key] = {
       real: words.filter((w) => !unsafeRealWord(w)),
-      one: pick(ONES).filter((w) => !unsafeRealWord(w)),
+      one: pick(ONES.concat(spareOnes)).filter((w) => !unsafeRealWord(w)),
       fake: fakes(words, carries).filter((w) => !unsafeWord(w)),
       sent,
     };

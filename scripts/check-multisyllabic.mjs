@@ -11,7 +11,7 @@
  *   bun run scripts/check-multisyllabic.mjs
  */
 import { readFileSync } from "node:fs";
-import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, saysItsSound, TRI } from "./build-multisyllabic.mjs";
+import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, saysItsSound, demonstrates, finalYBase, TRI } from "./build-multisyllabic.mjs";
 import { unsafeWord, unsafeRealWord } from "./lib/not-nonsense.mjs";
 
 const BANK = JSON.parse(readFileSync("scripts/reading-multisyllabic.json", "utf8"));
@@ -55,6 +55,11 @@ for (const [key, list] of Object.entries(BANK.words)) {
   const carries = (w) =>
     saysTheSound(skill, w, patterns) &&
     saysItsSound(skill, patterns, w) &&
+    // The structure rules too. Without this the guard read every word's
+    // sounds and never asked whether it showed the rule its lesson teaches,
+    // which is how a sheet about y changing to i filled up with into,
+    // nothing and window and still passed.
+    demonstrates(skill, w, patterns) &&
     patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
 
   // 0. nothing here that cannot be printed in front of a class. The real
@@ -75,17 +80,27 @@ for (const [key, list] of Object.entries(BANK.words)) {
     seen.add(w);
   }
 
+  // /usr/share/dict/words holds base words and few of their inflections: it
+  // has city and carry and silly, and none of cities, carried or sillier.
+  // Those are words all the same, and the y rule is what proves it, so a
+  // final-y form is vouched for by the base it was built from.
+  const realWord = (w) => {
+    if (DICT.has(w)) return true;
+    const base = finalYBase(w);
+    return !!base && base.length >= 3 && DICT.has(base);
+  };
+
   for (const w of list.real) {
     real++;
     if (syllables(w) < 2) fail(key, `"${w}" is one syllable`);
     if (!carries(w)) fail(key, `"${w}" does not carry ${patterns.join("/")}`);
-    if (!w.includes("'") && !DICT.has(w)) fail(key, `"${w}" is not a word in the dictionary`);
+    if (!w.includes("'") && !realWord(w)) fail(key, `"${w}" is not a word in the dictionary`);
   }
   for (const w of list.one || []) {
     one++;
     if (syllables(w) !== 1) fail(key, `"${w}" is in the single-syllable list with ${syllables(w)}`);
     if (!carries(w)) fail(key, `"${w}" does not carry ${patterns.join("/")}`);
-    if (!DICT.has(w)) fail(key, `"${w}" is not a word in the dictionary`);
+    if (!realWord(w)) fail(key, `"${w}" is not a word in the dictionary`);
     if (HEART.has(w)) fail(key, `"${w}" is a heart word, taught as an exception`);
   }
   // Sentences for the partner read: long enough to be worth reading, and
