@@ -121,11 +121,89 @@ for (const [key, why] of EMPTY_OK) {
   if (n > 0) fail(key, `exempted as empty (${why}) but holds ${n} words — drop it from EMPTY_OK`);
 }
 
+// Every list in the bank is now sound. The hole the checks above cannot see
+// is the lesson that has no list at all.
+//
+// The builder's multisyllabic switch takes its words from the bank, and
+// where the bank has nothing it falls through to real0 -- the lesson's own
+// ten, which on a Level 3 page are single-syllable words. The page then
+// prints them under a heading that says "Multisyllabic words with the same
+// pattern", and nothing above complains, because the complaint would have
+// to be about a key that is not there. Nine lessons shipped that way: Long
+// a, Long e, Long i, Long o, Long u, All vowel teams, R-controlled er ir ur
+// and the two contraction parts. A teacher who turned the switch on for
+// Long i was handed night, light, high, pie, tie, my.
+//
+// So the check reads the skill list the way the page builds it -- a row of
+// the sequence, plus one entry per part it splits into -- and asks of each
+// whether anything multisyllabic exists to draw on. A skill the page can
+// show is a skill the bank has to cover.
+const MULTI = (() => {
+  const src = readFileSync(
+    "content-reading-materials/science-of-reading/lesson-builder.html",
+    "utf8",
+  );
+  const i = src.indexOf("const MULTI = {");
+  if (i < 0) throw new Error("lesson-builder.html no longer declares MULTI");
+  let depth = 0;
+  const open = src.indexOf("{", i);
+  for (let k = open; k < src.length; k++) {
+    if (src[k] === "{") depth++;
+    else if (src[k] === "}" && --depth === 0)
+      return new Function(`return ${src.slice(open, k + 1)}`)();
+  }
+  throw new Error("lesson-builder.html MULTI is unterminated");
+})();
+
+// The third source, and the one that made the first draft of this check
+// wrong. A skill with an OG pack takes its multisyllabic words from the
+// pack's second reading list, overwriting MULTI for that key:
+//
+//   if (OGD[id]) { const p = OGD[id].p;
+//     MULTI[id] = [...new Set((p.read2 || []).concat((p.ttt && p.ttt[1]) || []))] }
+//
+// Eight lessons are covered that way and by nothing else. A check that
+// reads only the bank and the MULTI literal calls all eight broken, which
+// is how this one first ran: eight names that were never the bug, printed
+// with the seven that were.
+const OG_PACKS = (() => {
+  const src = readFileSync("content-reading-materials/og-packs/og-pack-data.js", "utf8");
+  const win = { OG_PACKS: {} };
+  new Function("window", src)(win);
+  return win.OG_PACKS;
+})();
+const fromPack = (id) => {
+  const pack = OG_PACKS[String(id).replace(/^og/, "")];
+  if (!pack) return [];
+  return [...new Set((pack.read2 || []).concat((pack.ttt && pack.ttt[1]) || []))];
+};
+
+const SPLITS = JSON.parse(readFileSync("scripts/reading-skill-splits.json", "utf8"));
+const SEQ = JSON.parse(readFileSync("scripts/reading-sequence.json", "utf8")).sequence;
+const selectable = [];
+for (const row of SEQ) {
+  selectable.push(row.key);
+  for (const part of SPLITS[row.key] || []) selectable.push(`${row.key}|${part}`);
+}
+// The count is the guard on the guard. A skill list read the wrong way would
+// still pass every assertion below it, on an empty set or on one skill.
+if (selectable.length < 200)
+  fail("skills", `only ${selectable.length} lessons enumerated — the page offers 219`);
+for (const sel of selectable) {
+  const [id, subPat] = [sel.split("|")[0], sel.split("|")[1] || ""];
+  const bank = BANK.words[sel] || (subPat ? null : BANK.words[id]) || { real: [] };
+  const held = fromPack(id).length ? fromPack(id) : MULTI[id] || [];
+  const n = (subPat ? [] : held).concat(bank.real || []).length;
+  if (n === 0 && !EMPTY_OK.has(sel))
+    fail(sel, "no multisyllabic words — the switch falls back to the one-syllable list");
+}
+
 const lists = Object.keys(BANK.words).length;
 const thin = Object.entries(BANK.words).filter(([, l]) => l.real.length < 10).length;
 console.log(`${lists} lists, ${real} multisyllabic, ${one} single-syllable and ${fake} made-up words, every one on its pattern.`);
 console.log(`${sentences} partner-read sentences, each carrying two of its pattern\u2019s words.`);
 console.log(`${EMPTY_OK.size} lists are empty on purpose, named and argued; every other list prints words.`);
+console.log(`${selectable.length} lessons the builder can open, every one with multisyllabic words to switch to.`);
 console.log(`${thin} lists hold fewer than ten real words — English has few two-syllable words on those patterns.`);
 console.log(`\nproblems: ${problems.length}`);
 if (problems.length) {

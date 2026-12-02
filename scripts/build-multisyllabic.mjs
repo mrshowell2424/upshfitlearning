@@ -523,12 +523,64 @@ export function hits(q, w, place = "anywhere", key = "") {
  * A part is its own key, so the ow page never shows oa words. The skill's
  * own key takes every part it has, because "all together" is exactly that.
  */
+/**
+ * The patterns of a skill that is taught whole and never split.
+ *
+ * Nine skills in the sequence have no entry in the splits file, no spelling
+ * pattern and no part-words: they are taught as one page, so nothing ever
+ * needed to name their parts. The bank is keyed off those parts, so each of
+ * them built an empty list, and an empty list is what the lesson builder
+ * falls back on -- straight past the bank to the lesson's own ten, which on
+ * a Level 3 page are single-syllable words. A teacher who turned the
+ * multisyllabic switch on for Long i was handed night, light, high, pie,
+ * tie, my under a heading that says multisyllabic.
+ *
+ * These are not splits. Writing them into reading-skill-splits.json would
+ * give each one sub-pages -- Long i · igh, Long i · ie -- in the builder,
+ * the spelling banks, the word sorts and the passages, which is a sequence
+ * change nobody asked for. They are only what a word has to carry to belong
+ * on the skill's list, so they live here, where only the bank reads them,
+ * and they fill the whole-skill key alone.
+ *
+ * The bank matches spelling, not sound, the same as every list already in
+ * it: ee-ea holds instead and already, oa-ow holds power and flower. These
+ * follow that rule rather than a stricter one, with two exceptions, because
+ * a skill named for one sound can afford a stray less than ee-ea can.
+ *
+ * Long a drops the ea and ey of its own name. Both spellings say long a in
+ * one syllable -- great, break, they, obey -- and almost never in two:
+ * every multisyllabic ea and ey the corpus holds is reading, meaning, money,
+ * honey. ai, ay and eigh carry the sound on their own.
+ *
+ * Long i drops the y of its own name for the same reason the other way
+ * round. Final y says long i in cry and sky and long e in every, only,
+ * nobody, which is what a y list on this page filled up with.
+ */
+const WHOLE_SKILL_PATTERNS = {
+  "er-ir-ur": ["er", "ir", "ur"],
+  "long-a": ["ai", "ay", "eigh"],
+  "long-e": ["ea", "ee", "ey", "ie", "ei"],
+  "long-i": ["igh", "ie"],
+  "long-o": ["oa", "oe", "ow"],
+  "long-u": ["ue", "ew", "eu"],
+  "teams-all": [
+    "ai", "ay", "ea", "ee", "ey", "ie", "ei", "igh",
+    "oa", "oe", "ow", "ue", "ew", "eu", "oo", "ou",
+  ],
+};
+
 export function keysAndPatterns() {
   const out = new Map();
   const partsOf = (id) =>
     SPLITS[id] || (SPELL.find((p) => p.key === id) || {}).parts?.map((x) => x.part) || [];
   for (const row of SEQ) {
     const parts = partsOf(row.key);
+    // Taught whole: the patterns fill the skill's own key and make no parts,
+    // because the builder offers no part page to put them on.
+    if (!parts.length && WHOLE_SKILL_PATTERNS[row.key]) {
+      out.set(row.key, WHOLE_SKILL_PATTERNS[row.key]);
+      continue;
+    }
     if (parts.length) {
       out.set(row.key, parts);
       for (const q of parts) out.set(`${row.key}|${q}`, [q]);
