@@ -894,6 +894,88 @@ export function saysTheSound(skill, word, patterns) {
   return true;
 }
 
+/**
+ * Some lessons teach a structure rather than a sound: where a letter sits, or
+ * how a word was built. A spelling pattern cannot express that. vccv's pattern
+ * is the bare vowels a, e, i, u, so every word holding an "a" matched; og3-06's
+ * is "i" and "y", so "into", "nothing" and "window" landed on a sheet about y
+ * changing to i, and og2-14's is the doubled letters, so "all" and "will" came
+ * to a lesson about doubling before a suffix when nothing in them doubled.
+ *
+ * These rules answer what the pattern cannot: does the word demonstrate the
+ * rule? Each is checked below against the lesson's own authored words, because
+ * a rule that rejects what the author chose is the wrong rule.
+ */
+const IE_BASE =
+  /(movie|cookie|rookie|calorie|serie|specie|zombie|brownie|genie|prairie|eerie|collie|birdie|newbie|hippie|veggie)/;
+const ONE_SOUND = /^(th|sh|ch|ph|wh|gh|ck)$/;
+
+export const BUILDS = {
+  // Two syllables VC/CV: two consonants stand between the vowels and the word
+  // splits between them. y is the consonant in can-yon and the vowel in
+  // sun-ny, so both readings are tried. A lone x splits too (ex-act): one
+  // letter, two sounds. A digraph is one sound and never splits, so "whether"
+  // and "washed" are not VC/CV words.
+  vccv: (w) => {
+    for (const [V, C] of [
+      ["[aeiou]", "[bcdfghjklmnpqrstvwxyz]"],
+      ["[aeiouy]", "[bcdfghjklmnpqrstvwxz]"],
+    ]) {
+      const re = new RegExp(`${V}(?:${C}{2,}|x)${V}`, "g");
+      for (const m of w.match(re) || []) {
+        const cl = m.slice(1, -1);
+        // A digraph is one sound and never splits: whe-ther, wa-shed.
+        if (cl.length === 2 && ONE_SOUND.test(cl)) continue;
+        // Consonant-le takes the consonant before it, so one consonant there
+        // leaves the first syllable open: ta-ble and ma-ple are V/CV, while
+        // lit-tle and ap-ple keep a consonant on each side.
+        if (/l$/.test(cl) && w.endsWith(`${cl}e`) && cl.length < 3) continue;
+        return true;
+      }
+    }
+    return false;
+  },
+  // Final y rule: the base's y changed to i before the suffix, or held its
+  // place before -ing. A word whose i was never a y teaches nothing here.
+  // movie and series end in -ies with no y behind them.
+  "og3-06": (w) =>
+    (/(ied|ier|iers|iest|ies|ily|iness|iful)$/.test(w) && !IE_BASE.test(w)) ||
+    // y holds its place before -ing, but only where it was the final y:
+    // cry-ing and bury-ing, not delay-ing or enjoy-ing, whose y is half of
+    // a vowel team and never changes.
+    /[bcdfghjklmnpqrstvwxz]ying$/.test(w),
+  // Doubling rule: the consonant doubled because a vowel suffix followed.
+  // all and will hold ll for the FLOSS rule; little holds it for consonant-le.
+  // ll, ss, ff and zz are left out on purpose: those doubles are already in
+  // the base, put there by the FLOSS rule, so fill-ed and tall-er double
+  // nothing. Every one of this lesson's own ten doubles p, n, t, g or m.
+  "og2-14": (w) =>
+    /(bb|cc|dd|gg|mm|nn|pp|rr|tt)(ing|ed|er|est|y|en|able|ier|iest|ies)$/.test(w),
+  // Suffix -s: a plural or a verb, not a word that merely ends in s. genus and
+  // status wear a Latin ending, and discuss ends in the FLOSS double.
+  "og1-10": (w) => /[^s]s$/.test(w) && !/(ous|ius|us|is)$/.test(w),
+};
+
+/** Whether the word shows the rule the lesson teaches, not just its letters. */
+export function demonstrates(skill, word) {
+  const rule = BUILDS[skill];
+  return rule ? rule(String(word).toLowerCase()) : true;
+}
+
+// The poison test, run every build: a structure rule has to accept the words
+// the lesson was authored with. If it rejects one, the rule is wrong, and
+// shipping it would quietly empty the sheet instead of correcting it.
+for (const [skill, rule] of Object.entries(BUILDS)) {
+  const own = (LESSON_WORDS.get(skill) || []).filter((w) => /^[a-z]+$/.test(w));
+  const bad = own.filter((w) => !rule(w));
+  if (!own.length) throw new Error(`BUILDS["${skill}"] guards a lesson with no authored words`);
+  if (bad.length) {
+    throw new Error(
+      `BUILDS["${skill}"] rejects its own lesson's words: ${bad.join(", ")}`,
+    );
+  }
+}
+
 export function keysAndPatterns() {
   const out = new Map();
   const partsOf = (id) =>
@@ -1042,6 +1124,7 @@ if (import.meta.main) {
     const carries = (w) =>
       saysTheSound(skill, w, patterns) &&
       saysItsSound(skill, patterns, w) &&
+      demonstrates(skill, w) &&
       patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
   // An apostrophe word belongs only to a lesson about apostrophes. Allowing
   // it everywhere put clinton's on a cl-blend list, and a possessive proper
