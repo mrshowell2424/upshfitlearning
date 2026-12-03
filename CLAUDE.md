@@ -375,6 +375,25 @@ Development `.env.local` should never be committed.
   `x-opennext: 1`, `server: cloudflare`. Nothing in the repo configures any of
   it: no `wrangler` config, no `open-next` config, no workflow, no deploy
   script. It is set up outside the tree, so this entry is the only record of it.
+- **The Cloudflare account is on a free Business plan through Project Galileo**
+  (accepted December 2026). That changes what the dashboard offers, not what
+  this repo builds: WAF custom rules, rate limiting rules and managed rulesets
+  are available where they were not before. Participant support goes to
+  `galileosupport@cloudflare.com`, not the ordinary support queue.
+- **Do not enable Cache Everything, and do not cache a gated path.**
+  `/api/materials/[...path]` is gated per user, and `/planner`, `/lounge` and
+  `/api/auth/*` are authenticated, so a cached response can be handed to the
+  wrong teacher. OpenNext already handles this app's caching; Cloudflare's own
+  Galileo guide recommends Cache Everything, and that recommendation does not
+  apply here.
+- **A managed WAF ruleset goes in Log mode first.** `/api/stripe/webhooks` and
+  `/api/webhooks/substack` are machine POSTs from outside, carrying a signature
+  header rather than a session cookie, which is the exact shape managed rules
+  and bot-score filters reject. Blocking requests
+  scoring under 30, which the Galileo guide suggests, breaks both on the first
+  request. Deploy with action Log, watch Security Events, add exceptions for
+  those two paths, then switch to Block. Payments fail silently when this is
+  wrong, so no one finds out from the site.
 - **`https://upshiftlearning.org` is not the app.** It is the marketing site,
   and it answers every path — `/word-ladders`, `/practice`, anything at all —
   with the same 14.6 KB page and a 200. A post-deploy check pointed there cannot
