@@ -28,7 +28,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { unsafeWord, unsafeRealWord } from "./lib/not-nonsense.mjs";
 import { soundOfLoose as soundOf, boxesOfWord, readingsOf } from "./lib/word-sounds.mjs";
-import { splitWord } from "./lib/syllable-split.mjs";
+import { splitWord, syllableType } from "./lib/syllable-split.mjs";
 import { knownGrapheme } from "./lib/grapheme-sounds.mjs";
 
 const read = (f) => JSON.parse(readFileSync(`scripts/${f}`, "utf8"));
@@ -856,11 +856,29 @@ export function saysItsSound(skill, patterns, word) {
     // the reader's own segmentation is the thing in doubt -- it reads
     // hopeful without finding an o_e -- so the sound check below is left to
     // judge those on its own.
-    if (boxes && g.length === 1 && knownGrapheme(g) && !boxes.includes(g)) {
-      wrong = true;
+    // A split vowel is still that vowel. The o of love and come is boxed as
+    // o_e, where the e is silent and the sound is the o's own, so the word
+    // does carry an o -- unlike the g of nothing, which is inside ng and
+    // says nothing by itself. Six of the scribal-o lesson's own ten are
+    // love, some, glove, come, done and above.
+    const split = `${g}_e`;
+    if (boxes && g.length === 1 && knownGrapheme(g) && word.includes(g)
+        && !boxes.includes(g) && !boxes.includes(split)) {
+      // A swallowed letter only condemns a word that uses none of the
+      // lesson's spellings. The g of nothing is inside ng and the word
+      // carries no c either, so nothing is not a soft-g word. But the e of
+      // supper is inside er while its u is a box of its own, and the u is
+      // what the VC/CV lesson is teaching there; the same for the y of
+      // played, inside ay, beside an -ed the suffix lesson is about.
+      // A suffix never forms a box of its own -- played is p, l, ay, e, d --
+      // so a spelling of more than one letter is looked for in the word
+      // itself, while a single letter still has to stand as its own box.
+      const elsewhere = bare.some((other) => other !== g
+        && (boxes.includes(other) || (other.length > 1 && word.includes(other))));
+      if (!elsewhere) wrong = true;
       continue;
     }
-    const s = soundOf(word, g);
+    const s = soundOfLetter(word, g);
     if (s === null) continue;
     if (want.has(s)) return true;
     wrong = true;
@@ -872,13 +890,27 @@ export function saysItsSound(skill, patterns, word) {
 // Without this the bank takes minutes instead of seconds, because every
 // word re-derived the whole lesson's sounds before being judged by them.
 const ALLOW_CACHE = new Map();
+/**
+ * The sound of a letter, asking after the split vowel where there is one.
+ *
+ * soundOf("love", "o") is null, because the box is o_e and no box is a bare
+ * o. soundOf("love", "o_e") is AH, and soundOf("alone", "o_e") is OW, which
+ * is the whole difference between a scribal o and a long one.
+ */
+const soundOfLetter = (w, g) => {
+  const direct = soundOf(w, g);
+  if (direct !== null || g.length !== 1) return direct;
+  const boxes = boxesOfWord(w);
+  return boxes && boxes.includes(`${g}_e`) ? soundOf(w, `${g}_e`) : null;
+};
+
 const allowedSounds = (skill, graphemes) => {
   const ck = `${skill}|${graphemes.join(",")}`;
   if (ALLOW_CACHE.has(ck)) return ALLOW_CACHE.get(ck);
   const allow = new Map();
   for (const w of LESSON_WORDS.get(skill) || []) {
     for (const g of graphemes) {
-      const s = soundOf(w, g);
+      const s = soundOfLetter(w, g);
       if (s) allow.set(g, (allow.get(g) || new Set()).add(s));
     }
   }
@@ -1071,6 +1103,50 @@ export function suffixBase(w, suf) {
   return c.find((x) => x.length >= 3 && FREQ.has(x)) || null;
 }
 
+// The mirror of the open syllable, for the short-vowel lessons: a syllable
+// that ends on a consonant, with the lesson's own vowel saying its short
+// sound. Short a and short o both have two readings in the dictionary,
+// which is the same vowel in cot and caught.
+const SHORT_OF = { a: ["AE"], e: ["EH"], i: ["IH"], o: ["AA", "AO"], u: ["AH"] };
+
+function hasShortClosed(w, pats) {
+  const want = Array.isArray(pats) && pats.length
+    ? new Set(pats.map((q) => String(q).replace(/-/g, "")).filter((q) => q.length === 1))
+    : null;
+  const vowelOf = (part) => {
+    const m = part.match(/[aeiou]/g);
+    return m && m.length === 1 ? m[0] : null;
+  };
+  const fits = (part, sound) => {
+    if (syllableType(part) !== "closed") return false;
+    const v = vowelOf(part);
+    if (!v || (want && want.size && !want.has(v))) return false;
+    return (SHORT_OF[v] || []).includes(sound);
+  };
+  const r = splitWord(w, (x) => FREQ.has(x), (x) => FIRST_VOWEL[x] ?? null, (x) => NG_SPLIT.has(x));
+  const readings = readingsOf(w);
+  for (const sounds of readings) {
+    const vs = sounds.filter((p) => CMU_V.test(p));
+    // A word the splitter will not divide is one syllable, and then the word
+    // is the syllable: bed, pig, hop. used is closed too and says /yoo/, so
+    // the sound is what keeps it off a short-vowel sheet, not the shape.
+    if (!r) { if (vs.length === 1 && fits(w, vs[0])) return true; continue; }
+    if (vs.length !== r.types.length) continue;
+    for (let i = 0; i < r.types.length; i++) if (fits(r.parts[i], vs[i])) return true;
+  }
+  // Nothing to read it with -- nut is not in the pronouncing dictionary at
+  // all -- so the shape answers alone. That is what the bank did for every
+  // such word before this rule existed; the closed syllable is new.
+  if (!readings.length) {
+    const shape = (part) => {
+      const v = (part.match(/[aeiou]/g) || []);
+      return syllableType(part) === "closed" && v.length === 1 && (!want || !want.size || want.has(v[0]));
+    };
+    return r ? r.parts.some(shape) : shape(w);
+  }
+  return false;
+}
+
 export const BUILDS = {
   // One syllable ending in its vowel is the lesson itself: he, go, she. For
   // anything longer the word has to hold a syllable that ends in a long
@@ -1105,6 +1181,22 @@ export const BUILDS = {
   // Final y rule: the base's y changed to i before the suffix, or held its
   // place before -ing. A word whose i was never a y teaches nothing here.
   // movie and series end in -ies with no y behind them.
+  // Scribal o: the o that says /u/, as in love, some, month and money. The
+  // spelling cannot show it -- love and alone are both o_e -- so the sound
+  // has to answer, and where the dictionary cannot read the word the answer
+  // is no. That keeps postpone, explode, before and ignore off a sheet
+  // whose point is the one sound.
+  "og5-06": (w) => {
+    const s = soundOfLetter(w, "o");
+    return s === "AH" || s === "UH";
+  },
+  // Short vowels, which are a sound and a shape together: the vowel says its
+  // short sound and the syllable it is in closes on a consonant. between,
+  // used, leaves and table all spell a taught vowel and none of them says
+  // one, and the pronouncing dictionary cannot resolve any of the four, so
+  // nothing else was going to keep them off a short-vowel sheet.
+  "cvc-mix": (w, pats) => hasShortClosed(w, pats),
+  "cvc-a": (w, pats) => hasShortClosed(w, pats),
   // A vowel suffix, which means a base word with one added. Spelling alone
   // cannot see it: forest, honest and digest end in -est without ever
   // having had a suffix, and so do often and listen in -en, speed and need
@@ -1203,7 +1295,7 @@ for (const [skill, rule] of Object.entries(BUILDS)) {
  * the stricter test: every word has to be a real final-y form, proved by
  * putting the y back and finding a word.
  */
-export const SOUND_BLIND = new Set(["og3-06", "og2-12"]);
+export const SOUND_BLIND = new Set(["og3-06"]);
 
 // Each entry has to earn its place: the check must really reject that
 // lesson's own words, and something else must really be judging them.
