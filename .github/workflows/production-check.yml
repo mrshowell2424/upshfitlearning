@@ -1,0 +1,79 @@
+# Does the site still serve what it exists to serve?
+#
+# External on purpose. Cloudflare's own monitors are built to probe an origin
+# server, and this site has none -- the Worker is the application -- so a
+# Cloudflare-side check either cannot fire or is Cloudflare checking itself.
+# A GitHub runner fetches over the public internet and exercises the whole
+# path: DNS, the edge, the Worker, the database behind it.
+#
+# It asserts on CONTENT, not on a status code. /word-ladders returns 200 and
+# 103 KB whether or not a ladder rendered, and so does upshiftlearning.org for
+# every path there is. The strings below appear on the ladder and NOT on the
+# bare index, which is what makes a pass mean something. "Rung 1 of 6" and
+# "long-i" both appear on the index too -- they look like good checks and are
+# not.
+#
+# Failures email the repo owner through GitHub's own notifications, so there
+# is no address to configure here and none stored in the repo.
+
+name: Production check
+
+on:
+  schedule:
+    # Every 30 minutes. Each run bills a full minute, so this is ~1,440 a
+    # month: inside the free allowance for a private repo, free outright for
+    # a public one. Going to */10 triples that and would exceed it.
+    - cron: "*/30 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ladder:
+    name: The long-i ladder renders
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch the ladder and check what came back
+        env:
+          URL: "https://hub.upshiftlearning.com/word-ladders?p=long-i"
+          # The clue for rung 1, not the answer: student view hides the answer
+          # and would turn this red on a working site.
+          MUST_CONTAIN: "Change the first h to s."
+        run: |
+          set -uo pipefail
+
+          # A push triggers the Cloudflare build, which takes a couple of
+          # minutes. Retrying rather than sleeping a fixed time means the
+          # scheduled runs stay fast and only a deploy pays the wait.
+          attempts=10
+          delay=30
+
+          for i in $(seq 1 "$attempts"); do
+            body=$(mktemp)
+            code=$(curl -sS --max-time 25 -o "$body" -w '%{http_code}' "$URL" || echo 000)
+            size=$(wc -c < "$body")
+
+            if [ "$code" = "200" ] && grep -qF -- "$MUST_CONTAIN" "$body"; then
+              echo "OK  attempt $i: HTTP $code, ${size} bytes, found the clue text."
+              exit 0
+            fi
+
+            if [ "$code" = "200" ]; then
+              echo "attempt $i/$attempts: HTTP 200 and ${size} bytes, but the page did NOT contain: $MUST_CONTAIN"
+            else
+              echo "attempt $i/$attempts: HTTP $code (expected 200)"
+            fi
+
+            [ "$i" -lt "$attempts" ] && sleep "$delay"
+          done
+
+          echo ""
+          echo "::error::$URL did not serve the long-i ladder after $attempts attempts over $(( attempts * delay / 60 )) minutes."
+          echo "Last response was HTTP $code at ${size} bytes."
+          echo "A 200 at full size with the clue missing means the page shell rendered and the ladder did not,"
+          echo "which is the case a status-code check would have called healthy."
+          exit 1
