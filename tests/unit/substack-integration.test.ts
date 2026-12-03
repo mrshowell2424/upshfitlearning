@@ -1,4 +1,8 @@
 import { describe, it, expect, beforeEach } from "vitest";
+import {
+  verifyWebhookSignature,
+  signWebhookBody,
+} from "@/lib/utils/webhook-signature";
 
 // Mock Substack webhook types
 interface SubstackArticle {
@@ -308,24 +312,51 @@ describe("Substack Integration", () => {
     });
   });
 
+  // These used to assert that the string "sha256=abc123def456" contains
+  // "sha256=", which is true of any string anyone types and was true while the
+  // route verified nothing at all. They now run the verifier the route runs.
   describe("Signature Verification", () => {
-    it("verifies webhook signature", () => {
-      const signature = "sha256=abc123def456";
-      expect(signature).toContain("sha256=");
+    const SECRET = "test-webhook-secret";
+    const BODY = JSON.stringify({ type: "publication.created", data: { slug: "a" } });
+
+    it("accepts a signature made with the same secret and body", async () => {
+      const sig = await signWebhookBody(BODY, SECRET);
+      expect(sig.startsWith("sha256=")).toBe(true);
+      expect(await verifyWebhookSignature(BODY, sig, SECRET)).toBe(true);
     });
 
-    it("rejects invalid signatures", () => {
-      const signature = "invalid_signature";
-      const isValid = signature.includes("sha256=");
-
-      expect(isValid).toBe(false);
+    it("accepts the bare hex, without the sha256= prefix", async () => {
+      const sig = await signWebhookBody(BODY, SECRET);
+      expect(await verifyWebhookSignature(BODY, sig.slice(7), SECRET)).toBe(true);
     });
 
-    it("rejects missing signature", () => {
-      const signature = undefined;
-      const isValid = signature !== undefined;
+    it("rejects a signature made with a different secret", async () => {
+      const sig = await signWebhookBody(BODY, "not-the-secret");
+      expect(await verifyWebhookSignature(BODY, sig, SECRET)).toBe(false);
+    });
 
-      expect(isValid).toBe(false);
+    it("rejects a good signature over a body that was then changed", async () => {
+      const sig = await signWebhookBody(BODY, SECRET);
+      const tampered = JSON.stringify({ type: "publication.created", data: { slug: "b" } });
+      expect(await verifyWebhookSignature(tampered, sig, SECRET)).toBe(false);
+    });
+
+    it("rejects invalid signatures", async () => {
+      expect(await verifyWebhookSignature(BODY, "invalid_signature", SECRET)).toBe(false);
+      expect(await verifyWebhookSignature(BODY, "sha256=zzzz", SECRET)).toBe(false);
+      expect(await verifyWebhookSignature(BODY, "sha256=abc", SECRET)).toBe(false);
+    });
+
+    it("rejects missing signature", async () => {
+      expect(await verifyWebhookSignature(BODY, undefined, SECRET)).toBe(false);
+      expect(await verifyWebhookSignature(BODY, null, SECRET)).toBe(false);
+      expect(await verifyWebhookSignature(BODY, "", SECRET)).toBe(false);
+    });
+
+    it("rejects everything when the secret is unset, rather than letting it by", async () => {
+      const sig = await signWebhookBody(BODY, SECRET);
+      expect(await verifyWebhookSignature(BODY, sig, undefined)).toBe(false);
+      expect(await verifyWebhookSignature(BODY, sig, "")).toBe(false);
     });
 
     it("validates timestamp to prevent replay attacks", () => {
