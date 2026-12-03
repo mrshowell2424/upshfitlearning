@@ -32,10 +32,16 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-# .env.example is the template CLAUDE.md points newcomers at, so it ships.
-# It holds placeholders only -- no real key, token or connection string goes in
-# here. Everything else matching .env* stays ignored, .env.local above all.
+# The two templates ship: .env.example is what CLAUDE.md points newcomers at,
+# and .env.production.example is the deploy checklist. Both hold placeholders
+# only -- no real key, token or connection string goes in either one.
+#
+# Named one at a time on purpose. `!.env*.example` would be shorter and would
+# also ship the next template somebody adds, before anyone had read it. A file
+# earns its way out of this list by being checked, not by being named well.
+# Everything else matching .env* stays ignored, .env.local above all.
 !.env.example
+!.env.production.example
 
 # vercel
 .vercel
