@@ -77,3 +77,205 @@ jobs:
           echo "A 200 at full size with the clue missing means the page shell rendered and the ladder did not,"
           echo "which is the case a status-code check would have called healthy."
           exit 1
+
+  # ---------------------------------------------------------------------
+  # The lesson builder. Unlike the ladder, this page is GATED
+  # (src/app/api/materials/[...path]/route.ts), so an anonymous fetch can
+  # never see its content. That splits the check in two.
+  #
+  # This job is the half that needs no credentials. It proves the Worker is
+  # up and the route is executing, and it proves the gate is still CLOSED --
+  # a 200, or the builder's own text coming back to a caller holding no
+  # token, is gated material leaking to the public internet.
+  #
+  # What it cannot prove: that the builder is actually in the database. The
+  # gate runs before the row lookup, so a wiped reading_materials table
+  # returns this same 401. That is what the `builder` job below is for.
+  # ---------------------------------------------------------------------
+  builder-gate:
+    name: The lesson builder is up and still gated
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      has_creds: ${{ steps.creds.outputs.has }}
+    steps:
+      - name: Fetch the builder with no credentials
+        env:
+          URL: "https://hub.upshiftlearning.com/api/materials/science-of-reading/lesson-builder.html"
+          # Text from LOCKED_PAGE in the route. Its presence means the route
+          # ran and refused us, rather than the edge serving an error page.
+          MUST_CONTAIN: "SIGN IN REQUIRED"
+          # Text from the builder itself. To an anonymous caller this must be
+          # absent. If it ever appears here, the gate has opened.
+          MUST_NOT_CONTAIN: "WHAT TO PRINT"
+        run: |
+          set -uo pipefail
+          code=000
+          size=0
+          attempts=10
+          delay=30
+
+          i=0
+          while [ "$i" -lt "$attempts" ]; do
+            i=$(( i + 1 ))
+            body=$(mktemp)
+            code=$(curl -sS --max-time 25 -o "$body" -w '%{http_code}' \
+                     -H 'Accept: text/html' "$URL" || echo 000)
+            size=$(wc -c < "$body")
+
+            # Checked first and never retried: a leak is not a transient fault,
+            # and retrying one just means ten more people could have read it.
+            if grep -qF -- "$MUST_NOT_CONTAIN" "$body"; then
+              echo "::error::$URL served gated builder content to a request carrying no token."
+              echo "HTTP $code, ${size} bytes, and the page contained: $MUST_NOT_CONTAIN"
+              echo "This is the gate in src/app/api/materials/[...path]/route.ts failing open."
+              exit 1
+            fi
+
+            if [ "$code" = "401" ] && grep -qF -- "$MUST_CONTAIN" "$body"; then
+              echo "OK  attempt $i: HTTP $code, ${size} bytes, the gate refused us as it should."
+              exit 0
+            fi
+
+            echo "attempt $i/$attempts: HTTP $code at ${size} bytes, locked-page text present: no"
+            [ "$i" -lt "$attempts" ] && sleep "$delay"
+          done
+
+          echo ""
+          echo "::error::$URL did not return a proper 401 locked page after $attempts attempts."
+          echo "Last response was HTTP $code at ${size} bytes."
+          echo "A 404 or 500 here means the route is broken, not that the content is protected."
+          exit 1
+
+      - name: Are monitoring credentials configured?
+        id: creds
+        env:
+          MONITOR_EMAIL: ${{ secrets.MONITOR_EMAIL }}
+          MONITOR_PASSWORD: ${{ secrets.MONITOR_PASSWORD }}
+        run: |
+          set -uo pipefail
+          if [ -n "${MONITOR_EMAIL}" ] && [ -n "${MONITOR_PASSWORD}" ]; then
+            echo "has=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::MONITOR_EMAIL / MONITOR_PASSWORD are not set, so the builder" \
+                 "CONTENT check is skipped. Only the gate was checked, and the gate returns" \
+                 "401 whether or not the builder is in the database."
+          fi
+
+  # ---------------------------------------------------------------------
+  # The half that proves the builder actually renders.
+  #
+  # mayReadMaterials() accepts a bearer token as well as the browser cookie,
+  # so this signs in to Supabase as a monitoring account and fetches the page
+  # the way a teacher's browser would.
+  #
+  # It is a separate job on purpose. With no credentials set it SKIPS rather
+  # than passing: a check that cannot run must not report green, which is the
+  # mistake that left the old signature test passing for months.
+  #
+  # To turn it on, add two repository secrets -- MONITOR_EMAIL and
+  # MONITOR_PASSWORD -- for an ordinary signed-in account used for nothing
+  # else. No paid tier is needed; the gate asks only for an account.
+  # ---------------------------------------------------------------------
+  builder:
+    name: The lesson builder renders
+    needs: builder-gate
+    if: needs.builder-gate.outputs.has_creds == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Sign in, fetch the builder, and check what came back
+        env:
+          URL: "https://hub.upshiftlearning.com/api/materials/science-of-reading/lesson-builder.html"
+          # Optional. Unset is normal: the step falls back to the public
+          # project URL and publishable key, same as the app does.
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          MONITOR_EMAIL: ${{ secrets.MONITOR_EMAIL }}
+          MONITOR_PASSWORD: ${{ secrets.MONITOR_PASSWORD }}
+          # "WHAT TO PRINT" is the print chooser's heading. It is built by an
+          # adaptation rule in scripts/seed-reading-materials.ts and does NOT
+          # appear in content-reading-materials/.../lesson-builder.html, so
+          # finding it proves the seeded row is current, not merely present.
+          # A string from the source file would pass on a stale pre-seed row.
+          MUST_CONTAIN: "WHAT TO PRINT"
+        run: |
+          set -uo pipefail
+
+          echo "::add-mask::$MONITOR_EMAIL"
+          echo "::add-mask::$MONITOR_PASSWORD"
+
+          # Both of these are public values -- the project URL and the
+          # publishable anon key -- and src/lib/auth/entitlement.ts already
+          # carries the same pair as its own fallback. The secrets are read
+          # first so a project move needs no edit here.
+          sb_url="${SUPABASE_URL:-https://qiupwcnjwxirnnmizgvd.supabase.co}"
+          sb_key="${SUPABASE_KEY:-sb_publishable_uejy_XnOpWbVZKrZ2Z_3Mg_5KRrZuKJ}"
+
+          # jq builds the body so a password containing a quote or a backslash
+          # cannot break out of the JSON. A temp file rather than a process
+          # substitution: the password never becomes a command-line argument.
+          cred=$(mktemp)
+          jq -nc --arg e "$MONITOR_EMAIL" --arg p "$MONITOR_PASSWORD" \
+             '{email:$e,password:$p}' > "$cred"
+
+          auth=$(mktemp)
+          code=$(curl -sS --max-time 25 -o "$auth" -w '%{http_code}' \
+                   -X POST "${sb_url}/auth/v1/token?grant_type=password" \
+                   -H "apikey: ${sb_key}" \
+                   -H 'Content-Type: application/json' \
+                   --data-binary @"$cred" || echo 000)
+          rm -f "$cred"
+
+          token=$(jq -r '.access_token // empty' "$auth")
+          if [ -z "$token" ]; then
+            echo "::error::Could not sign in to Supabase (HTTP $code). The builder was not checked."
+            echo "Reason given: $(jq -r '.msg // .error_description // .error // "no message"' "$auth")"
+            echo "Fix MONITOR_EMAIL / MONITOR_PASSWORD, or clear them to skip this job."
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          echo "Signed in. Fetching the builder."
+
+          code=000
+          size=0
+          attempts=10
+          delay=30
+
+          i=0
+          while [ "$i" -lt "$attempts" ]; do
+            i=$(( i + 1 ))
+            body=$(mktemp)
+            # 60s, not 25: the builder is ~6.8MB, most of it the embedded
+            # lesson data. A tight timeout here would read as an outage.
+            code=$(curl -sS --max-time 60 -o "$body" -w '%{http_code}' \
+                     -H 'Accept: text/html' -H "Authorization: Bearer $token" "$URL" || echo 000)
+            size=$(wc -c < "$body")
+
+            if [ "$code" = "200" ] && grep -qF -- "$MUST_CONTAIN" "$body"; then
+              # The marker sits 8.5% into the document, so on its own it would
+              # also be found in a response that was cut off just after it.
+              # The closing tag is the last thing in the file.
+              if [ "$(tail -c 8 "$body" | tr -d '[:space:]')" = "</html>" ]; then
+                echo "OK  attempt $i: HTTP $code, ${size} bytes, print chooser present, document complete."
+                exit 0
+              fi
+              echo "attempt $i/$attempts: HTTP 200 at ${size} bytes with the chooser, but the body was truncated."
+            elif [ "$code" = "200" ]; then
+              echo "attempt $i/$attempts: HTTP 200 and ${size} bytes, but the page did NOT contain: $MUST_CONTAIN"
+            elif [ "$code" = "401" ]; then
+              echo "attempt $i/$attempts: HTTP 401 -- the token was refused."
+            else
+              echo "attempt $i/$attempts: HTTP $code (expected 200)"
+            fi
+
+            [ "$i" -lt "$attempts" ] && sleep "$delay"
+          done
+
+          echo ""
+          echo "::error::$URL did not serve the lesson builder after $attempts attempts over $(( attempts * delay / 60 )) minutes."
+          echo "Last response was HTTP $code at ${size} bytes."
+          echo "A 200 missing the chooser means the row in reading_materials is stale or gone:"
+          echo "re-run bun --env-file=.env.local run scripts/seed-reading-materials.ts"
+          exit 1
