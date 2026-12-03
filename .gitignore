@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# .env.example is the template CLAUDE.md points newcomers at, so it ships.
+# It holds placeholders only -- no real key, token or connection string goes in
+# here. Everything else matching .env* stays ignored, .env.local above all.
+!.env.example
 
 # vercel
 .vercel
