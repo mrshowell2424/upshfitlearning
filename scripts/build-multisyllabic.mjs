@@ -149,7 +149,7 @@ function corpus() {
     // whole reason the file exists. Harvesting them would put babies and
     // happiest into the corpus every other list is mined from, and claim a
     // familiarity the content cannot back. og3-06 reads the file directly.
-    "reading-final-y-words.json",
+    "reading-spare-words.json",
     "reading-hub-counts.json",
     "reading-resources-counts.json",
     // Project planning, for a teacher. Driving questions, student products
@@ -938,8 +938,14 @@ const ONE_SOUND = /^(th|sh|ch|ph|wh|gh|ck)$/;
 // Up here because the rules below check words against it as they load.
 const DICT = dictionary();
 
+// Up here for the same reason: a rule below asks whether a word's base is
+// one this site uses, and /usr/share/dict/words cannot answer it. web2 is
+// both too wide and too narrow -- it vouches for cit, bod, carr and
+// vocabular, and it does not hold box.
+const { freq: FREQ, grade: GRADE, sentences: SENTS } = corpus();
+
 /** Words a lesson needs that this site's own pages do not happen to use. */
-const EXTRA = read("reading-final-y-words.json").words || {};
+const EXTRA = read("reading-spare-words.json").words || {};
 
 const SPLIT_PRON = read("lib/vowel-length.json");
 const NG_SPLIT = new Set(SPLIT_PRON.ngSplit ?? []);
@@ -1005,6 +1011,66 @@ export function finalYBase(w) {
   return null;
 }
 
+/**
+ * Words that end in a suffix's letters without ever having had the suffix.
+ *
+ * The base test asks whether what is left is a word this site uses, and
+ * these are where that lands on one by accident: forest is not for + est,
+ * listen is not list + en, story is not store + y. There is no rule to be
+ * had, only the list, the same as the hard g of get and give.
+ */
+const NOT_SUFFIXED = new Set([
+  // -est, where the letters are part of the word
+  "forest", "honest", "modest", "digest", "interest", "earnest", "harvest",
+  "contest", "protest", "request", "suggest", "arrest", "invest", "conquest",
+  "tempest", "molest", "detest", "infest", "manifest", "midwest", "bequest",
+  // -en
+  "mitten", "listen", "pollen", "sixteen", "chicken", "baleen", "kitten",
+  "garden", "siren", "oxygen", "hyphen", "often", "women", "children",
+  "citizen", "linen", "oven", "raven", "heaven", "seven", "eleven", "dozen",
+  "molten", "sudden", "warren", "burden", "sullen", "solemn",
+  // -y, nouns that merely end in one
+  "every", "story", "carry", "battery", "tiny", "busy", "ready", "forty",
+  "city", "sixty", "eighty", "copy", "army", "vary", "pony", "ruby", "treaty",
+  "county", "factory", "auditory", "multiply", "difficulty", "delivery",
+  "recovery", "discovery", "treasury", "scary", "very", "many", "only",
+  "early", "body", "duty", "party", "lady", "baby", "puppy", "penny", "berry",
+  "cherry", "candy", "daisy", "hobby", "memory", "library", "grocery",
+  "category", "community", "activity", "university", "company", "country",
+  "family", "enemy", "study", "hurry", "worry", "marry", "empty", "apply",
+  "reply", "supply", "deny", "rely", "bury", "carry", "ally", "jury", "glory",
+  // -y again: nouns built with a different suffix altogether, and two
+  // combining forms the Greek lessons put in the vocabulary, which are not
+  // words at all. mary is somebody's name.
+  "mary", "graphy", "logy", "servery", "bravery", "policy", "subsidy",
+  "dependency", "sensory", "honesty", "monarchy", "photography", "regulatory",
+  "victory", "injury", "symphony", "economy", "anatomy", "autonomy",
+  "philosophy", "geography", "biology", "geology", "theory", "memory",
+]);
+
+/**
+ * The base a vowel suffix was added to, or null.
+ *
+ * The base has to be a word THIS SITE USES, not one web2 lists. Asked of
+ * the dictionary, every is ever, story is store, city is cit, body is bod,
+ * carry is carr, sudden is sudd and vocabulary is vocabular, and a lesson
+ * about adding -y to dust fills up with words that never had a suffix. The
+ * site's own vocabulary knows jump, land, dust and wind and knows none of
+ * those stems.
+ */
+const VOWEL_SUF = ["ed", "ing", "est", "en", "es", "y"];
+const DOUBLED = /([bcdfglmnprstz])\1$/;
+export function suffixBase(w, suf) {
+  if (!w.endsWith(suf) || w.length < suf.length + 3) return null;
+  const stem = w.slice(0, -suf.length);
+  const c = [stem, stem + "e"];                                  // jump, bake
+  if (DOUBLED.test(stem)) c.push(stem.slice(0, -1));             // hopped -> hop
+  if (/i$/.test(stem)) c.push(stem.slice(0, -1) + "y");          // carried -> carry
+  if (/[bcdfghjklmnpqrstvwxz]{2}$/.test(stem))
+    c.push(stem.slice(0, -1) + "e" + stem.slice(-1));            // hungry -> hunger
+  return c.find((x) => x.length >= 3 && FREQ.has(x)) || null;
+}
+
 export const BUILDS = {
   // One syllable ending in its vowel is the lesson itself: he, go, she. For
   // anything longer the word has to hold a syllable that ends in a long
@@ -1039,6 +1105,27 @@ export const BUILDS = {
   // Final y rule: the base's y changed to i before the suffix, or held its
   // place before -ing. A word whose i was never a y teaches nothing here.
   // movie and series end in -ies with no y behind them.
+  // A vowel suffix, which means a base word with one added. Spelling alone
+  // cannot see it: forest, honest and digest end in -est without ever
+  // having had a suffix, and so do often and listen in -en, speed and need
+  // in -ed, king and thing in -ing.
+  "og2-12": (w, pats) => {
+    if (NOT_SUFFIXED.has(w)) return false;
+    const want = (pats && pats.length ? pats : VOWEL_SUF).map((q) => String(q).replace(/-/g, ""));
+    return want.some((suf) => {
+      // -ly is its own suffix and not this one. simply, probably, gently and
+      // generally were arriving on the -y sheet, which is for the y added to
+      // a noun: dust, dusty.
+      if (suf === "y" && /ly$/.test(w)) return false;
+      const base = suffixBase(w, suf);
+      if (!base) return false;
+      // -es goes on after a hiss and after o: boxes, dishes, benches, buses,
+      // potatoes. Every one of the lesson's own ten does. leaves and comes
+      // take a bare -s and belong to another lesson.
+      if (suf === "es" && !/([sxz]|ch|sh|o)$/.test(base)) return false;
+      return true;
+    });
+  },
   // Put the y back and see whether a word is left. cries gives cry, carried
   // carry, happiest happy, business busy, beautiful beauty, crying cry.
   //
@@ -1085,7 +1172,7 @@ for (const [skill, list] of Object.entries(EXTRA)) {
   const bad = list.filter((w) => !demonstrates(skill, String(w).toLowerCase()));
   if (bad.length) {
     throw new Error(
-      `reading-final-y-words.json: ${skill} holds words that fail its own lesson: ${bad.join(", ")}`,
+      `reading-spare-words.json: ${skill} holds words that fail its own lesson: ${bad.join(", ")}`,
     );
   }
 }
@@ -1116,7 +1203,7 @@ for (const [skill, rule] of Object.entries(BUILDS)) {
  * the stricter test: every word has to be a real final-y form, proved by
  * putting the y back and finding a word.
  */
-export const SOUND_BLIND = new Set(["og3-06"]);
+export const SOUND_BLIND = new Set(["og3-06", "og2-12"]);
 
 // Each entry has to earn its place: the check must really reject that
 // lesson's own words, and something else must really be judging them.
@@ -1166,7 +1253,7 @@ export function keysAndPatterns() {
 
 /* ----------------------------------------------------------------- build */
 
-const { freq: FREQ, grade: GRADE, sentences: SENTS } = corpus();
+
 
 /**
  * The runs are taken from the words this site uses, not from the whole

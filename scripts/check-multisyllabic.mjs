@@ -11,7 +11,7 @@
  *   bun run scripts/check-multisyllabic.mjs
  */
 import { readFileSync } from "node:fs";
-import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, saysItsSound, demonstrates, finalYBase, SOUND_BLIND, TRI } from "./build-multisyllabic.mjs";
+import { syllables, hits, placeOf, keysAndPatterns, saysTheSound, saysItsSound, demonstrates, finalYBase, suffixBase, SOUND_BLIND, TRI } from "./build-multisyllabic.mjs";
 import { unsafeWord, unsafeRealWord } from "./lib/not-nonsense.mjs";
 
 const BANK = JSON.parse(readFileSync("scripts/reading-multisyllabic.json", "utf8"));
@@ -86,10 +86,15 @@ for (const [key, list] of Object.entries(BANK.words)) {
   // has city and carry and silly, and none of cities, carried or sillier.
   // Those are words all the same, and the y rule is what proves it, so a
   // final-y form is vouched for by the base it was built from.
+  const SUF = ["ed", "ing", "est", "en", "es", "y"];
   const realWord = (w) => {
     if (DICT.has(w)) return true;
-    const base = finalYBase(w);
-    return !!base && base.length >= 3 && DICT.has(base);
+    const y = finalYBase(w);
+    if (y && y.length >= 3 && DICT.has(y)) return true;
+    // A base word with a vowel suffix on it is a word, whatever web2 holds:
+    // it lists tall and steep and neither tallest nor steepest, the same
+    // gap that hides cities behind city.
+    return SUF.some((suf) => suffixBase(w, suf));
   };
 
   for (const w of list.real) {
