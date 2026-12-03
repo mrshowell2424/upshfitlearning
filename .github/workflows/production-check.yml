@@ -20,10 +20,17 @@ name: Production check
 
 on:
   schedule:
-    # Every 30 minutes. Each run bills a full minute, so this is ~1,440 a
-    # month: inside the free allowance for a private repo, free outright for
-    # a public one. Going to */10 triples that and would exceed it.
-    - cron: "*/30 * * * *"
+    # Twice an hour, at :07 and :37 rather than :00 and :30.
+    #
+    # It was "*/30 * * * *" and fired exactly zero times in the ten hours
+    # after it was added, while push-triggered runs worked all along. GitHub
+    # documents that scheduled runs are delayed, and may be dropped outright,
+    # when load is high, and names the start of the hour as the worst slot --
+    # which is precisely where */30 puts both of its runs. Offsetting costs
+    # nothing and is the documented remedy.
+    #
+    # Free either way: this repo is public, so Actions minutes are unmetered.
+    - cron: "7,37 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
