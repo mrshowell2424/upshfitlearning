@@ -848,40 +848,34 @@ export function saysItsSound(skill, patterns, word) {
   for (const g of bare) {
     const want = allow.get(g);
     if (!want) continue;
-    // A letter inside another grapheme is not that grapheme. The g of
-    // nothing and morning belongs to ng, so those words carry no g at all
-    // and were only ever on the soft-g sheet because a letter matched.
-    // Only for a single letter. There the reading is not in doubt: the g of
-    // nothing is inside ng and the word carries no g. For a longer spelling
-    // the reader's own segmentation is the thing in doubt -- it reads
-    // hopeful without finding an o_e -- so the sound check below is left to
-    // judge those on its own.
-    // A split vowel is still that vowel. The o of love and come is boxed as
-    // o_e, where the e is silent and the sound is the o's own, so the word
-    // does carry an o -- unlike the g of nothing, which is inside ng and
-    // says nothing by itself. Six of the scribal-o lesson's own ten are
-    // love, some, glove, come, done and above.
-    const split = `${g}_e`;
-    if (boxes && g.length === 1 && knownGrapheme(g) && word.includes(g)
-        && !boxes.includes(g) && !boxes.includes(split)) {
-      // A swallowed letter only condemns a word that uses none of the
-      // lesson's spellings. The g of nothing is inside ng and the word
-      // carries no c either, so nothing is not a soft-g word. But the e of
-      // supper is inside er while its u is a box of its own, and the u is
-      // what the VC/CV lesson is teaching there; the same for the y of
-      // played, inside ay, beside an -ed the suffix lesson is about.
-      // A suffix never forms a box of its own -- played is p, l, ay, e, d --
-      // so a spelling of more than one letter is looked for in the word
-      // itself, while a single letter still has to stand as its own box.
-      const elsewhere = bare.some((other) => other !== g
-        && (boxes.includes(other) || (other.length > 1 && word.includes(other))));
-      if (!elsewhere) wrong = true;
+    // What the letter says here answers first, asking after the box it sits
+    // in where it has no box of its own. That is what settles the cases this
+    // used to decide on shape: the g of nothing says ng, which no soft-g
+    // sheet allows, while the i of babies says the ie it belongs to and the
+    // o of love says its o_e.
+    const s = soundOfLetter(word, g);
+    if (s !== null) {
+      if (want.has(s)) return true;
+      wrong = true;
       continue;
     }
-    const s = soundOfLetter(word, g);
-    if (s === null) continue;
-    if (want.has(s)) return true;
-    wrong = true;
+    // Nothing could be read. A letter with no box of its own is then still
+    // suspect -- it may be inside another grapheme and say nothing at all --
+    // but only where the word uses none of the lesson's other spellings. The
+    // e of supper is inside er while its u is a box of its own, and the y of
+    // played is inside ay beside the -ed the suffix lesson is about. A
+    // suffix never forms a box (played is p, l, ay, e, d), so a spelling of
+    // more than one letter is looked for in the word itself.
+    if (boxes && g.length === 1 && knownGrapheme(g) && word.includes(g) && !boxes.includes(g)) {
+      const holder = boxes.find((b) => b !== g && b.includes(g));
+      const elsewhere = bare.some((other) => other !== g
+        && (boxes.includes(other) || (other.length > 1 && word.includes(other))));
+      // A box the lesson's own words use is not a place the letter has gone
+      // missing. carried keeps its i in ie, where this lesson keeps nine of
+      // its ten; knowing keeps its k in kn, where the c/k/ck lesson keeps
+      // none of its thirty.
+      if (!elsewhere && !(holder && lessonBoxes(skill, g).has(holder))) wrong = true;
+    }
   }
   return !wrong;
 }
@@ -891,17 +885,48 @@ export function saysItsSound(skill, patterns, word) {
 // word re-derived the whole lesson's sounds before being judged by them.
 const ALLOW_CACHE = new Map();
 /**
- * The sound of a letter, asking after the split vowel where there is one.
+ * The boxes a lesson's own words put a letter inside.
  *
- * soundOf("love", "o") is null, because the box is o_e and no box is a bare
- * o. soundOf("love", "o_e") is AH, and soundOf("alone", "o_e") is OW, which
- * is the whole difference between a scribal o and a long one.
+ * The i of babies and carried sits in ie, and so does the i of nine of this
+ * lesson's ten: ie is where a final-y lesson keeps its i. The k of knowing
+ * sits in kn, and no word of the c/k/ck lesson does that, because a silent
+ * k is not what it teaches. Same shape of fact, opposite answer, and the
+ * lesson's own words are what tell them apart.
+ */
+const BOXED_IN = new Map();
+const lessonBoxes = (skill, g) => {
+  const ck = `${skill}|${g}`;
+  if (BOXED_IN.has(ck)) return BOXED_IN.get(ck);
+  const seen = new Set();
+  for (const w of LESSON_WORDS.get(skill) || []) {
+    const bx = boxesOfWord(w);
+    if (!bx || bx.includes(g)) continue;
+    const holder = bx.find((b) => b !== g && b.includes(g));
+    if (holder) seen.add(holder);
+  }
+  BOXED_IN.set(ck, seen);
+  return seen;
+};
+
+/**
+ * What a letter says in a word, asking after the box it sits in.
+ *
+ * soundOf("love", "o") is null, because no box is a bare o: the box is o_e.
+ * Ask that box and the answer is AH, where alone's o_e is OW, and that is
+ * the whole difference between a scribal o and a long one. The same reaches
+ * the i of babies and cried, which sits inside ie.
+ *
+ * This does not excuse a letter from its lesson. It names what the letter
+ * says here and leaves the lesson's own sounds to judge it: the g of
+ * nothing answers ng, which no soft-g sheet allows, and the y of day
+ * answers ay.
  */
 const soundOfLetter = (w, g) => {
   const direct = soundOf(w, g);
   if (direct !== null || g.length !== 1) return direct;
   const boxes = boxesOfWord(w);
-  return boxes && boxes.includes(`${g}_e`) ? soundOf(w, `${g}_e`) : null;
+  const holder = boxes && boxes.find((b) => b !== g && b.includes(g));
+  return holder ? soundOf(w, holder) : null;
 };
 
 const allowedSounds = (skill, graphemes) => {
@@ -1280,38 +1305,6 @@ for (const [skill, rule] of Object.entries(BUILDS)) {
   }
 }
 
-/**
- * Lessons the sound check cannot judge.
- *
- * saysItsSound asks what a spelling says. og3-06 does not teach a spelling
- * saying anything: it teaches y changing to i before a suffix. The i of
- * babies sits inside the grapheme ie, so the check reports that the word
- * carries no i at all, and it throws out nine of the lesson's own ten --
- * cried, happier, babies, funniest, tried, puppies, dried, flies, carried.
- * A check that rejects the words a lesson was written with is asking the
- * wrong question of it.
- *
- * Nothing is loosened by this. demonstrates() governs these lessons and is
- * the stricter test: every word has to be a real final-y form, proved by
- * putting the y back and finding a word.
- */
-export const SOUND_BLIND = new Set(["og3-06"]);
-
-// Each entry has to earn its place: the check must really reject that
-// lesson's own words, and something else must really be judging them.
-for (const skill of SOUND_BLIND) {
-  const own = (LESSON_WORDS.get(skill) || []).filter((w) => /^[a-z]+$/.test(w));
-  const pats = (SPLITS[skill] || []).map((q) => String(q).replace(/-/g, ""));
-  const spurned = own.filter((w) => !saysItsSound(skill, pats, w));
-  if (!BUILDS[skill]) throw new Error(`SOUND_BLIND has ${skill}, which no rule in BUILDS judges`);
-  if (spurned.length * 2 <= own.length) {
-    throw new Error(
-      `SOUND_BLIND has ${skill}, but the sound check keeps ${own.length - spurned.length} ` +
-        `of its ${own.length} authored words, so it is not the wrong question there`,
-    );
-  }
-}
-
 export function keysAndPatterns() {
   const out = new Map();
   const partsOf = (id) =>
@@ -1459,7 +1452,7 @@ if (import.meta.main) {
     const place = Object.fromEntries(patterns.map((q) => [q, placeOf(`${skill}|${q}`, q)]));
     const carries = (w) =>
       saysTheSound(skill, w, patterns) &&
-      (SOUND_BLIND.has(skill) || saysItsSound(skill, patterns, w)) &&
+      saysItsSound(skill, patterns, w) &&
       demonstrates(skill, w, patterns) &&
       patterns.some((q) => hits(q, w, place[q], `${skill}|${q}`));
   // An apostrophe word belongs only to a lesson about apostrophes. Allowing
