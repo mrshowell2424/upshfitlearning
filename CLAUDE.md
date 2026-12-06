@@ -54,6 +54,13 @@ preview_start({name: "upshift"})
 ## Project Architecture
 
 ### Directory Structure
+
+> **The route groups below do not exist.** Checked 2026-12-06: `src/app/` holds
+> 36 flat directories and no `(public)`, `(auth)` or `(app)` group at all, so
+> the real path is `src/app/planner/`, not `src/app/(app)/planner/`. The tree
+> is still a fair map of what lives where; just do not trust a parenthesised
+> segment in a path built from it.
+
 ```
 src/
 ├── app/                    # Next.js 16 App Router (pages and API routes)
@@ -76,7 +83,7 @@ src/
 │   │   ├── login/
 │   │   └── layout.tsx
 │   ├── (app)/             # Authenticated app features
-│   │   ├── planner/       # Lesson planner
+│   │   ├── planner/       # Saved resources ("Your shelf")
 │   │   ├── match/         # Standard matching tool
 │   │   ├── lounge/        # Community features
 │   │   ├── admin/         # Admin dashboards
@@ -137,11 +144,22 @@ _archive/                   # Archived reference materials
 | `/auth/signin` | Sign in page | Public |
 | `/auth/signup` | Sign up page | Public |
 | `/auth/callback` | OAuth callback | Public |
-| `/planner` | Lesson planner | Premium only |
+| `/planner` | Saved resources, "Your shelf" | Reachable by anyone; shows a sign-in panel |
+| `/shelf` | 307 to `/planner` | Public |
 | `/match/[code]` | Standard matching tool | Premium |
-| `/lounge` | Community features | Authenticated |
+| `/lounge` | Community features | Reachable by anyone |
 | `/admin/dashboards` | Analytics dashboards | Admin |
 | `/api/resources` | Resource list endpoint | Public |
+| `/api/planner/saved` | One teacher's shelf | Bearer token required |
+| `/api/planner/save` | Save / unsave, POST and DELETE | Bearer token required |
+
+The Auth column is about what the route *does*, not what was intended. Checked
+2026-12-06: `/planner` and `/lounge` both answer an anonymous request with a
+200 — neither is gated at the edge or in middleware, and each decides what to
+render client-side once it knows who is asking. `/planner` was a static stub
+promising a planner it had no way to fill until the shelf was folded into it;
+it now renders the saved-resources page, and `/shelf`, which carried that page
+for about half an hour on 2026-12-06, redirects to it.
 
 ## Data Model
 
@@ -380,12 +398,23 @@ Development `.env.local` should never be committed.
   this repo builds: WAF custom rules, rate limiting rules and managed rulesets
   are available where they were not before. Participant support goes to
   `galileosupport@cloudflare.com`, not the ordinary support queue.
-- **Do not enable Cache Everything, and do not cache a gated path.**
-  `/api/materials/[...path]` is gated per user, and `/planner`, `/lounge` and
-  `/api/auth/*` are authenticated, so a cached response can be handed to the
-  wrong teacher. OpenNext already handles this app's caching; Cloudflare's own
-  Galileo guide recommends Cache Everything, and that recommendation does not
-  apply here.
+- **Do not enable Cache Everything, and do not cache a gated API.** The only
+  paths that can hand one teacher's data to another are
+  `/api/materials/[...path]` and `/api/planner/saved`. Both are gated per user,
+  both say so in their own `cache-control`, and neither may be cached at the
+  edge. OpenNext already handles this app's caching; Cloudflare's own Galileo
+  guide recommends Cache Everything, and that recommendation does not apply
+  here.
+
+  **It is the APIs, not the pages.** This entry used to name `/planner` and
+  `/lounge` as authenticated pages to keep out of the cache. Both were wrong,
+  checked 2026-12-06: each returns 200 to an anonymous request and already
+  carries `cache-control: s-maxage=31536000`, a year at the edge. They are
+  client components whose SSR HTML is identical for every visitor — the
+  per-teacher part arrives afterwards from the bearer-gated API — so caching
+  the HTML is correct and costs nothing. A Cloudflare bypass rule written from
+  the old list would have protected two pages that need nothing and left
+  `/api/planner/saved` uncovered.
 - **A managed WAF ruleset goes in Log mode first.** `/api/stripe/webhooks` and
   `/api/webhooks/substack` are machine POSTs from outside, carrying a signature
   header rather than a session cookie, which is the exact shape managed rules
@@ -402,6 +431,22 @@ Development `.env.local` should never be committed.
   the query string: `/word-ladders` is the pattern index and holds no clue text,
   while `/word-ladders?p=long-i` holds the ladder. A bare route is the wrong
   thing to assert against.
+- **Production `robots.txt` is not what `src/app/robots.ts` emits.** Cloudflare
+  prepends a managed block, fenced by `# BEGIN Cloudflare Managed content` and
+  `# END Cloudflare Managed Content`: a `Content-Signal` line, its own
+  `User-agent: *` with `Allow: /`, then about 31 named AI training crawlers
+  (GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider, Amazonbot and the
+  rest) each with `Disallow: /`. The app's own group is appended after it, so
+  production has **two** `User-agent: *` groups where localhost has one. Those
+  31 bare `Disallow: /` lines look like the whole site is de-indexed; read the
+  `User-agent` line above each one before raising an alarm. Googlebot merges
+  groups sharing a user-agent and takes the most specific rule, so
+  `Disallow: /planner` still wins -- but a crawler that reads only the first
+  matching group sees Cloudflare's bare `Allow: /`. That is why every page
+  meant to stay out of search also carries `robots: { index: false }` in its
+  own metadata, and why it must keep carrying it: the robots.txt group is not
+  guaranteed to be the one a crawler reads. Never assert anything about
+  robots.txt from the dev server; fetch production.
 - Lesson pages are a separate matter: they come out of the `reading_materials`
   table, so `bun --env-file=.env.local run scripts/seed-reading-materials.ts`
   puts them live immediately and no deploy is involved. Only the Next pages wait
