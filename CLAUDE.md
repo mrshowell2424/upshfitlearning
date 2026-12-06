@@ -55,84 +55,82 @@ preview_start({name: "upshift"})
 
 ### Directory Structure
 
-> **The route groups below do not exist.** Checked 2026-12-06: `src/app/` holds
-> 36 flat directories and no `(public)`, `(auth)` or `(app)` group at all, so
-> the real path is `src/app/planner/`, not `src/app/(app)/planner/`. The tree
-> is still a fair map of what lives where; just do not trust a parenthesised
-> segment in a path built from it.
+Regenerated from disk 2026-12-06. Route counts and file counts are given where
+listing every entry would be noise; everything named below exists.
 
 ```
 src/
-├── app/                    # Next.js 16 App Router (pages and API routes)
-│   ├── api/               # API routes grouped by feature
-│   │   ├── auth/          # Authentication endpoints
-│   │   ├── resources/     # Resource library endpoints
-│   │   ├── stripe/        # Payment webhooks and checkout
-│   │   ├── webhooks/      # External service integrations (Substack, etc.)
-│   │   ├── costs/         # Cost monitoring and analytics
-│   │   ├── admin/         # Admin endpoints
-│   │   └── search-standards/ # Standards search
-│   ├── (public)/          # Public pages
-│   │   ├── page.tsx       # Home
-│   │   ├── pricing/       # Pricing page
-│   │   ├── resources/     # Resource library
-│   │   └── layout.tsx
-│   ├── (auth)/            # Authentication pages
-│   │   ├── signin/
-│   │   ├── signup/
-│   │   ├── login/
-│   │   └── layout.tsx
-│   ├── (app)/             # Authenticated app features
-│   │   ├── planner/       # Saved resources ("Your shelf")
-│   │   ├── match/         # Standard matching tool
-│   │   ├── lounge/        # Community features
-│   │   ├── admin/         # Admin dashboards
-│   │   └── layout.tsx
+├── app/                   # Next.js 16 App Router. NO route groups -- 36 flat
+│   │                      # route directories, so the URL is the folder name.
 │   ├── layout.tsx         # Root layout
-│   └── globals.css        # Global styles
-├── components/            # Reusable UI components
-│   ├── ui/               # Low-level UI components (Button, Card, etc.)
-│   ├── shared/           # Shared across features (Header, Footer, etc.)
-│   ├── auth/             # Auth-specific components
-│   ├── resources/        # Resource-specific components
-│   └── admin/            # Admin-specific components
-├── features/             # Feature-specific business logic (ready for expansion)
-│   ├── auth/
-│   ├── resources/
-│   ├── lessons/
-│   ├── standards/
-│   └── payments/
-├── lib/                  # Core utilities and business logic
-│   ├── auth/            # Supabase auth helpers (index.ts)
-│   ├── db/              # Database layer
-│   │   ├── index.ts     # Database client
-│   │   └── schema.ts    # Drizzle ORM schema
-│   ├── utils/           # General utilities
-│   │   ├── resources.ts    # Resource loading (Google Sheets → memory)
-│   │   ├── analytics-engine.ts # Analytics tracking
-│   │   └── cost-monitoring.ts  # API cost monitoring
-│   ├── hooks/           # Custom React hooks
-│   │   └── useSubscription.ts
-│   ├── api/             # API client utilities (reserved for expansion)
-│   ├── types/           # Shared TypeScript types (reserved for expansion)
-│   └── constants/       # App constants (reserved for expansion)
-└── providers/           # React context providers (AuthProvider, etc.)
+│   ├── page.tsx           # Home
+│   ├── globals.css        # The only stylesheet
+│   ├── robots.ts          # NOTE: Cloudflare prepends its own block in prod
+│   ├── sitemap.ts
+│   ├── icon.svg, apple-icon.png
+│   │
+│   ├── api/               # 14 route groups
+│   │   ├── admin/  auth/  costs/  health/  lounge/  match/
+│   │   ├── resources/  search-standards/  stripe/  webhooks/
+│   │   ├── design-thinking/  generate-lesson/
+│   │   ├── materials/     # [...path] -- gated per user, never cache
+│   │   └── planner/       # save/ (POST, DELETE) and saved/ (GET), bearer-gated
+│   │
+│   ├── planner/           # "Your shelf" -- saved resources
+│   ├── shelf/             # 307 to /planner
+│   ├── resources/         # Library index + [id] detail
+│   ├── auth/  lounge/  match/  courses/  pricing/  success/
+│   ├── about/  contact/  mission/  services/  privacy/  terms/
+│   ├── science-of-reading/  math/  pbl/  behavior/  design-thinking/
+│   ├── learning-science/  fluency/  heart-words/  morphology/
+│   ├── passages/  practice/  reading/  review/  sentence-lab/
+│   ├── spelling/  vocabulary/  word-ladders/  writing/
+│   └── benchmark/  og-packs/  videos/
+│
+├── components/
+│   └── shared/            # The only subfolder. Header, Footer, HeaderSearch,
+│                          # ResourceCard, SaveButton, SignInGate, UserMenu,
+│                          # MaterialsPass, OrgDetails, PolicyPage,
+│                          # PreviewTierToggle, UpgradeModal
+│
+├── lib/
+│   ├── auth/              # index.ts, entitlement.ts, session-user.ts,
+│   │                      # materials-gate.ts, materials-pass.ts
+│   ├── db/                # index.ts (client), schema.ts (Drizzle)
+│   ├── hooks/             # useShelf.ts, useSubscription.ts, useStoredValue.ts
+│   ├── constants/         # access, learning-science, metadata, org,
+│   │                      # policies, totals
+│   ├── utils/             # resources.ts (Google Sheets -> memory),
+│   │                      # standards.ts, unpack.ts, substack.ts,
+│   │                      # site-origin.ts, webhook-signature.ts,
+│   │                      # analytics-engine.ts, cost-monitoring.ts
+│   ├── access.ts
+│   ├── articles-by-grade.ts
+│   └── materials-toolbar.ts
+│
+└── providers/
+    └── AuthProvider.tsx   # The only provider
 
-tests/                      # All test files
-├── unit/                # Unit tests
-├── integration/         # Integration tests (reserved)
-└── e2e/                # End-to-end tests
+tests/
+├── unit/                  # 15 files, incl. fixtures/
+└── e2e/                   # 3 Playwright specs
 
-public/                     # Static assets
-├── brand/              # Brand assets
-└── [other assets]
-
-scripts/                    # Utility scripts (database seeding, etc.)
-docs/                       # Documentation
-├── guides/             # How-to guides and references
-└── [phase summaries]
-_archive/                   # Archived reference materials
+scripts/                   # ~140 files: build-*.mjs generate content,
+                           # check-*.mjs assert it, seed-*.ts load Postgres,
+                           # plus the JSON each build step emits
+content-reading-materials/ # 413 entries -- source for seed-reading-materials.ts
+public/                    # brand/, og/, previews/ and loose svgs
+docs/                      # guides/ plus phase summaries and schema notes
+.github/workflows/         # production-check.yml
+_archive/                  # design handoff, prototype, Substack images
 ```
+
+**Directories this file used to claim, which do not exist:** `src/features/`
+(and its `auth/ resources/ lessons/ standards/ payments/`), `src/components/ui/`,
+`src/components/auth/`, `src/components/resources/`, `src/components/admin/`,
+`src/lib/api/`, `src/lib/types/`, `tests/integration/`, and the `(public)`,
+`(auth)` and `(app)` route groups. Nothing imports from any of them. Treat a
+path containing one as a sign the tree was read rather than the disk.
 
 ### Key Pages & Routes
 
@@ -265,11 +263,9 @@ Subscriptions table in Supabase (RLS-protected):
 - `ResourceCard.tsx` — resource item display
 
 **Component Organization**
-- `src/components/ui/` — Reusable low-level UI components
-- `src/components/shared/` — Shared across features
-- `src/components/auth/` — Auth-specific components
-- `src/components/resources/` — Resource-specific components
-- `src/components/admin/` — Admin-specific components
+- `src/components/shared/` — all 12 of them. There is no `ui/`, `auth/`,
+  `resources/` or `admin/` subfolder; everything shared lives in one flat
+  directory, and the file name is how you find it.
 
 **Component Patterns**
 - Use `'use client'` at top of interactive components
@@ -303,8 +299,9 @@ Subscriptions table in Supabase (RLS-protected):
 - Fixtures: `tests/unit/fixtures/`
 
 **Integration Tests**
-- Files: `tests/integration/**/*.test.ts(x)` (reserved for expansion)
-- Run: `bun run test` (same as unit tests)
+- None. `tests/integration/` does not exist, and `bun run test` only globs
+  `tests/unit/`. Integration-shaped checks live in `scripts/check-*.mjs`,
+  which assert the generated content, and in the e2e specs.
 
 **End-to-End Tests (Playwright)**
 - Files: `tests/e2e/**/*.spec.ts`
@@ -349,11 +346,14 @@ Development `.env.local` should never be committed.
 ## Conventions & Patterns
 
 **Import Aliases**
-- `@/app/` — Next.js App Router pages and layouts
-- `@/components/` — React components (shared and feature-specific)
-- `@/lib/` — Utilities, database, auth, types, constants
-- `@/providers/` — Context providers
-- `@/features/` — Feature-specific business logic
+
+There is exactly one, in `tsconfig.json`: `@/*` maps to `./src/*`. So
+`@/app/`, `@/components/`, `@/lib/` and `@/providers/` are not four aliases,
+they are four folders reached through the same wildcard, and a new top-level
+folder under `src/` is importable the moment it exists with no config change.
+`@/features/` resolves to nothing -- that directory does not exist and nothing
+imports from it.
+
 - Example: `import { supabase } from '@/lib/auth'`
 
 **Naming**
@@ -381,9 +381,13 @@ Development `.env.local` should never be committed.
 - Filtering happens in-memory after fetch (for now)
 
 **Feature-Specific Code**
-- Place domain-specific business logic in `src/features/[feature]/`
-- Keep components in `src/components/` organized by feature when they're used across features
-- Use barrel exports (`index.ts`) for cleaner imports from feature folders
+- There is no `src/features/`. Domain logic lives in `src/lib/` — by concern
+  (`auth/`, `db/`, `hooks/`, `utils/`, `constants/`), not by feature — and
+  route-specific logic sits in the route's own folder under `src/app/`.
+- No barrel re-exports. `src/lib/auth/index.ts` and `src/lib/db/index.ts` are
+  the only `index.ts` files and both define their exports directly, so
+  `@/lib/auth` is a module, not a re-export surface. Everything else is
+  imported by file name (`@/lib/auth/session-user`).
 
 ## Deployment
 
@@ -459,14 +463,14 @@ Development `.env.local` should never be committed.
 
 | Task | Location |
 |------|----------|
-| Add a new page | `src/app/(public)/[feature]/page.tsx` |
+| Add a new page | `src/app/[route]/page.tsx` — no route group; the folder is the URL |
 | Add an API endpoint | `src/app/api/[feature]/[action]/route.ts` |
-| Create a component | `src/components/[category]/[name].tsx` |
+| Create a component | `src/components/shared/[Name].tsx` — the only subfolder |
 | Add a hook | `src/lib/hooks/use[Name].ts` |
 | Add auth logic | `src/lib/auth/index.ts` |
 | Database queries | `src/app/api/` (fetch in API route or server action) |
 | Add a constant | `src/lib/constants/[name].ts` |
-| Add a type | `src/lib/types/[name].ts` |
+| Add a type | Next to what it types — there is no `src/lib/types/` |
 | Write tests | `tests/unit/[feature].test.ts` or `tests/e2e/[feature].spec.ts` |
 
 ## Documentation
