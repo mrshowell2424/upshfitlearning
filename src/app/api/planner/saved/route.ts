@@ -22,6 +22,14 @@ import { signedInUserId } from '@/lib/auth/session-user'
  */
 export const dynamic = 'force-dynamic'
 
+/**
+ * One teacher's shelf and no one else's, so it must never be held in a shared
+ * cache. OpenNext does not cache this route today, but the same is true of
+ * /api/materials, which sets the header anyway -- a Cloudflare rule written
+ * later cannot know which of our routes are per-user, so each one says so.
+ */
+const PRIVATE = { 'cache-control': 'private, no-store' }
+
 export async function GET(request: NextRequest) {
   try {
     const auth = await signedInUserId(request)
@@ -44,7 +52,7 @@ export async function GET(request: NextRequest) {
       .orderBy(desc(saved_resources.saved_at))
 
     if (!rows.length) {
-      return NextResponse.json({ items: [], total: 0 })
+      return NextResponse.json({ items: [], total: 0 }, { headers: PRIVATE })
     }
 
     const sheet = await getResources()
@@ -89,9 +97,12 @@ export async function GET(request: NextRequest) {
       }
     })
 
-    return NextResponse.json({ items, total: items.length })
+    return NextResponse.json({ items, total: items.length }, { headers: PRIVATE })
   } catch (error) {
     console.error('Error reading the shelf:', error)
-    return NextResponse.json({ error: 'Failed to load your shelf', items: [], total: 0 }, { status: 500 })
+    return NextResponse.json(
+      { error: 'Failed to load your shelf', items: [], total: 0 },
+      { status: 500, headers: PRIVATE },
+    )
   }
 }
