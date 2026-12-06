@@ -11,7 +11,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/auth/", "/planner", "/success"],
+      // /shelf only redirects to /planner, but a crawler should not spend a
+      // fetch finding that out.
+      disallow: ["/api/", "/auth/", "/planner", "/shelf", "/success"],
     },
     sitemap: `${siteUrl()}/sitemap.xml`,
   };

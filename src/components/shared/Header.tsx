@@ -246,7 +246,7 @@ export default function Header() {
             */}
             {!isLoading && user && (
               <a
-                href="/shelf"
+                href="/planner"
                 className="flex items-center min-h-[52px] px-5 text-[15px] font-semibold text-charcoal border-t border-hairline hover:bg-gray-050 transition-colors"
               >
                 Your shelf

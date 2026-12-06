@@ -6,11 +6,14 @@ import type { Metadata } from "next";
  * page beneath it, and this layout renders its children untouched -- it
  * exists only so the page has a name of its own in a tab, a bookmark and a
  * pasted link.
+ *
+ * noindex stays: this page is one teacher's saved resources, and there is
+ * nothing on it for a search engine even when signed out.
  */
 export const metadata: Metadata = {
-  title: "My Planner",
+  title: "Your shelf",
   description:
-    "Save and organize your favorite resources and lessons.",
+    "Everything you have saved from the Upshift library, newest first.",
   robots: { index: false, follow: false },
 };
 
