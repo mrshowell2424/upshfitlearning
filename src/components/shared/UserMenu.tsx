@@ -120,6 +120,15 @@ export default function UserMenu() {
 
           {/* Nothing to upgrade to while everything is free. */}
 
+          <a
+            href="/shelf"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="block px-4 py-3 text-sm font-semibold text-charcoal hover:bg-gray-050 transition-colors"
+          >
+            Your shelf
+          </a>
+
           <button
             type="button"
             onClick={() => {

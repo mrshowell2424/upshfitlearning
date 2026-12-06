@@ -20,6 +20,7 @@ interface Resource {
   is_free: boolean;
   published_at: string | Date;
   thumbnail_url?: string;
+  youtube_id?: string;
 }
 
 function ResourcesContent() {
@@ -422,7 +423,7 @@ function ResourcesContent() {
                     format={item.format || "Link"}
                     grade_band={item.grade_band || "3-8"}
                     skill={item.skill || "General"}
-                    youtube_id=""
+                    youtube_id={item.youtube_id || ""}
                     published_at={typeof item.published_at === 'string' ? item.published_at : item.published_at?.toISOString()}
                     is_free={item.is_free}
                     thumbnail_url={item.thumbnail_url}

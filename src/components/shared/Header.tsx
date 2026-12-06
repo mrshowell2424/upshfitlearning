@@ -239,6 +239,20 @@ export default function Header() {
               <PreviewTierToggle />
             </div>
 
+            {/*
+              The account menu holds this on a wide screen, but that menu is
+              hidden on a phone, so without this line the shelf is unreachable
+              on the device a teacher is most likely holding in a classroom.
+            */}
+            {!isLoading && user && (
+              <a
+                href="/shelf"
+                className="flex items-center min-h-[52px] px-5 text-[15px] font-semibold text-charcoal border-t border-hairline hover:bg-gray-050 transition-colors"
+              >
+                Your shelf
+              </a>
+            )}
+
             {!isLoading && !user && (
               <a
                 href="/auth/signin"

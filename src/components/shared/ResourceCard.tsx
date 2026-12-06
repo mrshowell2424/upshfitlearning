@@ -1,6 +1,7 @@
 "use client";
 
 import { useAuth } from "@/providers/AuthProvider";
+import SaveButton from "@/components/shared/SaveButton";
 
 interface ResourceCardProps {
   id: string;
@@ -108,6 +109,14 @@ export default function ResourceCard({
               </div>
             </div>
           ))}
+
+        {/*
+          Last child on purpose. The locked overlay above is absolute inset-0,
+          so anything declared before it ends up underneath and unclickable.
+          A teacher without All-Access can still shelf a locked resource --
+          it is a bookmark, not a key.
+        */}
+        <SaveButton youtubeId={youtube_id} title={title} />
       </div>
 
       {/* Content */}
