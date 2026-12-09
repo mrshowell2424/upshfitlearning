@@ -7,154 +7,294 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, calm, teacher to teacher. Upshift Learning clean look.
-   IDEA: a printed classroom choice board on the wall, one card per option.
-   PICTURE: the board itself, soft wash cards in logo color order.
+/* VOICE: calm, teacher to teacher. Upshift Learning clean look.
+   IDEA: a quiet teacher page. Describe the project on the left, the board for learners appears on the right.
+   PICTURE: the board itself, a 16:9 graphic for a slide or an LMS: four equal choices in logo color order.
    COLOUR and TYPE: white ground, charcoal text, Upshift soft and wash colors; Poppins only.
-   LAYOUT: header, two views (example board, maker with form + live board). Stacks on phones. */
-:root{color-scheme:light;--bg:#fff;--ink:#111;--muted:#5b5b5b;--line:#e8e8e8;--gray:#f2f2f2;
---coral:#EC9388;--rose:#DE8FAD;--lav:#B19FDB;--teal:#89BECF;
---wc:#FCF1F0;--wr:#FBF0F4;--wl:#F5F2FA;--wt:#F0F6F9;
---bc:#E67364;--br:#D46E94;--bl:#9B82D0;--bt:#67AAC2}
+   LAYOUT: form | board, teacher page under the board. Stacks on phones. */
+:root{color-scheme:light;--ink:#111;--muted:#5b5b5b;--line:#e6e6e6;--gray:#f2f2f2;
+--coral:#EC9388;--rose:#DE8FAD;--lav:#B19FDB;--teal:#89BECF;--wc:#FCF1F0;--wr:#FBF0F4;--wl:#F5F2FA;--wt:#F0F6F9;--bl:#9B82D0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Poppins,Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{padding:18px 0 4px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:8px}
-.logo svg{width:38px;height:38px;flex:none}
-.logo .wm{display:flex;flex-direction:column;line-height:1.05}
-.logo .wm b{font-size:17px;font-weight:700;letter-spacing:.01em}
-.logo .wm span{font-size:13px;font-weight:400}
-.bar{display:flex;margin:16px 0 12px}.bar i{width:32px;height:5px}
-h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:800;margin:0 0 10px;text-wrap:balance}
-.lede{font-size:17px;max-width:62ch;margin:0 0 18px;color:#222}
-nav{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;border:1.5px solid var(--line)}
-nav a[aria-current=page]{background:var(--wl);border-color:var(--lav)}
-nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label.chip:focus-within{outline:3px solid var(--bl);outline-offset:2px}
-section.view{padding:26px 0 56px}
-.view[hidden]{display:none}
-h2{font-size:28px;line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
-.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
-.card:nth-child(4n+1){background:var(--wc)}.card:nth-child(4n+2){background:var(--wr)}.card:nth-child(4n+3){background:var(--wl)}.card:nth-child(4n+4){background:var(--wt)}
-.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#fff;font-size:15px}
-.card:nth-child(4n+1) .num{border:2px solid var(--coral)}.card:nth-child(4n+2) .num{border:2px solid var(--rose)}.card:nth-child(4n+3) .num{border:2px solid var(--lav)}.card:nth-child(4n+4) .num{border:2px solid var(--teal)}
-.card h3{margin:2px 0 2px;font-size:18px;line-height:1.25}
-.card p{margin:0;font-size:14.5px;line-height:1.5}
-.card b{font-weight:600}
-.ai{margin-top:4px;padding:10px 12px;background:#fff;border-radius:10px;font-size:14px}
-.ai b{display:block;font-size:12px;letter-spacing:.02em}
-.comp{display:flex;gap:7px;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;line-height:1.35;color:#333}.comp i{flex:none;width:9px;height:9px;border-radius:50%;transform:translateY(1px)}
-details{font-size:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
-details ol{padding-left:20px;margin:6px 0}details li{margin-bottom:6px}
-.meta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:18px}
-.box{background:var(--gray);border-radius:14px;padding:18px 20px}
-.box h3{margin:0 0 8px;font-size:16px}.box ol,.box ul{margin:0;padding-left:20px}.box li{margin-bottom:4px}
-.credit{font-size:13px;color:var(--muted);margin-top:14px}
-.btn{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.btn.main{background:var(--ink);color:#fff}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
-.status{font-size:14px;color:var(--muted)}
-.maker{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
-form{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
-label.f{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:6px}
-label.f span{font-weight:400;color:var(--muted);font-size:13px}
-input[type=text],textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #d8d8d8;border-radius:10px;width:100%;background:#fff;color:var(--ink)}
-textarea{min-height:72px;resize:vertical}
-fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:14px;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-label.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid #d8d8d8;font-size:14px;cursor:pointer;user-select:none}
-label.chip input{accent-color:var(--bl);width:16px;height:16px}
-label.chip:has(input:checked){background:var(--wl);border-color:var(--lav)}
-.toggle{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--wt);padding:12px;border-radius:12px}
-.toggle input{width:20px;height:20px;accent-color:var(--bt);margin-top:2px}
-.preview h2{font-size:26px}
-[contenteditable]:focus{outline:2px dashed var(--bl);outline-offset:2px;border-radius:4px}
-.hint{font-size:13px;color:var(--muted);margin:0 0 14px}
-.sheet{position:fixed;left:-99999px;top:0;width:1600px;background:#fff;padding:56px 64px;font-family:Poppins,Arial,sans-serif;color:#111}
-.sheet .sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
-.sheet h1{font-size:44px;max-width:none;margin:18px 0 8px}
-.sheet .sub{font-size:19px;color:#333;max-width:none}
-.sheet .board{grid-template-columns:repeat(4,minmax(0,1fr))}
-.sheet .card p{font-size:15px}.sheet details summary{display:none}
-.sheet .credit{font-size:14px;margin-top:22px}
-.exp{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.exp[hidden]{display:none}
-footer{border-top:1px solid var(--line);padding:20px 0 34px;font-size:13px;color:var(--muted)}
-footer p{margin:0 0 4px}
-@media(max-width:860px){.maker{grid-template-columns:minmax(0,1fr)}form{position:static}.meta{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label.pill:focus-within{outline:3px solid var(--bl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
+
+<style>
+header{padding:20px 0 0}
+.logo{display:flex;align-items:center;gap:8px}
+.bar4{display:inline-flex}.bar4 i{width:28px;height:5px}.bar4 i:nth-child(1){background:var(--coral)}.bar4 i:nth-child(2){background:var(--rose)}.bar4 i:nth-child(3){background:var(--lav)}.bar4 i:nth-child(4){background:var(--teal)}
+header .bar4{margin-top:12px}
+h1.page{font-size:clamp(28px,3.6vw,38px);line-height:1.1;font-weight:800;margin:22px 0 6px}
+.lede{margin:0;color:#222;font-size:17px}
+.built{margin:2px 0 0;font-size:13px;color:var(--muted)}
+</style>
 <header class="wrap">
-  <div class="top"><div class="logo"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Upshift Learning"><g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10L16 5L25 10" stroke="#EC9388"/><path d="M7 16L16 11L25 16" stroke="#DE8FAD"/><path d="M7 22L16 17L25 22" stroke="#B19FDB"/><path d="M7 28L16 23L25 28" stroke="#89BECF"/></g></svg><span class="wm"><b>UPSHIFT</b><span>Learning</span></span></div></div>
-  <div class="bar" aria-hidden="true"><i style="background:var(--coral)"></i><i style="background:var(--rose)"></i><i style="background:var(--lav)"></i><i style="background:var(--teal)"></i></div>
-  <h1>Build a choice board for your project</h1>
-  <p class="lede">Give students several ways into the same big idea: a podcast, a game, a comic, an app. Fill in your project, pick the products, and download your board.</p>
-  <nav aria-label="Views"><a href="#make" id="t-make">Make your board</a><a href="#example" id="t-example">See an example</a></nav>
+  <div class="logo" id="logo" role="img" aria-label="Upshift Learning"></div>
+  <div class="bar4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <h1 class="page">Choice board maker</h1>
+  <p class="lede">Describe your project. Get a choice board for your learners and teacher notes for you.</p>
+  <p class="built">For the final product of a PBL project. Built on UDL, critical and creative thinking, and AI literacy.</p>
 </header>
 
-<main class="wrap">
-<section class="view" id="v-example" hidden>
-  <p class="hint" style="margin-bottom:6px">Example board by Stephanie Howell.</p>
-  <h2 id="exTitle">American Revolution choice board</h2>
-  <p class="sub" id="exIdea">How did this period reshape the relationship between people and government, and what does it reveal about freedom? Students choose one activity.</p>
-  <div class="board" id="exBoard"></div>
-  <div class="meta" id="exMeta">
-    <div class="box"><h3>Instructions for students</h3><ol>
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:44px;align-items:start;padding:30px 0 56px}
+form{display:flex;flex-direction:column;gap:18px;position:sticky;top:16px}
+label.f,.fs{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0}
+.help{font-weight:400;color:var(--muted);font-size:13px;line-height:1.45}
+input[type=text],textarea{font:inherit;font-weight:400;font-size:16px;padding:11px 13px;border:1.5px solid #d8d8d8;border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+::placeholder{color:#8a8a8a;opacity:1}
+.fs legend{padding:0;margin-bottom:6px}
+.pills{display:flex;gap:8px}
+label.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid #d8d8d8;font-weight:600;cursor:pointer}
+label.pill input{position:absolute;opacity:0;pointer-events:none}
+label.pill:has(input:checked){background:var(--wl);border-color:var(--lav)}
+.btn{font:inherit;font-weight:600;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.main{background:var(--ink);color:#fff}
+.btn.big{min-height:52px;font-size:17px;width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.kind{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border:1.5px solid #d8d8d8;border-radius:12px;cursor:pointer;font-weight:600;font-size:14px;line-height:1.3}
+label.kind small{font-weight:400;font-size:12px;color:var(--muted)}
+label.kind input{position:absolute;opacity:0;pointer-events:none}
+label.kind:has(input:checked){background:var(--wl);border-color:var(--lav)}
+label.kind:has(input:disabled){opacity:.4;cursor:default}
+label.kind:focus-within{outline:3px solid var(--bl);outline-offset:2px}
+.note{font-size:14px;color:var(--muted);margin:0;min-height:0}
+.note:empty{display:none}
+.exlink{font-size:14px;color:var(--ink);font-weight:600}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2.step{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.2;font-weight:700;margin:0}
+h2.step span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--wl);border:2px solid var(--lav);flex:none}
+.undo{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);background:var(--gray);border-radius:10px;padding:8px 12px}
+.undo:empty{display:none}
+.pills.stack{flex-direction:column;align-items:stretch;gap:6px}.pills.stack label.pill{justify-content:flex-start;padding:0 18px;min-height:42px}
+label.pill{position:relative}
+.agenote{margin:2px 0 0;font-size:13px;line-height:1.45;font-weight:400;background:var(--wt);border-radius:10px;padding:9px 12px}
+.howbox{background:var(--wl);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.howbox p{margin:0}.howbox p+p{margin-top:6px}.howbox b{font-weight:600}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}form{position:static}}
+</style>
+<main class="wrap" id="maker">
+<div class="layout">
+  <form id="f" autocomplete="off" novalidate>
+    <div class="fhead"><h2 class="step"><span>1</span>Describe your project</h2><button class="linkbtn" type="button" id="reset" hidden>Start a new board</button></div>
+    <div class="howbox" id="howbox"></div>
+    <label class="f">Project<input type="text" id="t" placeholder="e.g. The river in our town"></label>
+    <label class="f">Grade or level<input type="text" id="g" placeholder="e.g. Grade 6"></label>
+    <label class="f">What will students learn?<span class="help">One goal per line. The board shows them to students as success criteria.</span><textarea id="goals" rows="3"></textarea></label>
+    <label class="f">Driving question <span class="help">Optional</span><input type="text" id="q" placeholder="e.g. How does the river shape life in our town?"></label>
+    <fieldset class="fs"><legend>How many choices?</legend>
+      <div class="pills"><label class="pill"><input type="radio" name="n" value="2">2</label><label class="pill"><input type="radio" name="n" value="3">3</label><label class="pill"><input type="radio" name="n" value="4">4</label></div></fieldset>
+    <fieldset class="fs"><legend>Kinds of products</legend>
+      <span class="help" id="kindHelp"></span>
+      <div class="kinds" id="kinds"></div></fieldset>
+    <fieldset class="fs"><legend>Will AI be part of it?</legend>
+      <div class="pills stack"><label class="pill"><input type="radio" name="ai" value="yes">Students use AI themselves</label><label class="pill"><input type="radio" name="ai" value="teacher">Teacher models AI with the class</label><label class="pill"><input type="radio" name="ai" value="no">No AI</label></div>
+      <span class="help" id="aiHelp"></span>
+      <p class="agenote" id="ageNote" hidden></p></fieldset>
+    <button class="btn main big" type="submit" id="go">Create my board</button>
+    <p class="note" id="fstatus" role="status"></p>
+    <div class="undo" id="undoBar" hidden><span>Your board was cleared.</span><button class="linkbtn" type="button" id="undo">Undo</button></div>
+    <a class="exlink" href="#example">See an example</a>
+  </form>
+
+<style>
+.stage{display:flex;flex-direction:column;gap:14px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+#art{position:absolute;left:0;top:0;transform-origin:0 0}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;padding:5% 5.5%;gap:4%}
+.empty .sk{background:var(--gray);border-radius:8px}
+.empty .row{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:2%}
+.empty .row i{border-radius:12px}
+.empty .row i:nth-child(1){background:var(--wc)}.empty .row i:nth-child(2){background:var(--wr)}.empty .row i:nth-child(3){background:var(--wl)}.empty .row i:nth-child(4){background:var(--wt)}
+.empty p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--muted);font-weight:600}
+.busy{position:absolute;inset:0;background:rgba(255,255,255,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;font-weight:600}
+.busy .dots{display:flex;gap:8px}.busy .dots i{width:12px;height:12px;border-radius:50%;animation:b 1.2s infinite ease-in-out}
+.busy .dots i:nth-child(1){background:var(--coral)}.busy .dots i:nth-child(2){background:var(--rose);animation-delay:.15s}.busy .dots i:nth-child(3){background:var(--lav);animation-delay:.3s}.busy .dots i:nth-child(4){background:var(--teal);animation-delay:.45s}
+@keyframes b{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1);opacity:1}}
+.busy small{font-weight:400;color:var(--muted)}
+.linkbtn{font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer}
+.under{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--muted)}
+.clist{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:12px}
+.crow{border-bottom:1px solid var(--line);padding:10px 0}
+.crow .top{display:flex;align-items:center;gap:12px}
+.crow .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;border:2px solid var(--coral)}
+.crow:nth-child(2) .num{border-color:var(--rose)}.crow:nth-child(3) .num{border-color:var(--lav)}.crow:nth-child(4) .num{border-color:var(--teal)}
+.crow .name{flex:1;font-weight:600;font-size:15px;line-height:1.3}.crow .name small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px;border-color:#bdbdbd}
+.chg{margin:12px 0 4px 42px;display:flex;flex-direction:column;gap:10px}
+.chg p{margin:0;font-size:14px;font-weight:600}
+.chg .kinds{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.chg .acts{display:flex;gap:14px;align-items:center}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}
+.way{display:flex;gap:12px;align-items:flex-start;background:var(--wl);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
+.way b{font-weight:600}
+.way i{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin-bottom:-6px}
+.ptop>span:first-child{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.ehint{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:var(--ink)}
+.chg .sp{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.chg .sp p{font-weight:400}.chg .sp textarea{font-size:13px}.chg .sp #spPrompt{color:var(--muted);background:#fafafa}
+.chg .row2{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:720px){.ways{grid-template-columns:1fr}}
+</style>
+  <div class="stage" id="stage">
+    <div class="ptop" id="ptop" hidden><span>Your board</span><span class="ehint"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Click any text on the board to edit it</span></div>
+    <div class="frame" id="frame">
+      <div class="empty" id="empty" aria-hidden="true"><div class="sk" style="height:9%;width:46%"></div><div class="row"><i></i><i></i><i></i><i></i></div><div class="sk" style="height:12%"></div><p>Your board will appear here.</p></div>
+      <div id="art" class="art" hidden></div>
+      <div class="busy" id="busy" hidden><div class="dots"><i></i><i></i><i></i><i></i></div><span id="busyMsg">Writing your board</span><small>This can take up to a minute.</small><button class="linkbtn" type="button" id="stop">Stop</button></div>
+    </div>
+
+<style>
+.own{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.own h2{font-size:18px;margin:0}.own p{margin:0;font-size:14.5px}
+.own textarea{font-size:13px}
+.own .row2{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.own #promptBox{color:var(--muted);background:#fafafa}
+</style>
+    <div class="own" id="own" hidden>
+      <h2>Create your board with your own AI tool</h2>
+      <p>Claude isn't available here, so it takes three steps.</p>
+      <p><b>1.</b> Copy the prompt.</p>
+      <div class="row2"><button class="btn" type="button" id="copyPrompt">Copy the prompt</button><span class="note" id="copyStatus" role="status"></span></div>
+      <textarea id="promptBox" rows="3" readonly aria-label="The prompt"></textarea>
+      <p><b>2.</b> Paste it into your AI tool (ChatGPT, Gemini, Copilot or another) and send it.</p>
+      <p><b>3.</b> Copy its whole answer and paste it here.</p>
+      <textarea id="pasteBox" rows="3" aria-label="Paste the answer here" placeholder="Paste the answer here"></textarea>
+      <div><button class="btn main" type="button" id="usePaste">Create my board</button></div>
+      <p class="note" id="ownStatus" role="status"></p>
+    </div>
+
+    <div id="after" hidden>
+      <h2 class="step" style="margin-top:10px"><span>2</span>Make it yours</h2>
+      <div class="ways">
+        <div class="way"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></i><div><b>Edit the words.</b> Click any text on the board, like a title, a task or a success criterion, and type. Your edits are kept.</div></div>
+        <div class="way"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></i><div><b>Swap a choice.</b> Use Swap below to replace one choice with another kind of product, or name the one you want.</div></div>
+      </div>
+      <div class="clist" id="clist"></div>
+      <h2 class="step" style="margin-top:26px"><span>3</span>Download</h2>
+      <div class="dl" style="margin-top:12px"><button class="btn main" type="button" id="dlImg">Download student board</button><button class="btn main" type="button" id="dlTeach">Download teacher notes</button><span class="note" id="dstatus" role="status"></span></div>
+    </div>
+
+<style>
+.tpage{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.tpage>h2{font-size:24px;margin:2px 0 2px}
+.tpage>.help{margin:0 0 16px}
+.tt{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.tt th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);padding:0 12px 8px 0;border-bottom:1.5px solid var(--line)}
+.tt td{vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.tt td:first-child{width:20%}
+.tt .tk{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;margin-bottom:4px}
+.tt .tk.critical{background:var(--wt)}.tt .tk.creative{background:var(--wr)}
+.tt small{display:flex;gap:7px;align-items:baseline;margin-top:6px;font-size:12px;line-height:1.4;color:var(--muted)}.tt small i{flex:none;width:8px;height:8px;border-radius:50%}
+.tcols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.tcols>div{background:var(--gray);border-radius:14px;padding:16px 20px}
+.tcols.one{grid-template-columns:1fr}.tcols.one ul{columns:2;column-gap:36px}.tcols.one li{break-inside:avoid}
+.tcols h3{font-size:16px;margin:0 0 6px}.tcols ol,.tcols ul{margin:0;padding-left:20px;font-size:14.5px}.tcols li{margin-bottom:4px}
+@media(max-width:720px){.tcols{grid-template-columns:1fr}.tcols.one ul{columns:1}.tt,.tt tbody,.tt tr,.tt td{display:block;width:100%!important}.tt thead{display:none}.tt td{border:0;padding:4px 0}.tt tr{border-bottom:1px solid var(--line);padding:10px 0}}
+[contenteditable]{border-radius:4px}
+[contenteditable]:hover{box-shadow:0 0 0 2px rgba(155,130,208,.3)}
+[contenteditable]:focus{outline:2px dashed var(--bl);outline-offset:2px;box-shadow:none}
+</style>
+    <section class="tpage" id="tpage" hidden>
+      <p class="eyebrow">For you</p>
+      <h2>Teacher notes</h2>
+      <p class="help">Not on the student board. It downloads as its own image.</p>
+      <div id="tbody"></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<style>
+/* The board graphic: 1600 x 900, the same in the preview and the downloads. */
+.art{width:1600px;height:900px;background:#fff;padding:54px 64px 34px;display:flex;flex-direction:column;font-family:Poppins,Arial,sans-serif;color:#111;text-align:left}
+.art .ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.art .ahead>span:last-child{margin-top:2px;flex:none}
+.art .eb{display:flex;align-items:center;gap:16px;font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#666}
+.art .eb .bar4 i{width:30px;height:6px}
+.art h1{font-size:54px;line-height:1.1;font-weight:800;margin:14px 0 4px}
+.art .dq{font-size:25px;line-height:1.35;color:#333;margin:0;max-width:1150px}
+.art .choose{font-size:20px;font-weight:600;margin:26px 0 12px}
+.art .cards{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:22px}
+.art .c{border-radius:22px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.art .c:nth-child(1){background:#FCF1F0}.art .c:nth-child(2){background:#FBF0F4}.art .c:nth-child(3){background:#F5F2FA}.art .c:nth-child(4){background:#F0F6F9}
+.art .n{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.art .c:nth-child(1) .n{border:3px solid #EC9388}.art .c:nth-child(2) .n{border:3px solid #DE8FAD}.art .c:nth-child(3) .n{border:3px solid #B19FDB}.art .c:nth-child(4) .n{border:3px solid #89BECF}
+.art h2{font-size:28px;line-height:1.18;font-weight:700;margin:6px 0 0}
+.art .c p{font-size:23px;line-height:1.42;margin:0}
+.art .aib{margin-top:auto;background:#fff;border-radius:14px;padding:12px 16px;font-size:19px;line-height:1.38}
+.art .aib b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-bottom:3px}
+.art .aib b i{width:10px;height:10px;border-radius:50%;background:#B19FDB}
+.art .crit{margin-top:22px;background:#F2F2F2;border-radius:18px;padding:18px 26px;display:flex;gap:28px;align-items:flex-start}
+.art .crit b{font-size:20px;line-height:1.35;font-weight:700;flex:none;width:190px}
+.art .crit ul{flex:1;display:grid;gap:12px 28px;margin:0;padding:0;list-style:none}
+.art .crit li{font-size:20px;line-height:1.38;padding-left:30px;position:relative}
+.art .crit li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;border:3px solid #B19FDB}
+.art .credit{font-size:14px;color:#777;margin:14px 0 0}
+.off{position:fixed;left:-99999px;top:0}
+</style>
+
+<style>
+/* Example board */
+.exv{padding:26px 0 56px}
+.exv h2{font-size:28px;margin:6px 0 4px}
+.exv .sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.exb{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.exb .card{border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.exb .card:nth-child(4n+1){background:var(--wc)}.exb .card:nth-child(4n+2){background:var(--wr)}.exb .card:nth-child(4n+3){background:var(--wl)}.exb .card:nth-child(4n+4){background:var(--wt)}
+.exb h3{margin:0;font-size:17px}.exb p{margin:0;font-size:14.5px}
+.exb details{font-size:14px}.exb summary{cursor:pointer;font-weight:600}.exb ol{padding-left:20px}
+.exm{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:16px}
+.exm>div{background:var(--gray);border-radius:14px;padding:16px 20px;font-size:14.5px}.exm h3{margin:0 0 6px;font-size:16px}.exm ol,.exm ul{margin:0;padding-left:20px}
+@media(max-width:720px){.exm{grid-template-columns:1fr}}
+</style>
+<section class="wrap exv" id="example" hidden>
+  <a class="exlink" href="#make">Back to the maker</a>
+  <p class="eyebrow" style="margin-top:18px">Example board</p>
+  <h2>American Revolution choice board</h2>
+  <p class="sub">How did this period reshape the relationship between people and government, and what does it reveal about freedom? Students choose one activity.</p>
+  <div class="exb" id="exBoard"></div>
+  <div class="exm">
+    <div><h3>Instructions for students</h3><ol>
       <li>Choose one activity from the board.</li>
       <li>Show a deep understanding of the American Revolution and its impact on the relationship between people and government.</li>
       <li>Use the materials and resources provided to support your research and creation.</li>
       <li>Be ready to present your work and explain your process and findings to the class.</li></ol></div>
-    <div class="box"><h3>Standards</h3><ul>
+    <div><h3>Standards</h3><ul>
       <li><b>8.H.7</b> Understanding the outcome of the American Revolution and its impact on national independence and relationships.</li>
       <li><b>8.H.6</b> Recognizing key events and figures that influenced the Revolution's course and outcome.</li></ul></div>
   </div>
-    <div class="btns"><button class="btn main" id="useEx" type="button">Use this as a starting point</button><span class="exp" data-exp><button class="btn" type="button" data-png="example">Download graphic (PNG)</button><button class="btn" type="button" data-pdf="example">Download PDF</button></span><span class="status" id="status2" role="status"></span></div>
+  <p style="margin-top:18px"><button class="btn main" type="button" id="useEx">Try the maker with this project</button></p>
 </section>
 
-<section class="view" id="v-make">
-  <div class="maker">
-    <form id="f" autocomplete="off">
-      <p class="hint" style="margin:0">The sample project below is just a starting point. Replace it with yours.</p>
-      <label class="f">Project or topic<input type="text" id="topic" value="Climate change in our city"></label>
-      <label class="f">Big idea or driving question<span>What every option helps students understand</span><textarea id="idea">How can our community adapt to a changing climate?</textarea></label>
-      <label class="f">Grade or level <span>Optional</span><input type="text" id="grade" value="Grade 7"></label>
-      <label class="f">Standards or learning goals <span>One per line</span><textarea id="std">Explain causes and effects of climate change on local systems.
-Use evidence to support a claim.</textarea></label>
-      <fieldset><legend>Products to offer</legend><div class="chips" id="chips"></div></fieldset>
-      <label class="toggle"><input type="checkbox" id="aiOn" checked><span><b>Add an AI literacy step</b><br>One short move per option, with the AILit competence it builds.</span></label>
-    </form>
-    <div class="preview">
-      <h2 id="pTitle" contenteditable="true"></h2>
-      <p class="sub" id="pIdea" contenteditable="true"></p>
-      <p class="hint">Click any text on the board to edit it. Changing the form rebuilds the board.</p>
-      <div class="board" id="mkBoard"></div>
-      <div class="meta" id="mkMeta">
-        <div class="box"><h3>Instructions for students</h3><ol id="pInstr" contenteditable="true"></ol></div>
-        <div class="box"><h3 id="pStdH">Standards</h3><ul id="pStd" contenteditable="true"></ul></div>
-      </div>
-      <div class="btns"><button class="btn main" type="button" id="copyRich">Copy for Google Docs</button><button class="btn" type="button" id="copyText">Copy as text</button><span class="exp" data-exp><button class="btn" type="button" data-png="make">Download graphic (PNG)</button><button class="btn" type="button" data-pdf="make">Download PDF</button></span><span class="status" id="status" role="status"></span></div>
-    </div>
-  </div>
-</section>
-</main>
-
+<style>
+.fb{position:fixed;inset:0;background:rgba(17,17,17,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.fbIn{background:#fff;border-radius:16px;padding:22px;max-width:900px;width:100%;max-height:90vh;overflow:auto}.fbIn img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 4px;max-width:92ch}footer a{color:inherit}
+</style>
+<div id="fb" class="fb" hidden role="dialog" aria-label="Save your file"><div class="fbIn"><button class="btn" type="button" id="fbX" style="float:right;margin-left:12px">Close</button><div id="fbBody"></div></div></div>
 <footer class="wrap">
   <p>Made by Upshift Learning. Stephanie Howell and Greta Sandler.</p>
-  <p>AI literacy competences from the AILit Framework, OECD and European Union (2026).</p>
+  <p>AI literacy competences: OECD / European Union (2026), <a href="https://doi.org/10.1787/65cd27d4-en">Empowering learners for the age of AI</a>, CC BY 4.0. The AI literacy steps are written for each project and are not endorsed by the OECD or the European Union.</p>
 </footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
+const $=id=>document.getElementById(id);
 const EX=[
  ["Revolutionary video diary","Create a video diary from the perspective of a historical figure (e.g., Patriot, Loyalist, or a member of an underrepresented group).","Research their life, motivations, and experiences during the Revolution.","Showcase how the Revolution impacted their beliefs and actions."],
  ["Battle strategy game design","Design a board game based on a key battle of the American Revolution.","Collaborate with peers to research battle strategies and historical accuracy.","Demonstrate understanding of military tactics and their significance in the Revolution's outcome."],
@@ -167,124 +307,403 @@ const EX=[
  ["Revolutionary art exhibit","Curate a digital or physical art exhibit showcasing art inspired by the Revolution.","Research different artistic interpretations and their historical contexts.","Analyze how art reflects and influences societal change."]
 ];
 
-const LIB=[
- {k:"video",c:"E3",n:"Video",p:"Create a short video about {t}: a documentary, a short film, a video diary or an interview.",r:"Research, write a script or storyboard, then film and edit.",o:"Show how {t} affects people's lives and choices.",a:"Ask AI to review your storyboard for missing perspectives, then check every fact against a real source."},
- {k:"game",c:"C3",n:"Board game",p:"Design a board game about a key moment or challenge in {t}.",r:"Collaborate with peers to research the facts your game depends on.",o:"Show how key choices and events in {t} connect to the big idea.",a:"Ask AI to find loopholes in your rules, then decide which fixes to keep and why."},
- {k:"pod",c:"E6",n:"Podcast",p:"Record a podcast episode that explores {t} through different voices.",r:"Interview, research and compare how different groups see it.",o:"Examine diverse perspectives on {t}.",a:"Ask AI to suggest voices for your episode, then notice whose perspectives it leaves out and go find them."},
- {k:"comic",c:"C1",n:"Comic strip",p:"Develop a comic strip that shows a key event in {t} from more than one perspective.",r:"Plan each panel from your research and sketch different viewpoints.",o:"Analyze how different people experienced {t}.",a:"Ask AI to retell the event from another perspective, then compare it with your sources."},
- {k:"rewrite",c:"E3",n:"Rewrite a key text",p:"Rewrite an important text about {t} in today's language for a younger audience.",r:"Identify its core ideas and decide what must stay.",o:"Connect the original ideas to today.",a:"Compare your rewrite with an AI rewrite. What did the AI change, lose or get wrong?"},
- {k:"news",c:"E3",n:"News report",p:"Produce a news segment reporting on {t}.",r:"Research the facts and script a report with interviews.",o:"Explain {t} clearly and accurately to the public.",a:"Fact-check every claim before it goes on air, and note anything AI got wrong."},
- {k:"social",c:"C4",n:"Social media campaign",p:"Create 3 to 5 posts that advocate for a cause connected to {t}.",r:"Research the cause, plan a message, visual and hashtag for each post, then design and share.",o:"Use your voice to help others understand why {t} matters.",a:"Before posting, check every AI-suggested fact and ask: could this post mislead anyone?"},
- {k:"art",c:"C4",n:"Art exhibit",p:"Curate a digital or physical exhibit of art inspired by {t}.",r:"Research artistic interpretations and write a label for each piece.",o:"Analyze how art reflects and shapes change.",a:"If you use AI images, label them clearly and explain why you made each choice."},
- {k:"info",c:"E3",n:"Infographic",p:"Design an infographic that explains {t} at a glance.",r:"Gather data from reliable sources and choose the clearest way to show it.",o:"Communicate the evidence behind {t} clearly.",a:"Verify every number AI gives you against a real, dated source."},
- {k:"museum",c:"M3",n:"Interactive museum",p:"Build an interactive museum station about {t} for visitors.",r:"Empathize with your visitors, prototype the station, test it and improve it.",o:"Help visitors explore the big idea through {t}.",a:"Decide which parts of your station AI could help with and which need your own research. Explain your choice."},
- {k:"app",c:"C2",n:"App prototype",p:"Prototype a simple app that helps people with a problem connected to {t}.",r:"Describe what the app should do, build a first version, test it with users and improve it.",o:"Turn your understanding of {t} into something useful for others.",a:"Vibe code it: describe your app to AI in plain words, test it, and note every change you made."},
- {k:"letter",c:"C1",n:"Letter to a decision maker",p:"Write a letter or proposal to someone who can act on {t}.",r:"Research the issue, build your argument and suggest a clear action.",o:"Make an evidence-based case about {t}.",a:"Ask AI for the strongest counterarguments, then strengthen your letter to answer them."}
-];
+/* Competences quoted from the AILit Framework (OECD / European Union, 2026). */
 const COMP={
- E3:["Engage with AI","Evaluate whether to accept, revise or reject AI outputs","var(--coral)"],
- E6:["Engage with AI","Explain how AI could amplify societal biases","var(--coral)"],
- C1:["Create with AI","Use AI to explore new perspectives","var(--rose)"],
- C2:["Create with AI","Visualise and prototype ideas with AI","var(--rose)"],
- C3:["Create with AI","Direct AI to give feedback and refine results","var(--rose)"],
- C4:["Create with AI","Analyse how AI can protect or violate authenticity","var(--rose)"],
- M3:["Manage AI","Decide when and how AI should help with a task","var(--lav)"]};
-const DEF=["video","game","pod","comic","news","social","app","letter"];
-const INSTR=["Choose one activity from the board.","Show what you understand about the big idea, not just facts about the topic.","Use the materials and resources provided to support your research and creation.","Be ready to present your work and explain your process and findings to the class."];
+ E1:["Engage with AI","Recognise AI's role and influence in different contexts.","var(--coral)"],
+ E2:["Engage with AI","Describe how AI systems perform tasks using language that addresses and clarifies common misconceptions.","var(--coral)"],
+ E3:["Engage with AI","Evaluate whether AI outputs should be accepted, revised or rejected.","var(--coral)"],
+ E4:["Engage with AI","Examine how predictive AI systems provide recommendations that can inform or limit perspectives.","var(--coral)"],
+ E5:["Engage with AI","Compare how AI systems consume energy and natural resources.","var(--coral)"],
+ E6:["Engage with AI","Explain how AI could be used to amplify societal biases.","var(--coral)"],
+ E7:["Engage with AI","Analyse how well the use of an AI system aligns with ethical principles and human values.","var(--coral)"],
+ C1:["Create with AI","Use AI systems to explore new perspectives and approaches that build upon original ideas.","var(--rose)"],
+ C2:["Create with AI","Visualise, prototype and combine ideas using different types of AI systems.","var(--rose)"],
+ C3:["Create with AI","Direct generative AI systems to elicit feedback, refine results and support reflection.","var(--rose)"],
+ C4:["Create with AI","Analyse how AI can safeguard or violate content authenticity and intellectual property.","var(--rose)"],
+ M1:["Manage AI","Decide whether to use AI systems based on the nature of the task.","var(--lav)"],
+ M2:["Manage AI","Choose an appropriate AI approach for a task by comparing how different AI systems operate and what they are best suited to do.","var(--lav)"],
+ M3:["Manage AI","Decompose a problem to determine when and how AI systems should be used to automate or augment tasks.","var(--lav)"],
+ M4:["Manage AI","Monitor and evaluate AI use throughout a problem-solving process.","var(--lav)"],
+ S1:["Shape AI","Investigate how an AI system is intended to work, whom it is designed for and what its limitations are.","var(--teal)"],
+ S3:["Shape AI","Design AI systems with attention to how data sources, selection and information flow influence behaviour and outputs.","var(--teal)"]};
 
-const $=id=>document.getElementById(id);
-const exCard=(c,i)=>`<article class="card"><div class="num">${i+1}</div><h3>${esc(c[0])}</h3><p><b>Product:</b> ${esc(c[1])}</p><p><b>Process:</b> ${esc(c[2])}</p><p><b>Objective:</b> ${esc(c[3])}</p>${c[4]?`<details><summary>Step-by-step guide</summary><ol>${c[4].map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}</article>`;
-$('exBoard').innerHTML=EX.map(exCard).join('');
 
-$('chips').innerHTML=LIB.map(x=>`<label class="chip"><input type="checkbox" value="${x.k}" ${DEF.includes(x.k)?'checked':''}>${esc(x.n)}</label>`).join('');
-
-function fill(s,t){return s.replace(/\{t\}/g,t?lc(t):'this project')}
-function lc(s){const w=s.split(/\s+/);if(/^(the|a|an)$/i.test(w[0])||(w[1]&&/^[a-z]/.test(w[1])))return s.charAt(0).toLowerCase()+s.slice(1);return s}
-
-function build(){
-  const t=$('topic').value.trim(),i=$('idea').value.trim(),g=$('grade').value.trim(),ai=$('aiOn').checked;
-  const picks=[...document.querySelectorAll('#chips input:checked')].map(x=>x.value);
-  $('pTitle').textContent=(t||'Your project')+' choice board'+(g?' · '+g:'');
-  $('pIdea').textContent=(i||'Add your big idea or driving question.')+' Students choose one activity.';
-  const cards=LIB.filter(x=>picks.includes(x.k)).map((x,n)=>`<article class="card"><div class="num">${n+1}</div><h3 contenteditable="true">${esc(x.n)}</h3><p contenteditable="true"><b>Product:</b> ${esc(fill(x.p,t,i))}</p><p contenteditable="true"><b>Process:</b> ${esc(fill(x.r,t,i))}</p><p contenteditable="true"><b>Objective:</b> ${esc(fill(x.o,t,i))}</p>${ai?`<div class="ai"><b>AI literacy step</b><span contenteditable="true">${esc(x.a)}</span><span class="comp"><i style="background:${COMP[x.c][2]}"></i><span>${esc(COMP[x.c][0])}: ${esc(COMP[x.c][1])}</span></span></div>`:''}</article>`);
-  $('mkBoard').innerHTML=cards.length?cards.join(''):'<p class="sub">Pick at least one product to start your board.</p>';
-  $('pInstr').innerHTML=INSTR.map(s=>`<li>${esc(s)}</li>`).join('')+(ai?'<li>Complete the AI literacy step for your activity and be ready to explain what you checked.</li>':'');
-  const st=$('std').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  $('pStd').innerHTML=st.length?st.map(s=>`<li>${esc(s)}</li>`).join(''):'<li>Add your standards or learning goals.</li>';
-  try{localStorage.setItem('cbm',JSON.stringify({t,i,g,s:$('std').value,ai,picks}))}catch(e){}
+/* The Upshift lockup, drawn rather than embedded.
+   It is the same mark src/components/shared/Header.tsx draws: four chevrons
+   on a shared centre line, then UPSHIFT over Learning. Built as markup, not
+   a base64 PNG, so it stays sharp at any size, carries no binary into a
+   content file, and renders in Poppins when html2canvas shoots the board --
+   an image would have had to carry its own copy of the typeface. The two
+   ratios come from the header: the wordmark is half the mark's height, the
+   word under it a little over a third. */
+const CHEV=[[10,5,'#EC9388'],[16,11,'#DE8FAD'],[22,17,'#B19FDB'],[28,23,'#89BECF']];
+function lockup(h){
+  const paths=CHEV.map(([a,b,c])=>`<path d="M7 ${a}L16 ${b}L25 ${a}" stroke="${c}"/>`).join('');
+  return `<span style="display:inline-flex;align-items:center;gap:${(h*0.25).toFixed(1)}px;vertical-align:middle">`
+   +`<svg width="${h}" height="${h}" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`
+   +`<g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`
+   +`<span style="display:flex;flex-direction:column;gap:${(h*0.06).toFixed(1)}px;line-height:1.1;color:#111;font-family:Poppins,Arial,sans-serif">`
+   +`<span style="font-size:${(h*0.5).toFixed(1)}px;font-weight:700;letter-spacing:.01em">UPSHIFT</span>`
+   +`<span style="font-size:${(h*0.406).toFixed(1)}px;font-weight:400">Learning</span></span></span>`;
 }
-try{const d=JSON.parse(localStorage.getItem('cbm')||'null');if(d){$('topic').value=d.t;$('idea').value=d.i;$('grade').value=d.g;$('std').value=d.s;$('aiOn').checked=d.ai;document.querySelectorAll('#chips input').forEach(c=>c.checked=d.picks.includes(c.value))}}catch(e){}
-$('f').addEventListener('input',build);$('f').addEventListener('submit',e=>e.preventDefault());
-build();
+document.getElementById('logo').innerHTML=lockup(36);
+const KINDS=[["video","Video and audio","documentary, podcast, interview"],["writing","Writing","article, letter, story"],["visual","Visual design","infographic, poster, comic, map"],["making","Building and making","model, prototype, exhibit"],["present","Presenting and performing","talk, debate, drama"],["game","Games","board game, role-play, simulation"],["digital","Digital creation","website, app, interactive story"],["data","Data and research","survey, data report"]];
+const KBY=Object.fromEntries(KINDS.map(k=>[k[0],k]));
+const kindKey=l=>{const x=String(l||'').toLowerCase().trim();const k=KINDS.find(k=>k[1].toLowerCase()===x||k[0]===x);return k?k[0]:''};
 
-$('useEx').addEventListener('click',()=>{
-  $('topic').value='The American Revolution';$('idea').value='How did the Revolution reshape the relationship between people and government, and what does it reveal about freedom?';$('grade').value='Grade 8';
-  $('std').value='8.H.7 Understanding the outcome of the American Revolution and its impact on national independence and relationships.\n8.H.6 Recognizing key events and figures that influenced the Revolution\'s course and outcome.';
-  const ex=["video","game","pod","comic","rewrite","news","social","art"];document.querySelectorAll('#chips input').forEach(c=>c.checked=ex.includes(c.value));
-  build();location.hash='make';
+/* ---------- state ---------- */
+const fresh=()=>({t:'',g:'',goals:'',q:'',ai:'yes',n:4,kinds:[],res:null,ov:{},sig:''});
+let S=fresh();
+try{
+  const d=JSON.parse(localStorage.getItem('cbm3')||'null');
+  if(d&&typeof d==='object')S=Object.assign(fresh(),d);
+  else{
+    /* Older saves. The live tool wrote 'cbm'; 'cbm2' was a later key with the
+       same shape. Both are read so a teacher who filled this in before the
+       rewrite does not come back to an empty form. */
+    const o=JSON.parse(localStorage.getItem('cbm2')||localStorage.getItem('cbm')||'null');
+    if(o){S.t=o.t||'';S.g=o.g||'';S.goals=o.s||'';S.q=o.i||'';S.ai=o.ai===false||o.ai==='off'?'no':'yes'}
+  }
+}catch(e){}
+if(S.res&&!(Array.isArray(S.res.choices)&&S.res.choices.length))S.res=null;
+S.ai=['yes','teacher','no'].includes(S.ai)?S.ai:'yes';S.n=[2,3,4].includes(+S.n)?+S.n:4;S.kinds=(Array.isArray(S.kinds)?S.kinds:[]).filter(k=>KBY[k]).slice(0,S.n);
+const save=()=>{try{localStorage.setItem('cbm3',JSON.stringify(S))}catch(e){}};
+const goals=()=>S.goals.split('\n').map(s=>s.trim()).filter(Boolean);
+const sig=()=>[S.t,S.g,S.goals,S.q,S.ai,String(S.n),S.kinds.join(',')].map(s=>s.trim()).join('|#|');
+const V=(k,d)=>S.ov[k]!=null?S.ov[k]:(d||'');
+/* A student version of the teacher's AI step, for boards made before the student step existed */
+const toStudent=t=>{t=String(t||'').trim();if(!t)return '';t=t.replace(/^students\s+/i,'').replace(/\btheir\b/gi,'your').replace(/\bthemselves\b/gi,'yourself').replace(/\btheirs\b/gi,'yours').replace(/\bthey\b/gi,'you');return t.charAt(0).toUpperCase()+t.slice(1)};
+const aiS=c=>c.aiS||toStudent(c.ai);
+/* Roughly how old the students are, from what the teacher typed in Grade or level. null when it can't tell. */
+function ageOf(g){
+  g=String(g||'').toLowerCase();let m;
+  if(/kinder|pre-?k|reception|nursery|preschool|jard[ií]n|sala de/.test(g))return 5;
+  if(m=g.match(/ages?\s*(\d{1,2})/))return +m[1];
+  if(m=g.match(/(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(?:years|yrs|a[ñn]os)/))return +m[1];
+  if(m=g.match(/(\d{1,2})\s*(?:years|yrs|a[ñn]os)/))return +m[1];
+  if(m=g.match(/\byear\s*(\d{1,2})|\byr\s*(\d{1,2})/))return +(m[1]||m[2])+4;
+  if(m=g.match(/\bmyp\s*(\d)/))return +m[1]+10;
+  if(/\bdp\b|ib diploma/.test(g))return 17;
+  if(m=g.match(/(?:grade|gr\.?|grado|class)\s*(\d{1,2})|(\d{1,2})\s*(?:st|nd|rd|th|°|º|er|do|ro|to|vo|no|mo)?\s*(?:grade|grado)/))return +(m[1]||m[2])+5;
+  if(/primary|elementary|primaria/.test(g))return 9;
+  if(/high school|secundaria|upper school/.test(g))return 15;
+  if(m=g.match(/^\s*(\d{1,2})\s*$/))return +m[1]+5;
+  return null;
+}
+const young=()=>{const a=ageOf(S.g);return a!=null&&a<13};
+/* The AI mode is always the teacher's choice. Age only shapes how simple the steps are. */
+const aiMode=()=>S.ai;
+const kLabel=c=>c.kind&&KBY[c.kind]?KBY[c.kind][1]:(c.shows||'');
+
+/* ---------- the board graphic ---------- */
+function artHTML(edit){
+  const r=S.res,E=k=>edit?` contenteditable="true" spellcheck="true" data-f="${k}"`:'';
+  const dq=V('dq',S.q.trim()),crit=r.criteria.map((c,i)=>[i,V('k'+i,c)]).filter(x=>edit||x[1].trim());
+  return `<div class="ahead"><div><div class="eb"><span class="bar4"><i></i><i></i><i></i><i></i></span><span>Choice board${S.g.trim()?' · '+esc(S.g.trim()):''}</span></div>`
+   +`<h1${E('title')}>${esc(V('title',S.t.trim()))}</h1>${dq.trim()?`<p class="dq"${E('dq')}>${esc(dq)}</p>`:''}</div>${lockup(58)}</div>`
+   +`<p class="choose"${E('choose')}>${esc(V('choose','Choose one.'))}</p><div class="cards" style="grid-template-columns:repeat(${r.choices.length},minmax(0,1fr))">`
+   +r.choices.map((c,i)=>`<article class="c"><div class="n">${i+1}</div><h2${E('c'+i+'.title')}>${esc(V('c'+i+'.title',c.title))}</h2><p${E('c'+i+'.task')}>${esc(V('c'+i+'.task',c.task))}</p>${S.ai!=='no'&&V('c'+i+'.aiS',aiS(c)).trim()?`<div class="aib"><b><i></i><span${E('aiLabel')}>${esc(V('aiLabel','AI step'))}</span></b><span${E('c'+i+'.aiS')}>${esc(V('c'+i+'.aiS',aiS(c)))}</span></div>`:''}</article>`).join('')
+   +`</div>${crit.length?`<div class="crit"><b${E('critLabel')}>${esc(V('critLabel','Success criteria'))}</b><ul style="grid-template-columns:repeat(${crit.length},minmax(0,1fr))">${crit.map(([i,v])=>`<li${E('k'+i)}>${esc(v)}</li>`).join('')}</ul></div>`:''}`
+   +`<p class="credit">Made by Upshift Learning. Stephanie Howell and Greta Sandler.</p>`;
+}
+/* Shrink text that does not fit, so long ideas never spill out of a card. */
+function fit(root){
+  const h1=root.querySelector('h1');
+  if(h1){let f=54;h1.style.fontSize=f+'px';while(h1.offsetHeight>f*1.1*2+6&&f>34){f-=2;h1.style.fontSize=f+'px'}}
+  root.querySelectorAll('.crit li').forEach(li=>li.style.fontSize='');
+  const cr=root.querySelector('.crit');if(cr){let f=20;while(cr.offsetHeight>150&&f>15){f--;cr.querySelectorAll('li').forEach(li=>li.style.fontSize=f+'px')}}
+  root.querySelectorAll('.c').forEach(c=>{
+    const p=c.querySelector('p'),h=c.querySelector('h2'),a=c.querySelector('.aib');let fs=23,ht=28,af=19;p.style.fontSize=fs+'px';h.style.fontSize=ht+'px';if(a)a.style.fontSize=af+'px';
+    while(c.scrollHeight>c.clientHeight+1&&fs>15){fs--;p.style.fontSize=fs+'px';if(a&&af>15){af--;a.style.fontSize=af+'px'}if(fs<21&&ht>21){ht--;h.style.fontSize=ht+'px'}}
+  });
+}
+const frame=$('frame');
+function scale(){$('art').style.transform=`scale(${frame.clientWidth/1600})`}
+try{new ResizeObserver(scale).observe(frame)}catch(e){window.addEventListener('resize',scale)}
+
+/* ---------- the teacher page ---------- */
+function teacherHTML(edit){
+  const r=S.res,E=k=>edit?` contenteditable="true" spellcheck="true" data-f="${k}"`:'';
+  const ai=S.ai!=='no'&&r.choices.some(c=>c.ai),dq=!!S.q.trim(),mode=aiMode();
+  const rows=r.choices.map((c,i)=>`<tr><td><b>${i+1}. ${esc(V('c'+i+'.title',c.title))}</b></td><td${E('c'+i+'.shows')}>${esc(V('c'+i+'.shows',kLabel(c)))}</td>`
+    +`<td><span class="tk ${c.tk}">${c.tk==='creative'?'Creative thinking':'Critical thinking'}</span><br><span${E('c'+i+'.think')}>${esc(V('c'+i+'.think',c.think))}</span></td>`
+    +(ai?`<td><span${E('c'+i+'.ai')}>${esc(V('c'+i+'.ai',c.ai))}</span>${c.code&&COMP[c.code]?`<small><i style="background:${COMP[c.code][2]}"></i><span>${esc(COMP[c.code][0])}: ${esc(COMP[c.code][1])}</span></small>`:''}</td>`:'')+`</tr>`).join('');
+  const nw=['','','Two','Three','Four'][r.choices.length]||String(r.choices.length);
+  const why=[['Voice and choice in the final product',`Students choose how they show what they learned. ${dq?'Every choice answers the driving question and meets':'Every choice meets'} the same success criteria.`],
+    ['UDL',`${nw} choices, ${nw.toLowerCase()} different ways to show learning, equally demanding and presented the same way.`],
+    ['Critical and creative thinking','Each choice builds in one thinking move. Use the question in the table when you check in with students.']];
+  if(ai)why.push(['AI literacy',(mode==='teacher'?'Each choice has one AI step the teacher models with the class, so students need no accounts. ':'Each choice has one AI step for students. ')+(young()?'Steps are kept to what students this age can do with you. ':'')+'Each is mapped to a competence in the AILit Framework (OECD and European Union, 2026).']);
+  return `<table class="tt"><thead><tr><th>Choice</th><th>How students show learning</th><th>Thinking move, and a question to ask</th>${ai?`<th>${mode==='teacher'?'AI literacy step: how to model it':'AI literacy step: what to look for'}</th>`:''}</tr></thead><tbody>${rows}</tbody></table>`
+   +`<div class="tcols one"><div><h3>What's built in</h3><ul>${why.map(([a,b])=>`<li><b>${a}.</b> ${esc(b)}</li>`).join('')}</ul></div></div>`;
+}
+
+/* ---------- screen ---------- */
+let ask,ctlr=null,busy=false;
+function render(){
+  const has=!!S.res;
+  $('empty').hidden=has;$('art').hidden=!has;$('ptop').hidden=!has;$('busy').hidden=!busy;$('after').hidden=!has;if(!has)openRow=-1;$('tpage').hidden=!has;
+  if(has){$('art').innerHTML=artHTML(true);scale();fit($('art'));$('tbody').innerHTML=teacherHTML(true)}
+  $('clist').innerHTML=has?listHTML():'';
+  $('go').disabled=busy;
+  resetUI();aiUI();
+  $('howbox').innerHTML=ask===null
+    ?"<p><b>Claude isn't available here.</b> You can still make your board with ChatGPT, Gemini or Copilot. You'll copy a prompt into your AI tool, then paste its answer back here.</p>"
+    :"<p><b>Works best with Claude.</b> Signed in to Claude, your board is written for you and you can swap choices with one click.</p><p><b>No Claude account?</b> Use ChatGPT, Gemini or Copilot instead. You'll copy a prompt into your AI tool, then paste its answer back here.</p>";
+  save();
+}
+/* The teacher's list of choices, each with its own Change panel */
+let openRow=-1,swapP=null,chgSel={};
+const kindTiles=(name,sel,dis)=>KINDS.map(k=>`<label class="kind"><input type="${name==='kinds'?'checkbox':'radio'}" name="${name}" value="${k[0]}"${sel.includes(k[0])?' checked':''}${dis&&dis(k[0])?' disabled':''}>${esc(k[1])}<small>${esc(k[2])}</small></label>`).join('');
+function listHTML(){
+  return S.res.choices.map((c,i)=>`<div class="crow"><div class="top"><div class="num">${i+1}</div><div class="name">${esc(V('c'+i+'.title',c.title))}<small>${esc(kLabel(c))}</small></div><button class="btn sm" type="button" data-chg="${i}" aria-expanded="${openRow===i}"${busy?' disabled':''}>${openRow===i?'Close':'Swap'}</button></div>`
+   +(openRow===i?`<div class="chg"><p>Swap it for another kind of product</p><div class="kinds">${kindTiles('chg'+i,chgSel.kind?[chgSel.kind]:[])}</div><label class="f" style="font-weight:600">Or name a product<input type="text" id="chgText" placeholder="e.g. a museum audio guide" value="${esc(chgSel.product||'')}"></label>`
+     +(ask?`<div class="acts"><button class="btn main sm" type="button" data-write="${i}">Write the new choice</button><button class="linkbtn" type="button" data-chg="${i}">Cancel</button></div>`
+          :`<div class="acts"><button class="btn main sm" type="button" data-getp="${i}">Get the prompt</button><button class="linkbtn" type="button" data-chg="${i}">Cancel</button><span class="note" id="chgNote"></span></div>`
+           +(swapP!=null?`<div class="sp"><p><b>1.</b> Copy the prompt.</p><div class="row2"><button class="btn sm" type="button" data-copysp>Copy the prompt</button><span class="note" id="spCopy"></span></div><textarea id="spPrompt" rows="3" readonly aria-label="The prompt">${esc(swapP)}</textarea><p><b>2.</b> Paste it into your AI tool (ChatGPT, Gemini, Copilot or another) and send it.</p><p><b>3.</b> Copy its whole answer and paste it here.</p><textarea id="spPaste" rows="3" aria-label="Paste the answer here" placeholder="Paste the answer here"></textarea><div class="row2"><button class="btn main sm" type="button" data-usesp="${i}">Use this choice</button><span class="note" id="spStatus"></span></div></div>`:''))
+     +`</div>`:'')+`</div>`).join('');
+}
+function kindUI(){
+  const n=S.n,sel=S.kinds;
+  $('kinds').innerHTML=kindTiles('kinds',sel,k=>sel.length>=n&&!sel.includes(k));
+  $('kindHelp').textContent=sel.length?`${sel.length} of ${n} chosen. ${sel.length<n?'Claude chooses the rest.':''}`:`Pick up to ${n}, or leave them empty and Claude will choose a mix.`;
+}
+function toForm(){$('t').value=S.t;$('g').value=S.g;$('goals').value=S.goals;$('q').value=S.q;document.querySelectorAll('input[name=ai]').forEach(r=>r.checked=r.value===S.ai);document.querySelectorAll('input[name=n]').forEach(r=>r.checked=+r.value===S.n);kindUI()}
+const fsay=m=>{$('fstatus').textContent=m};
+function staleNote(){fsay(S.res&&S.sig&&S.sig!==sig()?'You changed the details. Click Create my board to update it.':'')}
+$('f').addEventListener('input',e=>{
+  S.t=$('t').value;S.g=$('g').value;S.goals=$('goals').value;S.q=$('q').value;
+  const r=document.querySelector('input[name=ai]:checked');S.ai=r?r.value:'yes';
+  const n=document.querySelector('input[name=n]:checked');S.n=n?+n.value:4;
+  if(e.target.name==='kinds'){const k=e.target.value;S.kinds=e.target.checked?[...S.kinds.filter(x=>x!==k),k]:S.kinds.filter(x=>x!==k)}
+  S.kinds=S.kinds.slice(0,S.n);
+  if(e.target.name==='kinds'||e.target.name==='n')kindUI();
+  save();staleNote();resetUI();aiUI()});
+
+function aiUI(){
+  $('aiHelp').textContent=S.ai==='yes'?'Each choice gets a short AI step that students do. Check your school\'s rules and the tool\'s age limits.':S.ai==='teacher'?'Each choice gets a short AI step the teacher does with the class. Students need no accounts.':'No AI steps on the board.';
+  $('ageNote').hidden=true;
+}
+function resetUI(){$('reset').hidden=busy||!(S.res||S.t||S.g||S.goals||S.q||S.kinds.length)}
+/* Start a new board: clear the form and the board, with Undo for a few seconds */
+let cleared=null,clearTimer=0;
+$('reset').addEventListener('click',()=>{
+  if(busy)return;cleared=JSON.stringify(S);S=fresh();openRow=-1;$('own').hidden=true;
+  toForm();render();fsay('');$('undoBar').hidden=false;clearTimeout(clearTimer);
+  clearTimer=setTimeout(()=>{$('undoBar').hidden=true;cleared=null},12000);$('t').focus();
+});
+$('undo').addEventListener('click',()=>{if(!cleared)return;S=JSON.parse(cleared);cleared=null;$('undoBar').hidden=true;toForm();render();staleNote()});
+
+/* Edits on the board and the teacher page */
+function onEdit(e){const el=e.target.closest('[data-f]');if(!el)return;S.ov[el.dataset.f]=el.textContent.replace(/ /g,' ').replace(/\s*\n\s*/g,' ').trim();save();
+  if(el.dataset.f==='aiLabel')document.querySelectorAll('#art [data-f="aiLabel"]').forEach(x=>{if(x!==el)x.textContent=S.ov.aiLabel});
+  if(el.closest('#art')){fit($('art'));if(/^c\d\.title$/.test(el.dataset.f)){const r=document.querySelectorAll('.crow .name')[+el.dataset.f[1]];if(r&&r.firstChild)r.firstChild.textContent=S.ov[el.dataset.f]}}
+  else if(/^c\d\.title$/.test(el.dataset.f))render()}
+['art','tbody'].forEach(id=>{
+  $(id).addEventListener('input',onEdit);
+  $(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-f]')){e.preventDefault();e.target.blur()}});
+  $(id).addEventListener('paste',e=>{const el=e.target.closest('[data-f]');if(!el)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s+/g,' ');const s=window.getSelection();if(!s.rangeCount)return;s.deleteFromDocument();s.getRangeAt(0).insertNode(document.createTextNode(t));s.collapseToEnd();el.dispatchEvent(new Event('input',{bubbles:true}))});
+});
+$('tbody').addEventListener('focusout',e=>{const el=e.target.closest('[data-f]');if(el&&/^c\d\.title$/.test(el.dataset.f))render()});
+
+/* ---------- writing the board with Claude ---------- */
+try{if(window.claude&&claude.use)claude.use('sample').then(x=>{ask=x||null;render()}).catch(()=>{ask=null;render()});else ask=null}catch(e){ask=null}
+const KLIST=KINDS.map(k=>k[1]+" ("+k[2]+")");
+function buildPrompt(chg){
+  const ai=S.ai!=='no',mode=aiMode(),age=ageOf(S.g),dq=S.q.trim(),n=S.n,L=[
+   "You are an instructional designer helping a teacher make a student choice board for a project. Students choose ONE of the options.",
+   "","PROJECT: "+S.t.trim(),"GRADE OR LEVEL: "+S.g.trim(),"WHAT STUDENTS WILL LEARN: "+goals().join(" | "),"DRIVING QUESTION: "+(dq||"none given"),"STUDENTS' AGE: "+(age!=null?"about "+age:"work it out from the grade"),"AI IN THIS PROJECT: "+(!ai?"none":mode==='teacher'?"the teacher models AI with the class; students do not use AI tools themselves":"students use an AI tool themselves"),
+   "","KINDS OF PRODUCT (use these exact names in \"kind\"): "+KLIST.join("; "),""];
+  if(chg==null){
+    const picked=S.kinds.map(k=>KBY[k][1]+" ("+KBY[k][2]+")");
+    L.push("WRITE:",
+     "1. criteria: rewrite each learning goal as one success criterion for students, starting with \"I can\". At most 3, at most 14 words each, in plain language for this grade.",
+     "2. choices: exactly "+n+" options, each a different kind of product.");
+    if(picked.length)L.push("   The teacher chose these kinds, one option for each: "+picked.join("; ")+"."+(picked.length<n?" For the other "+(n-picked.length)+", choose different kinds from the list that suit this subject and age.":""));
+    else L.push("   Choose the kinds from the list that best suit this subject and age.");
+  }else{
+    const keep=S.res.choices.map((c,j)=>j===chg.i?null:V('c'+j+'.title',c.title)+" ("+kLabel(c)+")").filter(Boolean);
+    L.push("OPTIONS THAT STAY: "+(keep.join("; ")||"none"),"OPTION TO REPLACE: "+V('c'+chg.i+'.title',S.res.choices[chg.i].title),"",
+     "WRITE: choices: exactly 1 new option. "+(chg.product?"The product must be: "+chg.product+". Give it the closest kind from the list.":chg.kind?"Use this kind of product: "+KBY[chg.kind][1]+" ("+KBY[chg.kind][2]+"), with a product different from the options that stay.":"Use a different kind of product from the options that stay.")+" Use think_kind \""+(S.res.choices[chg.i].tk||'critical')+"\".");
+  }
+  L.push("","FOR EACH OPTION:",
+   "- title: the product, tied to the project, 4 words at most.",
+   "- kind: the kind of product, using one exact name from the list.",
+   "- task: what the student does, written to the student as \"you\", 25 words at most. Name the product and build one thinking move into it. Critical thinking means weighing evidence, comparing perspectives, questioning a source or justifying a decision. Creative thinking means generating ideas, combining ideas in a new way or imagining alternatives.",
+   "- think_kind: \"critical\" or \"creative\""+(chg==null?". Use both kinds across the board, about half each.":"."),
+   "- think: one question the teacher can ask while the student works, to see that thinking. 18 words at most.");
+  if(ai&&mode!=='teacher')L.push("- ai_student: the AI literacy step for this option, written to the student as \"you\", 14 words at most. You use an AI tool, then check, judge or decide something about what it gives back. Do not name AI products.",
+   "- ai_step: the same step for the teacher, 25 words at most, starting with \"Students\", saying what to look for.");
+  if(ai&&mode==='teacher')L.push("- ai_student: the AI literacy step for this option, done WITH THE TEACHER, written to the student as \"you\", 14 words at most. The teacher uses the AI tool in front of the class; the student looks at what it gives back and checks, compares, questions or decides something. Start with \"With your teacher,\". Do not name AI products.",
+   "- ai_step: the same step for the teacher, 25 words at most: how to model it with the class and what to listen for. Start with a verb (for example \"Show\" or \"Ask AI\").");
+  if(ai)L.push("- The AI step must suit students of this age: one simple action, words they know, and nothing they could not do or understand at this age.",
+   "- ai_code: the code of the one competence the step really builds, from this list:",...Object.keys(COMP).map(c=>"    "+c+" = "+COMP[c][0]+": "+COMP[c][1]));
+  L.push("","RULES:",
+   "- Every option meets all the learning goals"+(dq?" and answers the driving question":"")+". All options are equally demanding.",
+   "- Everything must suit students of this age: tasks they can really do, and words they know.",
+   "- Realistic for a school, with ordinary materials and the time a project allows.",
+   "- Do not invent statistics, quotes, dates or names of real people.",
+   "- Never use em dashes. Write in the language the project is written in.",
+   "","Reply with only JSON in this shape, no other text:",
+   (chg==null?'{"criteria":["I can ..."],"choices":[':'{"choices":[')+'{"title":"","kind":"","task":"","think_kind":"critical","think":""'+(ai?',"ai_student":"","ai_step":"","ai_code":""':'')+'}]}');
+  return L.join("\n");
+}
+const clean=(v,n)=>String(v==null?'':v).replace(/\s*[—–]\s*/g,', ').replace(/\s+/g,' ').trim().slice(0,n||300);
+function choice(o){
+  if(!o||typeof o!=='object')return null;
+  const c={aiS:'',title:clean(o.title,60),task:clean(o.task,260),kind:kindKey(o.kind),shows:clean(o.kind||o.shows,60),tk:o.think_kind==='creative'?'creative':'critical',think:clean(o.think,200),ai:'',code:''};
+  if(S.ai!=='no'){c.ai=clean(o.ai_step,260);c.aiS=clean(o.ai_student,160)||toStudent(c.ai);const k=String(o.ai_code||'').toUpperCase().trim();c.code=COMP[k]?k:''}
+  return c.title&&c.task?c:null;
+}
+function applyAll(data){
+  const list=(data&&Array.isArray(data.choices)?data.choices:[]).map(choice).filter(Boolean).slice(0,S.n);
+  if(list.length<Math.min(S.n,2))return false;
+  let crit=data&&Array.isArray(data.criteria)?data.criteria.map(c=>clean(c,140)).filter(Boolean).slice(0,3):[];
+  if(!crit.length)crit=goals().slice(0,3);
+  S.res={criteria:crit,choices:list};const keep={};for(const k of ['aiLabel','critLabel','choose'])if(S.ov[k]!=null)keep[k]=S.ov[k];S.ov=keep;S.sig=sig();return true;
+}
+function applySwap(i,data){
+  const c=choice(data&&Array.isArray(data.choices)?data.choices[0]:null);if(!c)return false;
+  S.res.choices[i]=c;openRow=-1;swapP=null;chgSel={};for(const k of Object.keys(S.ov))if(k.startsWith('c'+i+'.'))delete S.ov[k];return true;
+}
+const ERR={rate_limited:"Claude is busy, or you have reached your limit for now. Please try again later.",session_expired:"Please sign in to Claude again, then try once more.",refused:"Claude could not write this board. Try describing your project differently."};
+const GONE=["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"];
+async function run(prompt,apply,msg){
+  busy=true;fsay('');$('busyMsg').textContent=msg;ctlr=new AbortController();render();
+  try{const data=await ask.json(prompt,{signal:ctlr.signal,cache:false});if(!apply(data))fsay('That did not work this time. Please try again.')}
+  catch(e){const code=e&&e.code;if(GONE.includes(code)){ask=null;openOwn()}else if(code!=='cancelled')fsay(ERR[code]||'That did not work this time. Please try again.')}
+  finally{busy=false;ctlr=null;render()}
+}
+function missing(){
+  if(!S.t.trim())return ['t','Add your project.'];
+  if(!S.g.trim())return ['g','Add the grade or level.'];
+  if(!goals().length)return ['goals','Add at least one thing students will learn.'];
+  return null;
+}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const m=missing();if(m){fsay(m[1]);$(m[0]).focus();return}
+  if(window.matchMedia('(max-width:900px)').matches)$('stage').scrollIntoView({behavior:'smooth',block:'start'});
+  if(ask===undefined){busy=true;$('busyMsg').textContent='Getting ready';render();try{ask=(await claude.use('sample'))||null}catch(err){ask=null}busy=false;render()}
+  if(!ask){openOwn();return}
+  $('own').hidden=true;
+  run(buildPrompt(null),applyAll,'Writing your board');
+});
+$('clist').addEventListener('click',e=>{
+  const c=e.target.closest('[data-chg]');if(c){const i=+c.dataset.chg;openRow=openRow===i?-1:i;swapP=null;chgSel={};render();if(openRow===i){const f=document.querySelector('.chg input');if(f)f.focus()}return}
+  const pick=i=>{const k=document.querySelector(`input[name=chg${i}]:checked`),t=(($('chgText')||{}).value||'').trim().slice(0,120);return {i,kind:t?'':(k?k.value:''),product:t}};
+  const g=e.target.closest('[data-getp]');
+  if(g){const i=+g.dataset.getp,sel=pick(i);if(!sel.kind&&!sel.product){$('chgNote').textContent='Pick a kind or name a product first.';return}
+    chgSel=sel;swapP=buildPrompt(sel);render();const sp=$('spPrompt');if(sp)sp.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(e.target.closest('[data-copysp]')){copyText($('spPrompt')).then(okc=>{const ta=$('spPrompt');if(okc){ta.setSelectionRange(0,0);ta.scrollTop=0;ta.blur();$('spCopy').textContent='Copied. Now paste it into your AI tool.'}else{ta.focus();ta.select();$('spCopy').textContent='The prompt is selected. Press Ctrl+C (or Cmd+C on a Mac) to copy it.'}});return}
+  const u=e.target.closest('[data-usesp]');
+  if(u){const i=+u.dataset.usesp,d=parseAnswer($('spPaste').value);if(!d||!applySwap(i,d)){$('spStatus').textContent='I could not read that answer. Paste all of it, from the first { to the last }.';return}
+    swapP=null;chgSel={};render();return}
+  const w=e.target.closest('[data-write]');if(!w||busy||!S.res)return;const i=+w.dataset.write;
+  const sel=pick(i);
+  if(!sel.kind&&!sel.product){w.textContent='Pick a kind or name a product';setTimeout(()=>{w.textContent='Write the new choice'},2200);return}
+  if(!ask){chgSel=sel;swapP=buildPrompt(sel);render();return}
+  run(buildPrompt(sel),d=>applySwap(i,d),'Writing choice '+(i+1));
+});
+$('clist').addEventListener('input',e=>{if(e.target.id==='chgText'&&e.target.value){document.querySelectorAll('.chg input[type=radio]').forEach(r=>r.checked=false)}else if(e.target.type==='radio'&&$('chgText'))$('chgText').value=''});
+$('stop').addEventListener('click',()=>{if(ctlr)ctlr.abort()});
+
+/* Without Claude: copy the prompt into another AI tool, paste the answer back */
+function openOwn(){$('promptBox').value=buildPrompt(null);$('ownStatus').textContent='';$('own').hidden=false;fsay('');$('own').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function parseAnswer(t){
+  t=String(t||'');const tries=[t];const f=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(f)tries.push(f[1]);
+  const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>-1&&b>a)tries.push(t.slice(a,b+1));
+  for(const x of tries){try{return JSON.parse(x)}catch(e){}}return null;
+}
+/* Copy: try the old copy command first (it works inside the page's frame), then the clipboard, then select the text for the teacher */
+function copyOld(ta){try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);return document.execCommand('copy')}catch(e){return false}}
+async function copyText(ta){
+  if(copyOld(ta))return true;
+  try{if(navigator.clipboard){await Promise.race([navigator.clipboard.writeText(ta.value),new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),1200))]);return true}}catch(e){}
+  return false;
+}
+$('copyPrompt').addEventListener('click',async()=>{
+  const ta=$('promptBox');if(!ta.value)ta.value=buildPrompt(null);
+  const okc=await copyText(ta);
+  if(okc){ta.setSelectionRange(0,0);ta.scrollTop=0;ta.blur();$('copyStatus').textContent='Copied. Now paste it into your AI tool.'}
+  else{ta.focus();ta.select();$('copyStatus').textContent='The prompt is selected. Press Ctrl+C (or Cmd+C on a Mac) to copy it.'}
+});
+$('promptBox').addEventListener('focus',e=>e.target.select());
+$('usePaste').addEventListener('click',()=>{
+  const d=parseAnswer($('pasteBox').value);
+  if(!d||!applyAll(d)){$('ownStatus').textContent='I could not read that answer. Paste all of it, from the first { to the last }.';return}
+  $('pasteBox').value='';$('own').hidden=true;render();fsay('');
 });
 
-function boardText(){
-  const out=[$('pTitle').innerText,$('pIdea').innerText,''];
-  document.querySelectorAll('#mkBoard .card').forEach((c,n)=>{out.push(c.innerText.replace(/^\d+\n/,(n+1)+'. ').trim(),'')});
-  out.push('Instructions for students',...[...$('pInstr').children].map((l,n)=>(n+1)+'. '+l.innerText),'',$('pStdH').innerText,...[...$('pStd').children].map(l=>'- '+l.innerText));
-  return out.join('\n');
-}
-function boardHTML(){
-  const cells=[...document.querySelectorAll('#mkBoard .card')].map(c=>{const q=[...c.querySelectorAll('h3,p,.ai')];return `<td style="vertical-align:top;border:1px solid #ccc;padding:8px;font-family:Poppins,Arial;font-size:11pt">${q.map(e=>e.tagName==='H3'?`<p><b>${esc(e.innerText)}</b></p>`:`<p>${esc(e.innerText).replace(/^(Product:|Process:|Objective:|AI literacy step)/,'<b>$1</b>')}</p>`).join('')}</td>`});
-  let rows='';for(let k=0;k<cells.length;k+=2)rows+=`<tr>${cells[k]}${cells[k+1]||'<td></td>'}</tr>`;
-  return `<h1 style="font-family:Poppins,Arial">${esc($('pTitle').innerText)}</h1><p>${esc($('pIdea').innerText)}</p><table style="border-collapse:collapse;width:100%">${rows}</table><h3>Instructions for students</h3><ol>${[...$('pInstr').children].map(l=>`<li>${esc(l.innerText)}</li>`).join('')}</ol><h3>${esc($('pStdH').innerText)}</h3><ul>${[...$('pStd').children].map(l=>`<li>${esc(l.innerText)}</li>`).join('')}</ul>`;
-}
-const say=m=>{$('status').textContent=m;setTimeout(()=>$('status').textContent='',3000)};
-$('copyText').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(boardText());say('Copied. Paste it anywhere.')}catch(e){say('Copy was blocked. Select the board and copy it by hand.')}});
-$('copyRich').addEventListener('click',async()=>{try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([boardHTML()],{type:'text/html'}),'text/plain':new Blob([boardText()],{type:'text/plain'})})]);say('Copied. Paste it into a Google Doc.')}catch(e){try{await navigator.clipboard.writeText(boardText());say('Copied as text.')}catch(e2){say('Copy was blocked. Select the board and copy it by hand.')}}});
-
-
-// ---------- export ----------
-const LOGO=document.querySelector('.logo');
-let dl=null;
-try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
-function sheet(which){
-  const ex=which==='example';
-  const title=(ex?$('exTitle'):$('pTitle')).innerText, idea=(ex?$('exIdea'):$('pIdea')).innerText;
-  const d=document.createElement('div');d.className='sheet';
-  d.innerHTML=`<div class="sh-top"><div><div class="bar"><i style="background:var(--coral)"></i><i style="background:var(--rose)"></i><i style="background:var(--lav)"></i><i style="background:var(--teal)"></i></div><h1></h1><p class="sub"></p></div><span class="sh-logo"></span></div><div class="board"></div><div class="meta"></div><p class="credit">Made by Upshift Learning. Stephanie Howell and Greta Sandler.${which==='make'&&$('aiOn').checked?' AI literacy competences from the AILit Framework, OECD and European Union (2026).':''}</p>`;
-  d.querySelector('.sh-logo').replaceWith(LOGO.cloneNode(true));
-  d.querySelector('h1').textContent=title;d.querySelector('.sub').textContent=idea;
-  const b=d.querySelector('.board');
-  document.querySelectorAll((ex?'#exBoard':'#mkBoard')+' .card').forEach(c=>{const k=c.cloneNode(true);k.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));k.querySelectorAll('details').forEach(e=>e.open=true);b.appendChild(k)});
-  const m=(ex?$('exMeta'):$('mkMeta')).cloneNode(true);m.removeAttribute('id');m.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));m.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-  d.querySelector('.meta').replaceWith(m);
+/* ---------- downloads ---------- */
+const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+const shot=d=>html2canvas(d,{scale:2,backgroundColor:'#ffffff',useCORS:true});
+function boardSheet(){const d=el(`<div class="art off">${artHTML(false)}</div>`);document.body.appendChild(d);fit(d);return d}
+function teacherSheet(){
+  const d=el(`<div class="off" style="width:1600px;background:#fff;padding:54px 64px 40px;font-family:Poppins,Arial,sans-serif;color:#111"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="eyebrow" style="font-size:15px">Teacher notes · Choice board</div><div style="font-size:36px;font-weight:800;line-height:1.15;margin:6px 0 2px"></div><div class="sub" style="font-size:18px;color:#444"></div></div>${lockup(52)}</div><div style="margin-top:22px;font-size:17px" class="tbx">${teacherHTML(false)}</div><p style="font-size:13px;color:#777;margin:18px 0 0">Made by Upshift Learning. Stephanie Howell and Greta Sandler.${S.ai!=='no'?' AI literacy competences: OECD / European Union (2026), Empowering learners for the age of AI, CC BY 4.0.':''}</p></div>`);
+  d.querySelector('div>div>div:nth-child(2)').textContent=V('title',S.t.trim())+(S.g.trim()?' · '+S.g.trim():'');
+  const q=V('dq',S.q.trim());const sub=d.querySelector('.sub');if(q)sub.textContent='Driving question: '+q;else sub.remove();
+  d.querySelectorAll('.tt,.tcols li').forEach(x=>x.style.fontSize='17px');
   document.body.appendChild(d);return d;
 }
-const fname=which=>((which==='example'?$('exTitle'):$('pTitle')).innerText.replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'choice-board');
-async function render(which){
-  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  const d=sheet(which);
-  try{return await html2canvas(d,{scale:2,backgroundColor:'#ffffff',useCORS:true})}finally{d.remove()}
+const fname=()=>(V('title',S.t.trim())+' choice board').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'choice-board';
+let dl=null;
+try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
+async function getDl(){if(dl)return dl;try{if(window.claude&&claude.use)dl=await claude.use('downloads')}catch(e){}return dl}
+/* When a file cannot be saved here, show the images so the teacher can save them by hand */
+function fallback(blobs,msg){
+  $('fbBody').innerHTML=`<p>${msg} Right-click an image (or press and hold on a phone) and choose <b>Save image</b>.</p>`+blobs.map(b=>`<img src="${URL.createObjectURL(b)}" alt="" style="margin-top:12px">`).join('');
+  $('fb').hidden=false;
 }
-async function save(filename,blob,st){
-  if(dl){try{await dl.save({filename,data:blob});st('Saved.')}catch(e){st(e&&e.code==='declined'?'Download cancelled.':'Download is not available here. Open the page on claude.ai in a browser.')}}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();st('Downloading.')}
+$('fbX').addEventListener('click',()=>{$('fb').hidden=true});
+const dsay=m=>{$('dstatus').textContent=m;if(m)setTimeout(()=>{if($('dstatus').textContent===m)$('dstatus').textContent=''},4000)};
+const toBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+/* imgs: the images to show if this file cannot be saved here */
+async function saveFile(name,blob,imgs){
+  const d=await getDl();
+  if(d){try{await d.save({filename:name,data:blob});dsay('Downloaded.');return}catch(e){
+    const code=e&&e.code;
+    if(code==='declined'){dsay('Download cancelled.');return}
+    if(code==='rate_limited'){dsay('Another download is waiting. Try again in a moment.');return}
+    if(code==='host_unavailable'){dsay('This app cannot save files. Open the page in a browser to download.');return}
+  }}
+  dsay('');
+  fallback(imgs||[blob],name.endsWith('.pdf')?"PDF downloads don't work here, so here are your two images instead.":"The download didn't work here.");
 }
-const stFor=w=>m=>{const el=w==='example'?$('status2'):$('status');el.textContent=m;setTimeout(()=>el.textContent='',4000)};
-document.querySelectorAll('[data-png]').forEach(btn=>btn.addEventListener('click',async()=>{
-  const w=btn.dataset.png,st=stFor(w);if(!window.html2canvas){st('Export tools are still loading. Try again in a moment.');return}
-  st('Making your graphic...');const c=await render(w);
-  c.toBlob(bl=>save(fname(w)+'.png',bl,st),'image/png');
-}));
-document.querySelectorAll('[data-pdf]').forEach(btn=>btn.addEventListener('click',async()=>{
-  const w=btn.dataset.pdf,st=stFor(w);if(!window.html2canvas||!window.jspdf){st('Export tools are still loading. Try again in a moment.');return}
-  st('Making your PDF...');const c=await render(w);
-  const land=c.width>=c.height,pdf=new jspdf.jsPDF({orientation:land?'landscape':'portrait',unit:'pt',format:'a4'});
-  const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),mg=22;
-  const k=Math.min((pw-2*mg)/c.width,(ph-2*mg)/c.height),iw=c.width*k,ih=c.height*k;
-  pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(pw-iw)/2,mg,iw,ih);
-  save(fname(w)+'.pdf',pdf.output('blob'),st);
-}));
+async function ready(){if(!window.html2canvas||!window.jspdf){dsay('Still loading. Try again in a moment.');return false}if(document.fonts&&document.fonts.ready)await document.fonts.ready;return true}
+$('dlImg').addEventListener('click',async()=>{
+  if(!S.res||!await ready())return;dsay('Making your image...');
+  const d=boardSheet();let c;try{c=await shot(d)}finally{d.remove()}
+  saveFile(fname()+'.png',await toBlob(c));
+});
+$('dlTeach').addEventListener('click',async()=>{
+  if(!S.res||!await ready())return;dsay('Making your image...');
+  const d=teacherSheet();let c;try{c=await shot(d)}finally{d.remove()}
+  saveFile(fname()+'-teacher-notes.png',await toBlob(c));
+});
+if($('dlPdf'))$('dlPdf').addEventListener('click',async()=>{
+  if(!S.res||!await ready())return;dsay('Making your PDF...');
+  const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'}),mg=24;
+  const put=c=>{const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),k=Math.min((pw-2*mg)/c.width,(ph-2*mg)/c.height),iw=c.width*k,ih=c.height*k;pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(pw-iw)/2,mg,iw,ih)};
+  let a=boardSheet(),b,c1,c2;
+  try{c1=await shot(a);put(c1);a.remove();b=teacherSheet();c2=await shot(b);pdf.addPage('a4',c2.height>c2.width*0.78?'portrait':'landscape');put(c2)}
+  finally{a.remove();if(b)b.remove()}
+  const out=new Blob([pdf.output('arraybuffer')],{type:'application/pdf'});
+  saveFile(fname()+'.pdf',out,[await toBlob(c1),await toBlob(c2)]);
+});
 
-function route(){const m=location.hash!=='#example';$('v-example').hidden=m;$('v-make').hidden=!m;$('t-example').toggleAttribute('aria-current',!m);$('t-make').toggleAttribute('aria-current',m);if(m)$('t-make').setAttribute('aria-current','page');else $('t-example').setAttribute('aria-current','page')}
-window.addEventListener('hashchange',route);route();
+/* ---------- example ---------- */
+$('exBoard').innerHTML=EX.map(c=>`<article class="card"><h3>${esc(c[0])}</h3><p><b>Product:</b> ${esc(c[1])}</p><p><b>Process:</b> ${esc(c[2])}</p><p><b>Objective:</b> ${esc(c[3])}</p>${c[4]?`<details><summary>Step-by-step guide</summary><ol>${c[4].map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:''}</article>`).join('');
+$('useEx').addEventListener('click',()=>{
+  S.t='The American Revolution';S.g='Grade 8';S.q='How did the Revolution reshape the relationship between people and government, and what does it reveal about freedom?';
+  S.goals='Explain the outcome of the American Revolution and its impact on national independence and relationships.\nRecognize key events and figures that influenced the Revolution\'s course and outcome.';
+  toForm();save();staleNote();location.hash='make';
+});
+function route(){const ex=location.hash==='#example';$('example').hidden=!ex;$('maker').hidden=ex;window.scrollTo(0,0);if(!ex)scale()}
+window.addEventListener('hashchange',route);
+
+toForm();route();render();staleNote();
+if(S.res&&!$('fstatus').textContent)fsay('Your last board is still here. Use Start a new board to clear it.');
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.res)fit($('art'))});
 }
 </script>
 </body>
