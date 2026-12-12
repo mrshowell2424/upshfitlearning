@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/auth'
+import { namesExcludedContributor } from '@/lib/utils/resources'
 
 const GOOGLE_SHEETS_ID = '1dVlowQJxditueoFpI42NOnZrlJ1sArKPRqfPQwFAqrc'
 
@@ -48,6 +49,10 @@ async function fetchGoogleSheetResources(): Promise<SheetResource[]> {
       // Columns: A=checkbox, B=Date, C=Title, D=Purpose, E=Description, F=URL, G=Summary, H=Free or Paid
       const title = row[2]?.trim()
       if (!title) continue
+
+      // Same rule the live loader applies: a row naming an excluded
+      // contributor is not ours to publish, so it never reaches the table.
+      if (namesExcludedContributor(row)) continue
 
       const resource: SheetResource = {
         id: String(i),

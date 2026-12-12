@@ -34,6 +34,43 @@ const COL = {
 const EXCLUDED_SOURCES = ['edutopia'] as const
 
 /**
+ * Contributors whose rows are not ours to publish.
+ *
+ * Unlike EXCLUDED_SOURCES, which only ever turns up in the access column,
+ * a person's name can land anywhere on the row -- the credit columns
+ * ("Created By", "Inspired By"), the title, or a link to their own site --
+ * so the whole row is checked.
+ *
+ * The one exception is the summary column, which is the original social
+ * caption and is prose. The sessions tab already carries a Friends-themed
+ * caption mentioning Monica's recipes, which has nothing to do with a
+ * contributor; matching prose would drop that resource for a joke.
+ */
+const EXCLUDED_CONTRIBUTORS = ['monica'] as const
+
+/**
+ * Not preceded by a letter, so "@monica", "Monica Reyes" and "monica_t" all
+ * match while "harmonica" does not. Built once rather than per row.
+ */
+const EXCLUDED_CONTRIBUTOR_PATTERNS = EXCLUDED_CONTRIBUTORS.map(
+  (name) => new RegExp(`(?<![a-z])${name}`, 'i')
+)
+
+/**
+ * True when any cell on the row names an excluded contributor. `skipCell` is
+ * the summary column, excluded for the reason above.
+ */
+export function namesExcludedContributor(
+  cells: readonly (string | undefined)[],
+  skipCell = COL.summary
+): boolean {
+  return cells.some((cell, i) => {
+    if (i === skipCell || !cell) return false
+    return EXCLUDED_CONTRIBUTOR_PATTERNS.some((pattern) => pattern.test(cell))
+  })
+}
+
+/**
  * Upshift's own YouTube handle, including the misspellings that appear in the
  * sheet's "Created By" column (@mrshowel24, @rshowell24, @mrhsowell24).
  */
@@ -256,6 +293,7 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
     }
 
     const resources: Resource[] = []
+    let excludedByContributor = 0
 
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i]
@@ -274,6 +312,15 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
       // library, the search and the standard matcher at once, rather than in
       // each place that renders a resource.
       if (EXCLUDED_SOURCES.some((name) => access.includes(name))) continue
+
+      // Rows naming an excluded contributor are somebody else's material and
+      // must not be posted to the hub. Dropped here, at the one place the
+      // sheet becomes site data, so the library, the search and the standard
+      // matcher all honour it without each knowing about it.
+      if (namesExcludedContributor(row)) {
+        excludedByContributor++
+        continue
+      }
 
       resources.push({
         id: String(i),
@@ -295,6 +342,11 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
     }
 
     console.log(`✓ Loaded ${resources.length} resources from Google Sheets`)
+    if (excludedByContributor) {
+      console.log(
+        `  held back ${excludedByContributor} row(s) naming an excluded contributor`
+      )
+    }
     return resources
   } catch (error) {
     console.error('Error fetching Google Sheets:', error)
