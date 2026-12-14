@@ -25,8 +25,19 @@ describe("namesExcludedContributor", () => {
     expect(namesExcludedContributor(row({ 14: "@mrshowell24\n@monica_t" }))).toBe(true);
   });
 
-  it("catches the name in the Inspired By credit", () => {
-    expect(namesExcludedContributor(row({ 12: "Monica" }))).toBe(true);
+  it("ignores the Inspired By credit, which names outside educators", () => {
+    // Column M credits whoever the idea came from on a row that is otherwise
+    // ours. 519 rows carry one and all of them are published, so a name there
+    // is a credit to print, not a reason to drop the row.
+    expect(namesExcludedContributor(row({ 12: "Monica Genta" }))).toBe(false);
+    expect(namesExcludedContributor(row({ 12: "Design @monica_t" }))).toBe(false);
+  });
+
+  it("still drops the row when the access column carries the marker", () => {
+    // How the three Monica Genta rows are actually marked in the sheet: the
+    // exclusion goes in column H, next to "Edutopia", while column M keeps
+    // the credit.
+    expect(namesExcludedContributor(row({ 7: "Monica", 12: "Monica Genta" }))).toBe(true);
   });
 
   it("catches the name in the title, the access column or a link", () => {

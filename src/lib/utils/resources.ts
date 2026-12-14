@@ -41,16 +41,31 @@ const EXCLUDED_SOURCES = ['edutopia'] as const
  * Contributors whose rows are not ours to publish.
  *
  * Unlike EXCLUDED_SOURCES, which only ever turns up in the access column,
- * a person's name can land anywhere on the row -- the credit columns
- * ("Created By", "Inspired By"), the title, or a link to their own site --
- * so the whole row is checked.
- *
- * The one exception is the summary column, which is the original social
- * caption and is prose. The sessions tab already carries a Friends-themed
- * caption mentioning Monica's recipes, which has nothing to do with a
- * contributor; matching prose would drop that resource for a joke.
+ * a person's name can land anywhere on the row -- the "Created By" credit,
+ * the title, the access column, or a link to their own site -- so most of
+ * the row is checked. SKIPPED_BY_CONTRIBUTOR_CHECK says what is not.
  */
 const EXCLUDED_CONTRIBUTORS = ['monica'] as const
+
+/**
+ * The two cells the check does not read, for opposite reasons.
+ *
+ * The summary is the original social caption, so it is prose. The sessions
+ * tab already carries a Friends-themed caption about Monica's recipes, which
+ * credits nobody; matching prose would drop a resource over a joke.
+ *
+ * "Inspired By" is the opposite problem. It is where an outside educator is
+ * credited for an idea on a row that is otherwise ours, and 519 rows carry
+ * such a credit -- every one of them published. Reading it here would mean a
+ * row of Stephanie's own work, merely inspired by an excluded contributor,
+ * got dropped for naming them. The row is excluded on who made it, not on
+ * who it was inspired by, so the exclusion marker goes in the access column
+ * where "Edutopia" already goes.
+ */
+const SKIPPED_BY_CONTRIBUTOR_CHECK: readonly number[] = [
+  COL.summary,
+  COL.inspiredBy,
+]
 
 /**
  * Not preceded by a letter, so "@monica", "Monica Reyes" and "monica_t" all
@@ -61,15 +76,15 @@ const EXCLUDED_CONTRIBUTOR_PATTERNS = EXCLUDED_CONTRIBUTORS.map(
 )
 
 /**
- * True when any cell on the row names an excluded contributor. `skipCell` is
- * the summary column, excluded for the reason above.
+ * True when a cell on the row names an excluded contributor, skipping the
+ * cells listed above.
  */
 export function namesExcludedContributor(
   cells: readonly (string | undefined)[],
-  skipCell = COL.summary
+  skip: readonly number[] = SKIPPED_BY_CONTRIBUTOR_CHECK
 ): boolean {
   return cells.some((cell, i) => {
-    if (i === skipCell || !cell) return false
+    if (!cell || skip.includes(i)) return false
     return EXCLUDED_CONTRIBUTOR_PATTERNS.some((pattern) => pattern.test(cell))
   })
 }
