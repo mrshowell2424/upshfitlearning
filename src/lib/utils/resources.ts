@@ -76,6 +76,33 @@ const EXCLUDED_CONTRIBUTOR_PATTERNS = EXCLUDED_CONTRIBUTORS.map(
 )
 
 /**
+ * Credits that mean the activity is not ours to put on the site.
+ *
+ * This is the other half of the rule, and it reads the one column
+ * SKIPPED_BY_CONTRIBUTOR_CHECK leaves out. A name in "Inspired By" is
+ * normally a credit to print -- see parseInspiredBy -- but some sources are
+ * ones whose material should not be reposted at all, even reworked. Those go
+ * here, and the row never reaches the site.
+ *
+ * Written as patterns rather than plain strings because the same source is
+ * spelled more than one way. "@ebacademics" and "EB academics" are the same
+ * name with and without the handle, so one pattern covers both.
+ */
+const EXCLUDED_INSPIRATIONS: readonly RegExp[] = [
+  /(?<![a-z])@?eb\s?academics\b/i,
+]
+
+/**
+ * True when the "Inspired By" cell credits a source whose material is not
+ * ours to repost.
+ */
+export function namesExcludedInspiration(inspiredBy?: string): boolean {
+  const value = inspiredBy?.trim()
+  if (!value) return false
+  return EXCLUDED_INSPIRATIONS.some((pattern) => pattern.test(value))
+}
+
+/**
  * True when a cell on the row names an excluded contributor, skipping the
  * cells listed above.
  */
@@ -417,6 +444,7 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
 
     const resources: Resource[] = []
     const excludedByContributor: string[] = []
+    const excludedByInspiration: string[] = []
 
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i]
@@ -442,6 +470,14 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
       // matcher all honour it without each knowing about it.
       if (namesExcludedContributor(row)) {
         excludedByContributor.push(title)
+        continue
+      }
+
+      // And rows crediting a source whose material is not ours to repost,
+      // even reworked. Counted separately from the rule above because the
+      // reason is different: who it came from, not who made it.
+      if (namesExcludedInspiration(row[COL.inspiredBy])) {
+        excludedByInspiration.push(title)
         continue
       }
 
@@ -472,6 +508,11 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
       // so a row dropped by mistake has to be legible in the log.
       console.log(
         `  held back ${excludedByContributor.length} row(s) naming an excluded contributor: ${excludedByContributor.join(', ')}`
+      )
+    }
+    if (excludedByInspiration.length) {
+      console.log(
+        `  held back ${excludedByInspiration.length} row(s) credited to an excluded inspiration`
       )
     }
     return resources
