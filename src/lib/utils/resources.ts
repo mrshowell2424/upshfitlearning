@@ -89,7 +89,17 @@ const EXCLUDED_CONTRIBUTOR_PATTERNS = EXCLUDED_CONTRIBUTORS.map(
  * name with and without the handle, so one pattern covers both.
  */
 const EXCLUDED_INSPIRATIONS: readonly RegExp[] = [
+  // "@ebacademics" (19 rows) and "EB academics" (1).
   /(?<![a-z])@?eb\s?academics\b/i,
+  // "EB Teacher", "Eb Teacher", "Eb teacher" (14 rows).
+  /(?<![a-z])eb\s+teacher/i,
+  // Their podcast (6 rows).
+  /teaching\s+middle\s+school\s+ela/i,
+  // "EB" and "Eb" on their own (3 rows). Anchored, unlike the rest: a bare
+  // two-letter pattern loose in a cell would match any future credit with a
+  // standalone "Eb" in it, which is far too much reach for the three rows
+  // it is here to catch.
+  /^eb$/i,
 ]
 
 /**

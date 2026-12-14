@@ -27,12 +27,26 @@ describe("namesExcludedInspiration", () => {
     expect(namesExcludedInspiration("https://www.edugems.ai/")).toBe(false);
   });
 
-  it("does not reach the spellings that were not asked for", () => {
-    // These are probably the same outfit, but they are a different string and
-    // excluding them is Stephanie's call, not an inference made here.
-    expect(namesExcludedInspiration("EB Teacher")).toBe(false);
-    expect(namesExcludedInspiration("Teaching Middle School ELA")).toBe(false);
-    expect(namesExcludedInspiration("EB")).toBe(false);
+  it("excludes the other spellings of the same outfit", () => {
+    expect(namesExcludedInspiration("EB Teacher")).toBe(true);
+    expect(namesExcludedInspiration("Eb Teacher")).toBe(true);
+    expect(namesExcludedInspiration("Eb teacher")).toBe(true);
+    expect(namesExcludedInspiration("Teaching Middle School ELA")).toBe(true);
+    expect(namesExcludedInspiration("teaching middle school ela")).toBe(true);
+  });
+
+  it("excludes a bare EB only when that is the whole credit", () => {
+    expect(namesExcludedInspiration("EB")).toBe(true);
+    expect(namesExcludedInspiration("Eb")).toBe(true);
+    expect(namesExcludedInspiration("  EB  ")).toBe(true);
+    // Anchored on purpose. A loose two-letter pattern would pull in any
+    // future credit that happens to contain a standalone "Eb".
+    expect(namesExcludedInspiration("Deb")).toBe(false);
+    expect(namesExcludedInspiration("Eb Something Else Entirely")).toBe(false);
+  });
+
+  it("still leaves Jessica Mackey alone, which was not asked for", () => {
+    expect(namesExcludedInspiration("Jessica Mackey")).toBe(false);
   });
 
   it("does not fire on a word that merely contains the name", () => {
