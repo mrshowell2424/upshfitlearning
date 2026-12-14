@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
-import { getResourceById, getRelatedOwnVideos } from "@/lib/utils/resources";
+import { getResourceById, getRelatedOwnVideos, parseInspiredBy } from "@/lib/utils/resources";
 import { notFound } from "next/navigation";
 import { ResourceActions } from "./actions";
 import { VideoPlayer } from "./thumbnail";
@@ -51,6 +51,11 @@ export default async function ResourceDetailPage({ params }: PageProps) {
 
   const docUrl = resource.resource_url;
 
+  // Column M of the sheet: who the activity came from, when it came from
+  // somebody else. undefined when the cell is empty or says "Unknown", so the
+  // credit is left off rather than printed with nothing after it.
+  const inspiredBy = parseInspiredBy(resource.inspired_by);
+
   const date = resource.published_at
     ? new Date(resource.published_at).toLocaleDateString("en-US", {
         month: "long",
@@ -92,6 +97,38 @@ export default async function ResourceDetailPage({ params }: PageProps) {
             <p className="text-base md:text-[17px] text-text-body leading-relaxed mb-6 whitespace-pre-line">
               {resource.summary}
             </p>
+
+            {/* Activity inspired by — the credit for somebody else's idea */}
+            {inspiredBy && (
+              <div className="mb-6 pl-3 border-l-2 border-hairline">
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-text-faint mb-1">
+                  Inspired by
+                </h2>
+                <div className="text-sm text-text-body">
+                  {inspiredBy.map((line, i) => (
+                    <p key={i} className="leading-relaxed">
+                      {line.map((segment, j) => (
+                        <span key={j}>
+                          {j > 0 && " "}
+                          {segment.href ? (
+                            <a
+                              href={segment.href}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                              className="text-link-blue hover:underline font-semibold"
+                            >
+                              {segment.text}
+                            </a>
+                          ) : (
+                            segment.text
+                          )}
+                        </span>
+                      ))}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Video player — plays in place rather than sending them to YouTube */}
             {resource.youtube_id && (

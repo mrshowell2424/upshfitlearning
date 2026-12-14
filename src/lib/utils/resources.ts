@@ -21,6 +21,10 @@ const COL = {
   // included) and non-blank with a topic on the two dozen that have one (so
   // her own videos were thrown out).
   createdBy: 14,
+  // Column M. Where the credit goes when an activity came from somebody
+  // else's idea: a name, an X handle, or a link to a podcast or a post.
+  // 519 of 2860 rows carry one.
+  inspiredBy: 12,
 } as const
 
 /**
@@ -243,6 +247,110 @@ export interface Resource {
   resource_url?: string
   summary?: string
   created_by?: string
+  inspired_by?: string
+}
+
+/**
+ * One piece of a credit line. `href` is set when the piece is a link.
+ */
+export interface CreditSegment {
+  text: string
+  href?: string
+}
+
+/**
+ * Values that mean "no credit recorded" rather than naming anyone.
+ */
+const NO_CREDIT = /^(unknown|n\/a|#n\/a|-+|\?+|none|tbd)$/i
+
+/**
+ * Google Calendar rewrites a link it is given into a google.com/url?q=
+ * redirect. One row carries one, without even a scheme, so it would render as
+ * a wall of tracking parameters. Unwrap it to the page it points at.
+ */
+function unwrapRedirect(url: string): string {
+  try {
+    const parsed = new URL(url.startsWith('http') ? url : `https://${url}`)
+    if (parsed.hostname.endsWith('google.com') && parsed.pathname === '/url') {
+      const target = parsed.searchParams.get('q')
+      if (target?.startsWith('http')) return target
+    }
+    return parsed.toString()
+  } catch {
+    return url
+  }
+}
+
+/**
+ * What to show instead of a 120-character URL. The host is short, honest and
+ * tells a teacher where the link goes.
+ */
+function linkLabel(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return url
+  }
+}
+
+// A URL, or a bare google.com/url redirect, or an @handle. Split on these so
+// the text around them survives: several rows read "Design @historysandoval"
+// or "Choice 1- @nadinegilkison", and the label is part of the credit.
+// The handle must not follow a word character or a dot, so "name@example.com"
+// stays an email rather than becoming a link to x.com/example.
+const CREDIT_TOKEN =
+  /(https?:\/\/\S+|(?:www\.)?google\.com\/url\?\S+|(?<![\w.])@[A-Za-z0-9_]+)/g
+
+/**
+ * Turn one "Inspired By" cell into the lines of a credit, each line a list of
+ * segments to render. Returns undefined when the cell names nobody, so the
+ * caller can leave the credit off entirely rather than print an empty label.
+ *
+ * Handles are linked to X because that is what an @handle means here -- 115
+ * of the 264 distinct values are nothing but a handle. A handle that is wrong
+ * in the sheet was already wrong on the page; linking it does not invent the
+ * error, but it does make it louder, so a credit that matters should be
+ * checked in the sheet rather than here.
+ */
+export function parseInspiredBy(raw?: string): CreditSegment[][] | undefined {
+  const value = raw?.trim()
+  if (!value || NO_CREDIT.test(value)) return undefined
+
+  const lines: CreditSegment[][] = []
+
+  for (const line of value.split('\n')) {
+    const trimmed = line.trim()
+    if (!trimmed || NO_CREDIT.test(trimmed)) continue
+
+    const segments: CreditSegment[] = []
+    let cursor = 0
+
+    for (const match of trimmed.matchAll(CREDIT_TOKEN)) {
+      const token = match[0]
+      const start = match.index ?? 0
+
+      const before = trimmed.slice(cursor, start)
+      if (before.trim()) segments.push({ text: before.trim() })
+
+      if (token.startsWith('@')) {
+        segments.push({ text: token, href: `https://x.com/${token.slice(1)}` })
+      } else {
+        // Trailing punctuation belongs to the sentence, not the URL.
+        const url = token.replace(/[.,;:)\]]+$/, '')
+        const href = unwrapRedirect(url)
+        segments.push({ text: linkLabel(href), href })
+      }
+
+      cursor = start + token.length
+    }
+
+    const rest = trimmed.slice(cursor)
+    if (rest.trim()) segments.push({ text: rest.trim() })
+
+    if (segments.length) lines.push(segments)
+  }
+
+  return lines.length ? lines : undefined
 }
 
 /**
@@ -293,7 +401,7 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
     }
 
     const resources: Resource[] = []
-    let excludedByContributor = 0
+    const excludedByContributor: string[] = []
 
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i]
@@ -318,7 +426,7 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
       // sheet becomes site data, so the library, the search and the standard
       // matcher all honour it without each knowing about it.
       if (namesExcludedContributor(row)) {
-        excludedByContributor++
+        excludedByContributor.push(title)
         continue
       }
 
@@ -338,13 +446,17 @@ async function fetchGoogleSheetResources(): Promise<Resource[]> {
         resource_url: row[COL.resourceUrl]?.trim() || undefined,
         summary: cleanSummary(row[COL.summary]),
         created_by: row[COL.createdBy]?.trim() || undefined,
+        inspired_by: row[COL.inspiredBy]?.trim() || undefined,
       })
     }
 
     console.log(`✓ Loaded ${resources.length} resources from Google Sheets`)
-    if (excludedByContributor) {
+    if (excludedByContributor.length) {
+      // Named, not counted. The rule reads every cell including "Inspired By",
+      // which credits outside educators on 519 rows that are otherwise ours,
+      // so a row dropped by mistake has to be legible in the log.
       console.log(
-        `  held back ${excludedByContributor} row(s) naming an excluded contributor`
+        `  held back ${excludedByContributor.length} row(s) naming an excluded contributor: ${excludedByContributor.join(', ')}`
       )
     }
     return resources
