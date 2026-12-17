@@ -14,8 +14,12 @@ const saved = Object.fromEntries(KEYS.map((k) => [k, process.env[k]]));
 
 afterEach(() => {
   for (const k of KEYS) {
-    if (saved[k] === undefined) delete process.env[k];
-    else process.env[k] = saved[k];
+    // Cast, because NODE_ENV is in KEYS and @types/node declares it
+    // read-only. The restore below at line ~98 already does this; the loop
+    // is the same write through a variable key.
+    const env = process.env as Record<string, string | undefined>;
+    if (saved[k] === undefined) delete env[k];
+    else env[k] = saved[k];
   }
 });
 

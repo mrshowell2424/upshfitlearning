@@ -14,7 +14,14 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
  */
 
 const onConflictDoNothing = vi.fn().mockResolvedValue(undefined);
-const values = vi.fn(() => ({ onConflictDoNothing }));
+// The args tuple is declared rather than inferred. With no parameter the
+// call signature infers as `() => ...`, every entry in mock.calls types as
+// the empty tuple, and the assertion below cannot read calls[0][0] -- even
+// though Drizzle passes the row at runtime. Declared through the generic
+// rather than as a parameter, so there is no unused binding to lint.
+const values = vi.fn<[Record<string, unknown>], { onConflictDoNothing: typeof onConflictDoNothing }>(
+  () => ({ onConflictDoNothing }),
+);
 vi.mock("@/lib/db", () => ({
   db: { insert: () => ({ values }) },
   withDb: vi.fn(),
