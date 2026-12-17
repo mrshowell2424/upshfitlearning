@@ -78,6 +78,19 @@ const BUILDERS = [
     ],
   ],
   ["scripts/build-pbl-hub.mjs", ["content-reading-materials/pbl/pbl-hub.html"]],
+  // The sheets, the page data the lesson builder embeds, and one of the 142
+  // printables -- listed rather than all of them, the same way the resources
+  // builder lists one per-grade file. This is what catches a drawing edited
+  // in lib/rtd-draw.mjs that nobody rebuilt the sheets from, which would
+  // otherwise leave the builder serving the old picture.
+  [
+    "scripts/build-read-think-draw.mjs",
+    [
+      "scripts/reading-read-think-draw-index.json",
+      "scripts/reading-read-think-draw-page.json",
+      "content-reading-materials/Read Think Draw L1-cvc-a one.dc.html",
+    ],
+  ],
   // Every grade that has a source file, found rather than listed, so a new
   // grade is covered on the day it is written instead of the day someone
   // remembers to add it here.

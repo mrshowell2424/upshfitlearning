@@ -1,0 +1,2845 @@
+{
+ "_note": "Read, Think & Draw sheet content. Built by build-read-think-draw.mjs, checked by check-read-think-draw.mjs. Each lesson has a one-syllable sheet and a multisyllabic one.",
+ "lessons": {
+  "cvc-a": {
+   "one": {
+    "subject": "cat",
+    "title": "The Cat and the Mat",
+    "words": [
+     "cat",
+     "mat",
+     "bag",
+     "nap"
+    ],
+    "passage": [
+     "A cat sat on my mat.",
+     "That cat had a tan bag.",
+     "Can a cat nap in a bag? That cat can!"
+    ],
+    "questions": [
+     "Who sat on the mat?",
+     "What did the cat nap in?"
+    ]
+   },
+   "multi": {
+    "subject": "cat",
+    "title": "The Rabbit and the Basket",
+    "words": [
+     "rabbit",
+     "basket",
+     "cannot",
+     "napkin"
+    ],
+    "passage": [
+     "A rabbit sat in my basket.",
+     "My cat cannot nap in that basket.",
+     "So the cat sat on a napkin and had a snack."
+    ],
+    "questions": [
+     "What sat in the basket?",
+     "Where did the cat sit?"
+    ]
+   }
+  },
+  "cvc-mix": {
+   "one": {
+    "subject": "pig",
+    "title": "The Pig on the Bed",
+    "words": [
+     "pig",
+     "hop",
+     "bed",
+     "mug"
+    ],
+    "passage": [
+     "My pig can hop up on the bed.",
+     "He hid a red mug in the bed.",
+     "Did the pig tip the mug? Yes, he did!"
+    ],
+    "questions": [
+     "Where did the pig hop?",
+     "What did the pig tip?"
+    ]
+   },
+   "multi": {
+    "subject": "pig",
+    "title": "A Picnic at Sunset",
+    "words": [
+     "picnic",
+     "sunset",
+     "inside",
+     "cannot"
+    ],
+    "passage": [
+     "We had a picnic at sunset.",
+     "My pig got inside the bag of buns.",
+     "A pig cannot sit still at a picnic!"
+    ],
+    "questions": [
+     "When did we have the picnic?",
+     "What did the pig get inside?"
+    ]
+   }
+  },
+  "og1-02": {
+   "one": {
+    "subject": "bed",
+    "title": "He Had to Go",
+    "words": [
+     "he",
+     "go",
+     "me",
+     "no"
+    ],
+    "passage": [
+     "He had to go, but I said no.",
+     "Will he go with me?",
+     "No! So he sat on the bed and let me go."
+    ],
+    "questions": [
+     "Who had to go?",
+     "Where did he sit?"
+    ]
+   },
+   "multi": {
+    "subject": "bed",
+    "title": "Nobody Can Open It",
+    "words": [
+     "open",
+     "nobody",
+     "over",
+     "into"
+    ],
+    "passage": [
+     "Nobody can open my red box.",
+     "I put it over the bed and got into bed.",
+     "Then my dog ran over and did open it!"
+    ],
+    "questions": [
+     "Who did open the box?",
+     "Where was the box?"
+    ]
+   }
+  },
+  "og1-03": {
+   "one": {
+    "subject": "van",
+    "title": "The Van and the Web",
+    "words": [
+     "van",
+     "web",
+     "big",
+     "yes"
+    ],
+    "passage": [
+     "A big bug has a web in my van.",
+     "Can a bug live in a van?",
+     "Yes! That bug will not quit the web."
+    ],
+    "questions": [
+     "What is in the van?",
+     "Who made the web?"
+    ]
+   },
+   "multi": {
+    "subject": "van",
+    "title": "A Zigzag to the Sunset",
+    "words": [
+     "zigzag",
+     "upset",
+     "sunset",
+     "unpack"
+    ],
+    "passage": [
+     "We ran a zigzag path up to the sunset.",
+     "Dad got upset at the hill.",
+     "At the top we did unpack the bags and sat."
+    ],
+    "questions": [
+     "What path did we run?",
+     "Who got upset?"
+    ]
+   }
+  },
+  "og1-04": {
+   "one": {
+    "subject": "duck",
+    "title": "The Duck and the Sock",
+    "words": [
+     "duck",
+     "sock",
+     "back",
+     "kick"
+    ],
+    "passage": [
+     "My duck got a sock.",
+     "He ran in back of the hut with it.",
+     "Did I kick the sock? No, the duck did!"
+    ],
+    "questions": [
+     "What did the duck get?",
+     "Where did the duck run?"
+    ]
+   },
+   "multi": {
+    "subject": "duck",
+    "title": "The Corner of the Pocket",
+    "words": [
+     "pocket",
+     "corner",
+     "basket",
+     "picking"
+    ],
+    "passage": [
+     "I had a duck in my pocket.",
+     "He hid in the corner of it.",
+     "Then I was picking him up to put in the basket."
+    ],
+    "questions": [
+     "Where did the duck hide?",
+     "What did I put the duck in?"
+    ]
+   }
+  },
+  "dig": {
+   "one": {
+    "subject": "fish",
+    "title": "The Fish and the Shop",
+    "words": [
+     "fish",
+     "shop",
+     "chop",
+     "thin"
+    ],
+    "passage": [
+     "A thin fish sat in the shop.",
+     "Dad had to chop the fish up.",
+     "That shop has much fish, and I wish I had a dish!"
+    ],
+    "questions": [
+     "Where was the fish?",
+     "Who did chop the fish?"
+    ]
+   },
+   "multi": {
+    "subject": "fish",
+    "title": "Something in the Shed",
+    "words": [
+     "something",
+     "nothing",
+     "whether",
+     "rather"
+    ],
+    "passage": [
+     "Something is in that shed.",
+     "I cannot tell whether it is a fish or a cat.",
+     "I would rather it was nothing at all!"
+    ],
+    "questions": [
+     "Where is the something?",
+     "What would I rather it was?"
+    ]
+   }
+  },
+  "og1-06": {
+   "one": {
+    "subject": "fox",
+    "title": "Six Quick Fox Cubs",
+    "words": [
+     "fox",
+     "six",
+     "quick",
+     "box"
+    ],
+    "passage": [
+     "Six fox cubs ran up to my box.",
+     "That box is a quick fix for a den.",
+     "Can a fox mix in with six cubs? Yes!"
+    ],
+    "questions": [
+     "How many fox cubs ran up?",
+     "What is the box a fix for?"
+    ]
+   },
+   "multi": {
+    "subject": "fox",
+    "title": "A Quick Suffix Fix",
+    "words": [
+     "suffix",
+     "prefix",
+     "quickly",
+     "mixed"
+    ],
+    "passage": [
+     "I mixed up a suffix and a prefix.",
+     "The fox had quickly run off with my list.",
+     "A suffix sits at the back, and a prefix sits up at the front."
+    ],
+    "questions": [
+     "What did I mix up?",
+     "Where does a prefix sit?"
+    ]
+   }
+  },
+  "floss": {
+   "one": {
+    "subject": "bug",
+    "title": "The Bug and the Bell",
+    "words": [
+     "buzz",
+     "bell",
+     "hill",
+     "off"
+    ],
+    "passage": [
+     "A bug can buzz up on the hill.",
+     "The bell fell off the hill.",
+     "Will that bug miss the bell? I bet it will."
+    ],
+    "questions": [
+     "Where can the bug buzz?",
+     "What fell off the hill?"
+    ]
+   },
+   "multi": {
+    "subject": "bug",
+    "title": "Across the Grass",
+    "words": [
+     "across",
+     "missing",
+     "filling",
+     "telling"
+    ],
+    "passage": [
+     "My bell is missing from the hill.",
+     "A bug was telling all the bugs across the grass.",
+     "Now they are filling the hill, and the bell is back!"
+    ],
+    "questions": [
+     "What was missing?",
+     "Who was telling the bugs?"
+    ]
+   }
+  },
+  "vce": {
+   "one": {
+    "subject": "cake",
+    "title": "The Cake and the Kite",
+    "words": [
+     "cake",
+     "kite",
+     "home",
+     "late"
+    ],
+    "passage": [
+     "I made a cake at home.",
+     "Then I got a kite and ran with it.",
+     "I came home late, but the cake was fine!"
+    ],
+    "questions": [
+     "What did I make at home?",
+     "When did I come home?"
+    ]
+   },
+   "multi": {
+    "subject": "cake",
+    "title": "A Cupcake Inside",
+    "words": [
+     "cupcake",
+     "inside",
+     "sunshine",
+     "pancake"
+    ],
+    "passage": [
+     "I put a cupcake inside my pack.",
+     "In the sunshine I ate it up.",
+     "Next time I will take a pancake as well."
+    ],
+    "questions": [
+     "What did I put inside my pack?",
+     "What will I take next time?"
+    ]
+   }
+  },
+  "blends": {
+   "one": {
+    "subject": "frog",
+    "title": "The Frog and the Flag",
+    "words": [
+     "frog",
+     "flag",
+     "stop",
+     "clap"
+    ],
+    "passage": [
+     "A frog sat on my flag.",
+     "He did not stop to rest.",
+     "I had to clap my hands to get that frog off!"
+    ],
+    "questions": [
+     "Where did the frog sit?",
+     "What did I do to get the frog off?"
+    ]
+   },
+   "multi": {
+    "subject": "frog",
+    "title": "Standing in the Classroom",
+    "words": [
+     "standing",
+     "classroom",
+     "stopped",
+     "flower"
+    ],
+    "passage": [
+     "A frog was standing in my classroom.",
+     "He stopped next to a flower on the desk.",
+     "The class stood up and clapped for him!"
+    ],
+    "questions": [
+     "Where was the frog standing?",
+     "What did he stop next to?"
+    ]
+   }
+  },
+  "og1-10": {
+   "one": {
+    "subject": "dog",
+    "title": "Cats, Dogs, and Hats",
+    "words": [
+     "cats",
+     "dogs",
+     "hats",
+     "bugs"
+    ],
+    "passage": [
+     "My cats and dogs have hats.",
+     "The bugs on the step have no hats at all.",
+     "Can bugs get hats? My dogs think not!"
+    ],
+    "questions": [
+     "Who has hats?",
+     "Who has no hats?"
+    ]
+   },
+   "multi": {
+    "subject": "dog",
+    "title": "Sometimes the Leaves Come",
+    "words": [
+     "leaves",
+     "sometimes",
+     "becomes",
+     "always"
+    ],
+    "passage": [
+     "Sometimes the leaves drop on my dog.",
+     "He always barks at them.",
+     "Then the yard becomes a big pile of leaves!"
+    ],
+    "questions": [
+     "What drops on the dog?",
+     "What does the yard become?"
+    ]
+   }
+  },
+  "og1-11": {
+   "one": {
+    "subject": "hen",
+    "title": "The Hen's Egg",
+    "words": [
+     "hen's",
+     "dog's",
+     "cat's",
+     "Sam's"
+    ],
+    "passage": [
+     "The hen's egg sat in Sam's hat.",
+     "My dog's nose got it wet.",
+     "Then the cat's leg did tip it off the step!"
+    ],
+    "questions": [
+     "Where did the hen's egg sit?",
+     "What did the cat's leg do?"
+    ]
+   },
+   "multi": {
+    "subject": "hen",
+    "title": "The Farmer's Animal",
+    "words": [
+     "animal's",
+     "writer's",
+     "reader's",
+     "keeper's"
+    ],
+    "passage": [
+     "The keeper's hen is a fast animal.",
+     "That animal's egg went into the writer's bag.",
+     "It landed on a reader's lap!"
+    ],
+    "questions": [
+     "Whose hen is fast?",
+     "Where did the egg land?"
+    ]
+   }
+  },
+  "vccv": {
+   "one": {
+    "subject": "cat",
+    "title": "A Catnap at Sunset",
+    "words": [
+     "cat",
+     "nap",
+     "sun",
+     "set"
+    ],
+    "passage": [
+     "My cat likes a nap in the sun.",
+     "When the sun did set, he got up.",
+     "A nap plus a nap makes a catnap!"
+    ],
+    "questions": [
+     "Where does the cat nap?",
+     "When did the cat get up?"
+    ]
+   },
+   "multi": {
+    "subject": "cat",
+    "title": "The Rabbit in the Helmet",
+    "words": [
+     "rabbit",
+     "helmet",
+     "napkin",
+     "picnic"
+    ],
+    "passage": [
+     "A rabbit hid in my helmet.",
+     "I had a napkin and a picnic in my pack.",
+     "The rabbit ate the picnic and left the napkin!"
+    ],
+    "questions": [
+     "Where did the rabbit hide?",
+     "What did the rabbit eat?"
+    ]
+   }
+  },
+  "vccvce": {
+   "one": {
+    "subject": "cake",
+    "title": "A Pan and a Cake",
+    "words": [
+     "pan",
+     "cake",
+     "side",
+     "make"
+    ],
+    "passage": [
+     "I can make a cake in a pan.",
+     "I set it to one side to rest.",
+     "A pan plus a cake makes a pancake!"
+    ],
+    "questions": [
+     "What can I make in a pan?",
+     "Where did I set it?"
+    ]
+   },
+   "multi": {
+    "subject": "cake",
+    "title": "The Pancake Mistake",
+    "words": [
+     "pancake",
+     "mistake",
+     "inside",
+     "cupcake"
+    ],
+    "passage": [
+     "I made a mistake with my pancake.",
+     "I put a cupcake inside it!",
+     "Mom ate the pancake and said it was the best mistake yet."
+    ],
+    "questions": [
+     "What was my mistake?",
+     "Who ate the pancake?"
+    ]
+   }
+  },
+  "og1-13": {
+   "one": {
+    "subject": "lid",
+    "title": "Stop and Lock the Lid",
+    "words": [
+     "stop",
+     "lock",
+     "zip",
+     "fat"
+    ],
+    "passage": [
+     "I had to stop and lock the lid.",
+     "Then I did zip up my fat pack.",
+     "A lid that will not lock is no help at all!"
+    ],
+    "questions": [
+     "What did I lock?",
+     "What did I zip up?"
+    ]
+   },
+   "multi": {
+    "subject": "lid",
+    "title": "Nonstop, Unlock, Unzip",
+    "words": [
+     "nonstop",
+     "unlock",
+     "unzip",
+     "unpack"
+    ],
+    "passage": [
+     "I had to unlock the lid and unzip the pack.",
+     "Then I did unpack it all, nonstop.",
+     "A nonstop job is a big job!"
+    ],
+    "questions": [
+     "What did I unlock?",
+     "How did I unpack it?"
+    ]
+   }
+  },
+  "ng-nk": {
+   "one": {
+    "subject": "frog",
+    "title": "The Pink Frog Can Sing",
+    "words": [
+     "sing",
+     "ring",
+     "pink",
+     "bank"
+    ],
+    "passage": [
+     "My pink frog can sing a long song.",
+     "He sat on the bank and rang a bell.",
+     "Then his gold ring did sink in the pond!"
+    ],
+    "questions": [
+     "What can the pink frog do?",
+     "Where did the frog sit?"
+    ]
+   },
+   "multi": {
+    "subject": "frog",
+    "title": "Singing Along in the Morning",
+    "words": [
+     "morning",
+     "something",
+     "anything",
+     "along"
+    ],
+    "passage": [
+     "In the morning I saw something on the bank.",
+     "It was a frog singing along with the birds.",
+     "I did not do anything but sit and listen."
+    ],
+    "questions": [
+     "When did I see something?",
+     "What was the frog doing?"
+    ]
+   }
+  },
+  "y": {
+   "one": {
+    "subject": "bird",
+    "title": "My Bird Will Try to Fly",
+    "words": [
+     "fly",
+     "my",
+     "sky",
+     "try"
+    ],
+    "passage": [
+     "My bird will try to fly.",
+     "He flaps up into the sky.",
+     "Can he fly to the top of the sky? He will try!"
+    ],
+    "questions": [
+     "What will my bird try to do?",
+     "Where does he fly?"
+    ]
+   },
+   "multi": {
+    "subject": "pup",
+    "title": "A Happy Baby and a Puppy",
+    "words": [
+     "candy",
+     "happy",
+     "baby",
+     "puppy"
+    ],
+    "passage": [
+     "My baby sister is happy with her candy.",
+     "Our puppy wants it too.",
+     "A happy baby and a happy puppy make a lot of fun!"
+    ],
+    "questions": [
+     "Who is happy with the candy?",
+     "Who wants the candy too?"
+    ]
+   }
+  },
+  "ck-tch": {
+   "one": {
+    "subject": "duck",
+    "title": "Catch That Duck",
+    "words": [
+     "duck",
+     "catch",
+     "back",
+     "match"
+    ],
+    "passage": [
+     "Can you catch my duck?",
+     "He ran in back of the shed.",
+     "I will match his pitch and quack back at him!"
+    ],
+    "questions": [
+     "Who ran in back of the shed?",
+     "What will I do?"
+    ]
+   },
+   "multi": {
+    "subject": "duck",
+    "title": "Catching Ducks in the Dark",
+    "words": [
+     "catching",
+     "picked",
+     "locked",
+     "checked"
+    ],
+    "passage": [
+     "I picked up my duck and locked the gate.",
+     "Then I checked the latch two times.",
+     "No more catching ducks in the dark!"
+    ],
+    "questions": [
+     "What did I lock?",
+     "How many times did I check the latch?"
+    ]
+   }
+  },
+  "ar-or": {
+   "one": {
+    "subject": "car",
+    "title": "The Car in the Barn",
+    "words": [
+     "car",
+     "barn",
+     "corn",
+     "star"
+    ],
+    "passage": [
+     "My car is in the barn.",
+     "A star is up over the farm.",
+     "I will sort the corn in the dark barn."
+    ],
+    "questions": [
+     "Where is my car?",
+     "What will I sort?"
+    ]
+   },
+   "multi": {
+    "subject": "barn",
+    "title": "The Garden in the Morning",
+    "words": [
+     "corner",
+     "morning",
+     "order",
+     "garden"
+    ],
+    "passage": [
+     "In the morning I go out to the garden.",
+     "The corn is in the corner by the barn.",
+     "I put each ear in order in my cart."
+    ],
+    "questions": [
+     "Where do I go in the morning?",
+     "Where is the corn?"
+    ]
+   }
+  },
+  "er-ir-ur": {
+   "one": {
+    "subject": "bird",
+    "title": "The Bird on Her Arm",
+    "words": [
+     "bird",
+     "her",
+     "girl",
+     "turn"
+    ],
+    "passage": [
+     "A bird sat on her arm.",
+     "The girl did not turn or stir.",
+     "Then the bird did turn and chirp at her!"
+    ],
+    "questions": [
+     "Where did the bird sit?",
+     "What did the bird do next?"
+    ]
+   },
+   "multi": {
+    "subject": "bird",
+    "title": "Under the Barn in Winter",
+    "words": [
+     "under",
+     "never",
+     "water",
+     "winter"
+    ],
+    "passage": [
+     "In winter the water under the dock is hard.",
+     "My bird will never swim in it.",
+     "She sits under the barn and waits."
+    ],
+    "questions": [
+     "What is hard in winter?",
+     "Where does the bird sit?"
+    ]
+   }
+  },
+  "r-all": {
+   "one": {
+    "subject": "barn",
+    "title": "I Turn the Cart to the Barn",
+    "words": [
+     "barn",
+     "corn",
+     "bird",
+     "turn"
+    ],
+    "passage": [
+     "I turn the cart to the barn.",
+     "A bird sits on the corn.",
+     "Her farm is dark, but the barn is warm."
+    ],
+    "questions": [
+     "Where do I turn the cart?",
+     "What sits on the corn?"
+    ]
+   },
+   "multi": {
+    "subject": "barn",
+    "title": "Harvest in the Garden",
+    "words": [
+     "garden",
+     "corner",
+     "winter",
+     "harvest"
+    ],
+    "passage": [
+     "In winter we harvest what is left in the garden.",
+     "The corn sits in the corner of the barn.",
+     "My bird waits for her part of it."
+    ],
+    "questions": [
+     "When do we harvest?",
+     "Where does the corn sit?"
+    ]
+   }
+  },
+  "r-multi": {
+   "one": {
+    "subject": "car",
+    "title": "The Horn on My Car",
+    "words": [
+     "car",
+     "horn",
+     "part",
+     "bird"
+    ],
+    "passage": [
+     "My car has a horn.",
+     "I park it by the bird bath.",
+     "Part of the horn is dark red."
+    ],
+    "questions": [
+     "What does my car have?",
+     "Where do I park it?"
+    ]
+   },
+   "multi": {
+    "subject": "car",
+    "title": "The Market on Thursday",
+    "words": [
+     "market",
+     "carpet",
+     "turkey",
+     "thirty"
+    ],
+    "passage": [
+     "We drove to the market on Thursday.",
+     "I got a carpet and a turkey.",
+     "It cost thirty dollars in all!"
+    ],
+    "questions": [
+     "Where did we drive?",
+     "What did I get?"
+    ]
+   }
+  },
+  "ai-ay": {
+   "one": {
+    "subject": "train",
+    "title": "Rain by the Train",
+    "words": [
+     "rain",
+     "play",
+     "train",
+     "stay"
+    ],
+    "passage": [
+     "The rain will not stay all day.",
+     "I play by the train tracks.",
+     "When the rain stops, the train will come."
+    ],
+    "questions": [
+     "What will not stay all day?",
+     "Where do I play?"
+    ]
+   },
+   "multi": {
+    "subject": "train",
+    "title": "Waiting for the Train Today",
+    "words": [
+     "away",
+     "always",
+     "today",
+     "waiting"
+    ],
+    "passage": [
+     "Today I am waiting for the train.",
+     "It is always late when the rain comes.",
+     "I will not go away until it gets here!"
+    ],
+    "questions": [
+     "What am I waiting for?",
+     "When is the train late?"
+    ]
+   }
+  },
+  "ee-ea": {
+   "one": {
+    "subject": "sheep",
+    "title": "Three Sheep by the Tree",
+    "words": [
+     "sheep",
+     "feet",
+     "tree",
+     "eat"
+    ],
+    "passage": [
+     "Three sheep eat by the tree.",
+     "Their feet sink in the deep mud.",
+     "I need to lead them back to the barn."
+    ],
+    "questions": [
+     "Where do the sheep eat?",
+     "What sinks in the mud?"
+    ]
+   },
+   "multi": {
+    "subject": "sheep",
+    "title": "Reading Between the Trees",
+    "words": [
+     "between",
+     "reading",
+     "meaning",
+     "leaves"
+    ],
+    "passage": [
+     "I was reading between the trees.",
+     "The leaves fell on my book.",
+     "I lost the meaning of each line!"
+    ],
+    "questions": [
+     "Where was I reading?",
+     "What fell on my book?"
+    ]
+   }
+  },
+  "oa-ow": {
+   "one": {
+    "subject": "goat",
+    "title": "The Goat in the Boat",
+    "words": [
+     "goat",
+     "boat",
+     "snow",
+     "road"
+    ],
+    "passage": [
+     "My goat sat in the boat.",
+     "Snow fell on the road.",
+     "We will row home and show the goat the barn."
+    ],
+    "questions": [
+     "Who sat in the boat?",
+     "What fell on the road?"
+    ]
+   },
+   "multi": {
+    "subject": "goat",
+    "title": "The Shadow Below My Window",
+    "words": [
+     "window",
+     "below",
+     "slowly",
+     "shadow"
+    ],
+    "passage": [
+     "I saw a goat below my window.",
+     "He went slowly over the snow.",
+     "His shadow was long on the road."
+    ],
+    "questions": [
+     "What did I see below my window?",
+     "How did the goat go?"
+    ]
+   }
+  },
+  "og2-06": {
+   "one": {
+    "subject": "bird",
+    "title": "My Old Kind Bird",
+    "words": [
+     "old",
+     "find",
+     "cold",
+     "kind"
+    ],
+    "passage": [
+     "My old bird is kind.",
+     "I find her in the cold barn.",
+     "She will not roll in the snow like most birds."
+    ],
+    "questions": [
+     "Where do I find my bird?",
+     "What will she not do?"
+    ]
+   },
+   "multi": {
+    "subject": "bird",
+    "title": "Behind the Barn",
+    "words": [
+     "behind",
+     "children",
+     "holding",
+     "folded"
+    ],
+    "passage": [
+     "The children were holding my old bird.",
+     "She sat behind the barn with her wings folded.",
+     "I told them to be kind."
+    ],
+    "questions": [
+     "Who was holding the bird?",
+     "Where did she sit?"
+    ]
+   }
+  },
+  "og2-07": {
+   "one": {
+    "subject": "kite",
+    "title": "My Kite at Night",
+    "words": [
+     "night",
+     "light",
+     "know",
+     "wrap"
+    ],
+    "passage": [
+     "At night I wrap my kite up.",
+     "I know the light will come.",
+     "Then I will fly it right over the barn."
+    ],
+    "questions": [
+     "When do I wrap my kite?",
+     "Where will I fly it?"
+    ]
+   },
+   "multi": {
+    "subject": "kite",
+    "title": "Writing About My Kite",
+    "words": [
+     "writing",
+     "knowing",
+     "lighter",
+     "written"
+    ],
+    "passage": [
+     "I was writing about my kite.",
+     "Knowing the wind helps a lot.",
+     "A lighter kite flies best, and I had written that down."
+    ],
+    "questions": [
+     "What was I writing about?",
+     "What kind of kite flies best?"
+    ]
+   }
+  },
+  "og2-08": {
+   "one": {
+    "subject": "moth",
+    "title": "The Moth and the Moon",
+    "words": [
+     "moon",
+     "out",
+     "book",
+     "look"
+    ],
+    "passage": [
+     "Look at the moon!",
+     "A moth came out of my book.",
+     "It went up toward the moon and I could not look away."
+    ],
+    "questions": [
+     "What came out of my book?",
+     "Where did the moth go?"
+    ]
+   },
+   "multi": {
+    "subject": "moth",
+    "title": "Around My Head Without a Sound",
+    "words": [
+     "about",
+     "around",
+     "outside",
+     "without"
+    ],
+    "passage": [
+     "I read about moths outside.",
+     "One flew around my head without a sound.",
+     "I sat without moving until it left."
+    ],
+    "questions": [
+     "Where did I read?",
+     "What flew around my head?"
+    ]
+   }
+  },
+  "og2-09": {
+   "one": {
+    "subject": "pot",
+    "title": "The Pot by the Fire",
+    "words": [
+     "care",
+     "here",
+     "more",
+     "store"
+    ],
+    "passage": [
+     "I take care of my pot here.",
+     "I need more dirt from the store.",
+     "A pot left by the fire will dry out."
+    ],
+    "questions": [
+     "What do I take care of?",
+     "What do I need from the store?"
+    ]
+   },
+   "multi": {
+    "subject": "pot",
+    "title": "Hurry Home with the Berry",
+    "words": [
+     "carry",
+     "hurry",
+     "berry",
+     "sorry"
+    ],
+    "passage": [
+     "I carry a berry home in my pot.",
+     "I had to hurry before dark.",
+     "I am sorry the berry got squished!"
+    ],
+    "questions": [
+     "What do I carry?",
+     "Why am I sorry?"
+    ]
+   }
+  },
+  "og2-10": {
+   "one": {
+    "subject": "fish",
+    "title": "Lunch in the Sand",
+    "words": [
+     "sand",
+     "lunch",
+     "hand",
+     "pump"
+    ],
+    "passage": [
+     "I had my lunch in the sand.",
+     "A fish slipped out of my hand.",
+     "Then I had to pump the water out of my boot!"
+    ],
+    "questions": [
+     "Where did I have my lunch?",
+     "What slipped out of my hand?"
+    ]
+   },
+   "multi": {
+    "subject": "rat",
+    "title": "The Hamster and the Pumpkin",
+    "words": [
+     "sandwich",
+     "pumpkin",
+     "children",
+     "hamster"
+    ],
+    "passage": [
+     "The children shared a sandwich.",
+     "A hamster sat next to a pumpkin.",
+     "He wanted the sandwich more than the pumpkin!"
+    ],
+    "questions": [
+     "What did the children share?",
+     "What did the hamster want?"
+    ]
+   }
+  },
+  "og2-11": {
+   "one": {
+    "subject": "dog",
+    "title": "My Dog Will Help",
+    "words": [
+     "help",
+     "hope",
+     "sad",
+     "kind"
+    ],
+    "passage": [
+     "My dog will help me.",
+     "I hope he is kind to the cat.",
+     "He looks sad when I tell him no."
+    ],
+    "questions": [
+     "Who will help me?",
+     "When does the dog look sad?"
+    ]
+   },
+   "multi": {
+    "subject": "dog",
+    "title": "Helpful but Not Careful",
+    "words": [
+     "helpful",
+     "careful",
+     "sadly",
+     "kindness"
+    ],
+    "passage": [
+     "My dog is helpful but not careful.",
+     "Sadly, he broke my best cup.",
+     "Then he showed me kindness by sitting still."
+    ],
+    "questions": [
+     "What is my dog not?",
+     "What did he break?"
+    ]
+   }
+  },
+  "og2-12": {
+   "one": {
+    "subject": "frog",
+    "title": "My Frog Can Jump",
+    "words": [
+     "jump",
+     "rest",
+     "box",
+     "dust"
+    ],
+    "passage": [
+     "My frog can jump over a box.",
+     "Then he needs to rest.",
+     "He fell in the dust and did not mind at all!"
+    ],
+    "questions": [
+     "What can my frog jump over?",
+     "Where did he fall?"
+    ]
+   },
+   "multi": {
+    "subject": "frog",
+    "title": "The Fastest Frog",
+    "words": [
+     "jumped",
+     "landed",
+     "resting",
+     "fastest"
+    ],
+    "passage": [
+     "My frog jumped the fastest of all.",
+     "He landed in the tall grass.",
+     "Now he is resting by the pond."
+    ],
+    "questions": [
+     "Who jumped the fastest?",
+     "Where is he resting?"
+    ]
+   }
+  },
+  "og2-13": {
+   "one": {
+    "subject": "bus",
+    "title": "The Way Home",
+    "words": [
+     "spell",
+     "game",
+     "way",
+     "mail"
+    ],
+    "passage": [
+     "I can spell my own name.",
+     "After the game I ride the bus.",
+     "The way home is long, so I read the mail."
+    ],
+    "questions": [
+     "What can I spell?",
+     "What do I ride after the game?"
+    ]
+   },
+   "multi": {
+    "subject": "bus",
+    "title": "A Mistake on the Subway",
+    "words": [
+     "mistake",
+     "subway",
+     "postgame",
+     "misspell"
+    ],
+    "passage": [
+     "I made a mistake on the subway.",
+     "I got off at the postgame stop.",
+     "Then I did misspell the street name!"
+    ],
+    "questions": [
+     "Where did I make a mistake?",
+     "What did I misspell?"
+    ]
+   }
+  },
+  "og2-14": {
+   "one": {
+    "subject": "pup",
+    "title": "My Pup Can Run and Hop",
+    "words": [
+     "run",
+     "hop",
+     "big",
+     "stop"
+    ],
+    "passage": [
+     "My pup can run and hop.",
+     "He is big for his age.",
+     "I tell him to stop, but he will not!"
+    ],
+    "questions": [
+     "What can my pup do?",
+     "What will he not do?"
+    ]
+   },
+   "multi": {
+    "subject": "pup",
+    "title": "Running and Hopping",
+    "words": [
+     "running",
+     "hopping",
+     "stopped",
+     "bigger"
+    ],
+    "passage": [
+     "My pup was running and hopping in the yard.",
+     "He got bigger this year.",
+     "He stopped only when I called him."
+    ],
+    "questions": [
+     "Where was my pup running?",
+     "When did he stop?"
+    ]
+   }
+  },
+  "og3-01": {
+   "one": {
+    "subject": "bird",
+    "title": "The Gem in the Cage",
+    "words": [
+     "gem",
+     "face",
+     "ice",
+     "cage"
+    ],
+    "passage": [
+     "I keep a gem in a cage.",
+     "Its face shines like ice.",
+     "A giant bird sits on the cage and will not move."
+    ],
+    "questions": [
+     "What do I keep in a cage?",
+     "Who sits on the cage?"
+    ]
+   },
+   "multi": {
+    "subject": "bus",
+    "title": "The Giant Engine in the City",
+    "words": [
+     "city",
+     "giant",
+     "gentle",
+     "center"
+    ],
+    "passage": [
+     "The city has a giant engine in its center.",
+     "It makes a gentle hum all night.",
+     "I can hear it from my place on the hill."
+    ],
+    "questions": [
+     "What is in the center of the city?",
+     "What sound does it make?"
+    ]
+   }
+  },
+  "og3-02": {
+   "one": {
+    "subject": "car",
+    "title": "The Judge on the Bridge",
+    "words": [
+     "badge",
+     "bridge",
+     "judge",
+     "edge"
+    ],
+    "passage": [
+     "I wear a badge on the bridge.",
+     "The judge stands at the edge.",
+     "A large car came over and I had to dodge it!"
+    ],
+    "questions": [
+     "Where do I wear a badge?",
+     "Who stands at the edge?"
+    ]
+   },
+   "multi": {
+    "subject": "cat",
+    "title": "The Ginger Cat in Danger",
+    "words": [
+     "danger",
+     "ginger",
+     "longer",
+     "bigger"
+    ],
+    "passage": [
+     "The ginger cat was in danger on the bridge.",
+     "He stayed longer than he should have.",
+     "A bigger car came, and he ran!"
+    ],
+    "questions": [
+     "Who was in danger?",
+     "What came over the bridge?"
+    ]
+   }
+  },
+  "og3-03": {
+   "one": {
+    "subject": "bus",
+    "title": "Hi to the Bus Driver",
+    "words": [
+     "go",
+     "be",
+     "hi",
+     "so"
+    ],
+    "passage": [
+     "I said hi to the bus driver.",
+     "I had to go, so I did not stay.",
+     "It will be a long ride home."
+    ],
+    "questions": [
+     "Who did I say hi to?",
+     "How long is the ride?"
+    ]
+   },
+   "multi": {
+    "subject": "cat",
+    "title": "The Robot and the Tiger",
+    "words": [
+     "robot",
+     "tiger",
+     "paper",
+     "music"
+    ],
+    "passage": [
+     "My robot reads music off paper.",
+     "A tiger would not like the sound of it.",
+     "But my cat sleeps right through it!"
+    ],
+    "questions": [
+     "What does my robot read?",
+     "Who sleeps through it?"
+    ]
+   }
+  },
+  "og3-04": {
+   "one": {
+    "subject": "crab",
+    "title": "The Crab and the Coin",
+    "words": [
+     "saw",
+     "coin",
+     "boy",
+     "claw"
+    ],
+    "passage": [
+     "I saw a boy drop a coin in the sand.",
+     "A crab grabbed it with one claw.",
+     "The boy had to chase him down the shore!"
+    ],
+    "questions": [
+     "What did the boy drop?",
+     "Who grabbed the coin?"
+    ]
+   },
+   "multi": {
+    "subject": "crab",
+    "title": "The Author in August",
+    "words": [
+     "author",
+     "August",
+     "noisy",
+     "joyful"
+    ],
+    "passage": [
+     "In August the author sat outside.",
+     "The yard was noisy with birds.",
+     "She wrote a joyful page about the crab on the shore."
+    ],
+    "questions": [
+     "When did the author sit outside?",
+     "What was the yard noisy with?"
+    ]
+   }
+  },
+  "long-a": {
+   "one": {
+    "subject": "train",
+    "title": "Eight in the Rain",
+    "words": [
+     "rain",
+     "play",
+     "they",
+     "eight"
+    ],
+    "passage": [
+     "They play out in the rain.",
+     "Eight of them wait for the train.",
+     "The great day will not break their mood!"
+    ],
+    "questions": [
+     "Where do they play?",
+     "How many wait for the train?"
+    ]
+   },
+   "multi": {
+    "subject": "train",
+    "title": "The Railway Rules",
+    "words": [
+     "obey",
+     "today",
+     "always",
+     "railway"
+    ],
+    "passage": [
+     "Today they obey the railway rules.",
+     "They always wait behind the line.",
+     "The train came in right on time."
+    ],
+    "questions": [
+     "What rules do they obey?",
+     "Where do they wait?"
+    ]
+   }
+  },
+  "long-e": {
+   "one": {
+    "subject": "sheep",
+    "title": "The Chief and the Key",
+    "words": [
+     "seat",
+     "key",
+     "chief",
+     "field"
+    ],
+    "passage": [
+     "The chief sat in the best seat.",
+     "He lost his key out in the field.",
+     "Three sheep ate the grass all around it!"
+    ],
+    "questions": [
+     "Who sat in the best seat?",
+     "Where did he lose his key?"
+    ]
+   },
+   "multi": {
+    "subject": "sheep",
+    "title": "Money Between the Stones",
+    "words": [
+     "money",
+     "reading",
+     "between",
+     "evening"
+    ],
+    "passage": [
+     "In the evening I was reading in the field.",
+     "I found money between two stones.",
+     "I gave it back to the chief."
+    ],
+    "questions": [
+     "When was I reading?",
+     "What did I find?"
+    ]
+   }
+  },
+  "long-i": {
+   "one": {
+    "subject": "kite",
+    "title": "My Kite Flies High",
+    "words": [
+     "night",
+     "high",
+     "pie",
+     "tie"
+    ],
+    "passage": [
+     "At night I fly my kite high.",
+     "I wear a tie and eat a pie.",
+     "The light is just right for flying!"
+    ],
+    "questions": [
+     "When do I fly my kite?",
+     "What do I eat?"
+    ]
+   },
+   "multi": {
+    "subject": "kite",
+    "title": "Higher in the Sunlight",
+    "words": [
+     "lighter",
+     "higher",
+     "sunlight",
+     "overnight"
+    ],
+    "passage": [
+     "My lighter kite flies higher.",
+     "In the sunlight I can see it well.",
+     "I left it up overnight by mistake!"
+    ],
+    "questions": [
+     "Which kite flies higher?",
+     "What did I do by mistake?"
+    ]
+   }
+  },
+  "long-o": {
+   "one": {
+    "subject": "boat",
+    "title": "My Toe and the Boat",
+    "words": [
+     "boat",
+     "toe",
+     "snow",
+     "road"
+    ],
+    "passage": [
+     "I stubbed my toe on the boat.",
+     "Snow fell on the road home.",
+     "I will row slow and tell no one!"
+    ],
+    "questions": [
+     "What did I stub my toe on?",
+     "What fell on the road?"
+    ]
+   },
+   "multi": {
+    "subject": "boat",
+    "title": "The Shadow on the Snow",
+    "words": [
+     "window",
+     "below",
+     "shadow",
+     "follow"
+    ],
+    "passage": [
+     "From my window I see the boat below.",
+     "Its shadow moves on the snow.",
+     "I follow it with my eyes until it is gone."
+    ],
+    "questions": [
+     "What do I see below?",
+     "What moves on the snow?"
+    ]
+   }
+  },
+  "og4-06": {
+   "one": {
+    "subject": "whale",
+    "title": "Eight Blue Whales",
+    "words": [
+     "eight",
+     "few",
+     "blue",
+     "fruit"
+    ],
+    "passage": [
+     "Eight blue whales swam by the boat.",
+     "A few of us had fruit on deck.",
+     "They weigh more than the ship!"
+    ],
+    "questions": [
+     "How many blue whales swam by?",
+     "What did a few of us have?"
+    ]
+   },
+   "multi": {
+    "subject": "whale",
+    "title": "The Whale Rescue Review",
+    "words": [
+     "ceiling",
+     "receive",
+     "review",
+     "rescue"
+    ],
+    "passage": [
+     "I read a review of the whale rescue.",
+     "It hung from the ceiling of the hall.",
+     "I did receive a copy to keep."
+    ],
+    "questions": [
+     "What did I read?",
+     "Where did it hang?"
+    ]
+   }
+  },
+  "long-u": {
+   "one": {
+    "subject": "pot",
+    "title": "The Blue Stew",
+    "words": [
+     "blue",
+     "true",
+     "few",
+     "stew"
+    ],
+    "passage": [
+     "I made a blue stew in my pot.",
+     "A few of us ate it.",
+     "Is it true that it was good? It is!"
+    ],
+    "questions": [
+     "What did I make?",
+     "How many ate it?"
+    ]
+   },
+   "multi": {
+    "subject": "pot",
+    "title": "The Statue by the Pot",
+    "words": [
+     "argue",
+     "statue",
+     "review",
+     "rescue"
+    ],
+    "passage": [
+     "We did not argue about the stew.",
+     "A statue stood by the pot.",
+     "I read a review of the rescue while it cooked."
+    ],
+    "questions": [
+     "What did we not argue about?",
+     "What stood by the pot?"
+    ]
+   }
+  },
+  "teams-all": {
+   "one": {
+    "subject": "boat",
+    "title": "The Green Boat in the Rain",
+    "words": [
+     "rain",
+     "boat",
+     "night",
+     "green"
+    ],
+    "passage": [
+     "The green boat sat out in the rain.",
+     "At night I read by its light.",
+     "I keep it clean and dry inside."
+    ],
+    "questions": [
+     "What sat out in the rain?",
+     "When do I read?"
+    ]
+   },
+   "multi": {
+    "subject": "boat",
+    "title": "A Question About the Boat",
+    "words": [
+     "between",
+     "without",
+     "detail",
+     "question"
+    ],
+    "passage": [
+     "I had a question about the boat.",
+     "Between the two of us we found the detail.",
+     "We fixed it without any help at all."
+    ],
+    "questions": [
+     "What did I have?",
+     "Who fixed the boat?"
+    ]
+   }
+  },
+  "og3-05": {
+   "one": {
+    "subject": "cake",
+    "title": "I Hope to Bake a Cake",
+    "words": [
+     "hope",
+     "bake",
+     "ride",
+     "skate"
+    ],
+    "passage": [
+     "I hope to bake a cake today.",
+     "Then I will ride my bike.",
+     "I may skate on the pond if it is hard."
+    ],
+    "questions": [
+     "What do I hope to bake?",
+     "What will I ride?"
+    ]
+   },
+   "multi": {
+    "subject": "cake",
+    "title": "Hoping to Go Skating",
+    "words": [
+     "hoping",
+     "baked",
+     "riding",
+     "skating"
+    ],
+    "passage": [
+     "I was hoping to go skating.",
+     "First I baked a cake.",
+     "Then I went riding on my bike instead."
+    ],
+    "questions": [
+     "What was I hoping to do?",
+     "What did I do first?"
+    ]
+   }
+  },
+  "og3-06": {
+   "one": {
+    "subject": "fish",
+    "title": "I Tried to Catch a Fish",
+    "words": [
+     "tried",
+     "dried",
+     "flies",
+     "cried"
+    ],
+    "passage": [
+     "I tried to catch a fish all day.",
+     "My net dried in the sun and the flies came.",
+     "When the fish got away, my baby sister cried!"
+    ],
+    "questions": [
+     "What did I try to catch?",
+     "Who cried?"
+    ]
+   },
+   "multi": {
+    "subject": "pup",
+    "title": "The Funniest Puppies",
+    "words": [
+     "happier",
+     "babies",
+     "funniest",
+     "puppies"
+    ],
+    "passage": [
+     "The puppies made the babies happier.",
+     "It was the funniest thing I saw all week.",
+     "Then babies and puppies all fell asleep."
+    ],
+    "questions": [
+     "Who made the babies happier?",
+     "What happened at the end?"
+    ]
+   }
+  },
+  "og3-07": {
+   "one": {
+    "subject": "van",
+    "title": "The Thief and the Van",
+    "words": [
+     "rob",
+     "van",
+     "lid",
+     "net"
+    ],
+    "passage": [
+     "A thief tried to rob my van.",
+     "He took the lid off a can inside it.",
+     "Then he got stuck in my net!"
+    ],
+    "questions": [
+     "What did the thief try to rob?",
+     "Where did he get stuck?"
+    ]
+   },
+   "multi": {
+    "subject": "bird",
+    "title": "The Robin by the River",
+    "words": [
+     "robin",
+     "lemon",
+     "river",
+     "cabin"
+    ],
+    "passage": [
+     "A robin sat by the river.",
+     "Our cabin had a lemon tree out front.",
+     "The robin ate from that tree every day."
+    ],
+    "questions": [
+     "Where did the robin sit?",
+     "What tree was out front?"
+    ]
+   }
+  },
+  "og3-08": {
+   "one": {
+    "subject": "pot",
+    "title": "The Cup on the Pot",
+    "words": [
+     "cup",
+     "hand",
+     "top",
+     "leg"
+    ],
+    "passage": [
+     "I set the cup on top of the pot.",
+     "I held it with one hand.",
+     "One leg of the stand was short, so it tipped!"
+    ],
+    "questions": [
+     "Where did I set the cup?",
+     "Why did it tip?"
+    ]
+   },
+   "multi": {
+    "subject": "pot",
+    "title": "The Turtle Under the Table",
+    "words": [
+     "table",
+     "candle",
+     "apple",
+     "turtle"
+    ],
+    "passage": [
+     "A candle and an apple sat on the table.",
+     "My turtle walked under it.",
+     "He bumped the leg and the apple fell!"
+    ],
+    "questions": [
+     "What sat on the table?",
+     "Who bumped the leg?"
+    ]
+   }
+  },
+  "og3-09": {
+   "one": {
+    "subject": "pot",
+    "title": "The Can on the Grass",
+    "words": [
+     "can",
+     "bag",
+     "man",
+     "grass"
+    ],
+    "passage": [
+     "A man set a can on the grass.",
+     "He put a bag down next to it.",
+     "Then he sat and drank from the can."
+    ],
+    "questions": [
+     "What did the man set on the grass?",
+     "What did he put next to it?"
+    ]
+   },
+   "multi": {
+    "subject": "bed",
+    "title": "The Panda on the Sofa",
+    "words": [
+     "soda",
+     "banana",
+     "sofa",
+     "panda"
+    ],
+    "passage": [
+     "A panda sat on my sofa.",
+     "He had a soda and a banana.",
+     "He left the peel right on the sofa!"
+    ],
+    "questions": [
+     "Who sat on my sofa?",
+     "What did he leave?"
+    ]
+   }
+  },
+  "og3-10": {
+   "one": {
+    "subject": "dog",
+    "title": "It's My Dog at the Gate",
+    "words": [
+     "it's",
+     "can't",
+     "I'll",
+     "don't"
+    ],
+    "passage": [
+     "It's my dog at the gate.",
+     "I can't let him in yet.",
+     "Don't worry, I'll open it soon."
+    ],
+    "questions": [
+     "Who is at the gate?",
+     "What will I do soon?"
+    ]
+   },
+   "multi": {
+    "subject": "dog",
+    "title": "The Keeper's Dog",
+    "words": [
+     "keeper's",
+     "driver's",
+     "children's",
+     "writer's"
+    ],
+    "passage": [
+     "The keeper's dog met the driver's truck.",
+     "It had the children's books in back.",
+     "One was the writer's own copy!"
+    ],
+    "questions": [
+     "Whose dog met the truck?",
+     "What was in the back?"
+    ]
+   }
+  },
+  "og3-11": {
+   "one": {
+    "subject": "bus",
+    "title": "I Act in a Play",
+    "words": [
+     "act",
+     "pack",
+     "fix",
+     "mix"
+    ],
+    "passage": [
+     "I act in a play down at the hall.",
+     "I pack my bag and fix my hat.",
+     "Then I mix with the rest of the cast."
+    ],
+    "questions": [
+     "Where do I act?",
+     "What do I fix?"
+    ]
+   },
+   "multi": {
+    "subject": "train",
+    "title": "Action at the Station",
+    "words": [
+     "action",
+     "station",
+     "motion",
+     "nation"
+    ],
+    "passage": [
+     "The action starts at the station.",
+     "A train sets the whole thing in motion.",
+     "People come from all over the nation to watch."
+    ],
+    "questions": [
+     "Where does the action start?",
+     "Who comes to watch?"
+    ]
+   }
+  },
+  "og3-12": {
+   "one": {
+    "subject": "van",
+    "title": "I Wash My Van",
+    "words": [
+     "wash",
+     "fix",
+     "art",
+     "read"
+    ],
+    "passage": [
+     "I wash my van each week.",
+     "If it breaks, I fix it myself.",
+     "I read about art while it dries."
+    ],
+    "questions": [
+     "What do I wash?",
+     "What do I read about?"
+    ]
+   },
+   "multi": {
+    "subject": "van",
+    "title": "The Artist and the Washable Van",
+    "words": [
+     "washable",
+     "fixable",
+     "artist",
+     "readable"
+    ],
+    "passage": [
+     "The artist said my van was washable.",
+     "The dent was fixable too.",
+     "She wrote me a readable set of steps."
+    ],
+    "questions": [
+     "Who said the van was washable?",
+     "What did she write?"
+    ]
+   }
+  },
+  "og3-13": {
+   "one": {
+    "subject": "cake",
+    "title": "I Will Do It Over",
+    "words": [
+     "do",
+     "fill",
+     "play",
+     "view"
+    ],
+    "passage": [
+     "I will do it over.",
+     "I fill the pan and play some music.",
+     "Then I view the cake through the glass."
+    ],
+    "questions": [
+     "What do I fill?",
+     "How do I view the cake?"
+    ]
+   },
+   "multi": {
+    "subject": "cake",
+    "title": "Redo, Refill, Replay",
+    "words": [
+     "redo",
+     "preview",
+     "replay",
+     "refill"
+    ],
+    "passage": [
+     "I had to redo the cake.",
+     "I got a preview of the next step.",
+     "Then I did refill the pan and replay the clip."
+    ],
+    "questions": [
+     "What did I have to redo?",
+     "What did I refill?"
+    ]
+   }
+  },
+  "og4-01": {
+   "one": {
+    "subject": "car",
+    "title": "The Form and the Script",
+    "words": [
+     "form",
+     "script",
+     "port",
+     "part"
+    ],
+    "passage": [
+     "I fill in a form by hand.",
+     "The script tells me what to write.",
+     "I take part of it down to the port."
+    ],
+    "questions": [
+     "What do I fill in?",
+     "Where do I take part of it?"
+    ]
+   },
+   "multi": {
+    "subject": "car",
+    "title": "The Tractor Report",
+    "words": [
+     "transport",
+     "tractor",
+     "report",
+     "inform"
+    ],
+    "passage": [
+     "A tractor can transport a lot.",
+     "I wrote a report about it.",
+     "It did inform the whole class."
+    ],
+    "questions": [
+     "What can a tractor do?",
+     "What did I write?"
+    ]
+   }
+  },
+  "og4-02": {
+   "one": {
+    "subject": "jet",
+    "title": "I Must Not Miss the Test",
+    "words": [
+     "miss",
+     "trust",
+     "strict",
+     "test"
+    ],
+    "passage": [
+     "I must not miss the test.",
+     "My coach is strict but fair.",
+     "I trust him to get me through it."
+    ],
+    "questions": [
+     "What must I not miss?",
+     "Who do I trust?"
+    ]
+   },
+   "multi": {
+    "subject": "jet",
+    "title": "Inspect Before the Mission",
+    "words": [
+     "inspect",
+     "project",
+     "mission",
+     "respect"
+    ],
+    "passage": [
+     "We had to inspect the jet before the mission.",
+     "It was a big project for the crew.",
+     "They do that job with great respect."
+    ],
+    "questions": [
+     "What did we inspect?",
+     "What was it for the crew?"
+    ]
+   }
+  },
+  "og4-03": {
+   "one": {
+    "subject": "drum",
+    "title": "The Sound of the Drum",
+    "words": [
+     "sound",
+     "print",
+     "course",
+     "class"
+    ],
+    "passage": [
+     "The sound of the drum fills the class.",
+     "I print the notes on a sheet.",
+     "We run the whole course from the top."
+    ],
+    "questions": [
+     "What fills the class?",
+     "What do I print?"
+    ]
+   },
+   "multi": {
+    "subject": "drum",
+    "title": "The Audience and the Audio",
+    "words": [
+     "audio",
+     "audience",
+     "video",
+     "conduct"
+    ],
+    "passage": [
+     "The audio and the video both worked.",
+     "The audience sat down.",
+     "Then I began to conduct the band."
+    ],
+    "questions": [
+     "What both worked?",
+     "What did I begin to do?"
+    ]
+   }
+  },
+  "og4-04": {
+   "one": {
+    "subject": "kite",
+    "title": "Art with My Kite",
+    "words": [
+     "sun",
+     "state",
+     "art",
+     "nerve"
+    ],
+    "passage": [
+     "The sun is high over the state line.",
+     "I made art with my kite.",
+     "I had the nerve to fly it that high!"
+    ],
+    "questions": [
+     "What is high over the state line?",
+     "What did I make?"
+    ]
+   },
+   "multi": {
+    "subject": "kite",
+    "title": "A Famous Picture",
+    "words": [
+     "solar",
+     "famous",
+     "picture",
+     "nature"
+    ],
+    "passage": [
+     "I took a picture of my kite in the solar glare.",
+     "It became famous at school.",
+     "Nature gave me the best wind all year."
+    ],
+    "questions": [
+     "What did I take a picture of?",
+     "What gave me the best wind?"
+    ]
+   }
+  },
+  "og4-05": {
+   "one": {
+    "subject": "drum",
+    "title": "Calm, Loud, Then Soft",
+    "words": [
+     "calm",
+     "still",
+     "loud",
+     "soft"
+    ],
+    "passage": [
+     "The hall was calm and still.",
+     "Then the drum got loud.",
+     "After that it went soft again."
+    ],
+    "questions": [
+     "How was the hall at first?",
+     "What got loud?"
+    ]
+   },
+   "multi": {
+    "subject": "drum",
+    "title": "The Piano on the Radio",
+    "words": [
+     "radio",
+     "piano",
+     "quiet",
+     "lion"
+    ],
+    "passage": [
+     "The radio played a piano tune.",
+     "It was quiet at first.",
+     "Then it roared like a lion!"
+    ],
+    "questions": [
+     "What did the radio play?",
+     "How was it at first?"
+    ]
+   }
+  },
+  "og4-07": {
+   "one": {
+    "subject": "bus",
+    "title": "Rude on the Bus",
+    "words": [
+     "rude",
+     "wrong",
+     "odd",
+     "stop"
+    ],
+    "passage": [
+     "It is rude to push on the bus.",
+     "It is wrong, too.",
+     "An odd thing happened at the last stop."
+    ],
+    "questions": [
+     "What is rude on the bus?",
+     "Where did the odd thing happen?"
+    ]
+   },
+   "multi": {
+    "subject": "bus",
+    "title": "An Irregular Bus",
+    "words": [
+     "connect",
+     "impolite",
+     "irregular",
+     "impossible"
+    ],
+    "passage": [
+     "The bus times are irregular.",
+     "It is impossible to connect to the next one.",
+     "It would be impolite to blame the driver."
+    ],
+    "questions": [
+     "What is irregular?",
+     "Who should we not blame?"
+    ]
+   }
+  },
+  "og4-08": {
+   "one": {
+    "subject": "drum",
+    "title": "My Part in the Band",
+    "words": [
+     "part",
+     "face",
+     "place",
+     "space"
+    ],
+    "passage": [
+     "I take my part in the band.",
+     "I face the front of the space.",
+     "There is no place I would rather be."
+    ],
+    "questions": [
+     "What do I take in the band?",
+     "Where do I face?"
+    ]
+   },
+   "multi": {
+    "subject": "drum",
+    "title": "The Musician and the Magician",
+    "words": [
+     "musician",
+     "magician",
+     "special",
+     "delicious"
+    ],
+    "passage": [
+     "The musician and the magician shared a stage.",
+     "It was a special night.",
+     "After the show we had a delicious meal."
+    ],
+    "questions": [
+     "Who shared a stage?",
+     "What did we have after?"
+    ]
+   }
+  },
+  "og4-09": {
+   "one": {
+    "subject": "train",
+    "title": "I Get On at Nine",
+    "words": [
+     "get",
+     "set",
+     "plan",
+     "stop"
+    ],
+    "passage": [
+     "I get on the train at nine.",
+     "I set my bag down and plan my day.",
+     "I will not stop until I am home."
+    ],
+    "questions": [
+     "When do I get on the train?",
+     "What do I plan?"
+    ]
+   },
+   "multi": {
+    "subject": "train",
+    "title": "Visiting by Train",
+    "words": [
+     "forgetting",
+     "beginning",
+     "visiting",
+     "happened"
+    ],
+    "passage": [
+     "I keep forgetting the beginning of the trip.",
+     "We were visiting my aunt.",
+     "Then something strange happened on the train!"
+    ],
+    "questions": [
+     "What do I keep forgetting?",
+     "Who were we visiting?"
+    ]
+   }
+  },
+  "og5-01": {
+   "one": {
+    "subject": "fish",
+    "title": "A Graph of the Tide",
+    "words": [
+     "school",
+     "phone",
+     "graph",
+     "ache"
+    ],
+    "passage": [
+     "I walk to school with my phone.",
+     "We drew a graph of the tide.",
+     "My head had an ache by the end of it!"
+    ],
+    "questions": [
+     "What do I walk to school with?",
+     "What did we draw?"
+    ]
+   },
+   "multi": {
+    "subject": "fish",
+    "title": "The Dolphin and the Echo",
+    "words": [
+     "dolphin",
+     "echo",
+     "photo",
+     "alphabet"
+    ],
+    "passage": [
+     "I took a photo of a dolphin.",
+     "Its call made an echo off the cliff.",
+     "I spelled its name using the Greek alphabet."
+    ],
+    "questions": [
+     "What did I take a photo of?",
+     "What made an echo?"
+    ]
+   }
+  },
+  "og5-02": {
+   "one": {
+    "subject": "bus",
+    "title": "The Myth About the Gym",
+    "words": [
+     "myth",
+     "gym",
+     "type",
+     "style"
+    ],
+    "passage": [
+     "It is a myth that the gym is closed.",
+     "I type my notes on the bus.",
+     "My style is my own."
+    ],
+    "questions": [
+     "What is a myth?",
+     "Where do I type my notes?"
+    ]
+   },
+   "multi": {
+    "subject": "bus",
+    "title": "A Symbol for Each Stop",
+    "words": [
+     "system",
+     "symbol",
+     "crystal",
+     "hydrant"
+    ],
+    "passage": [
+     "The bus system uses a symbol for each stop.",
+     "Mine is a crystal.",
+     "It sits above the hydrant on my street."
+    ],
+    "questions": [
+     "What does the bus system use?",
+     "What is my symbol?"
+    ]
+   }
+  },
+  "og5-03": {
+   "one": {
+    "subject": "drum",
+    "title": "The Rhythm on My Drum",
+    "words": [
+     "rhythm",
+     "hymn",
+     "psalm",
+     "rhyme"
+    ],
+    "passage": [
+     "I keep the rhythm on my drum.",
+     "We sang a hymn and then a psalm.",
+     "Each line had a rhyme at the end."
+    ],
+    "questions": [
+     "What do I keep on my drum?",
+     "What did each line have?"
+    ]
+   },
+   "multi": {
+    "subject": "pig",
+    "title": "The Solemn Rhino",
+    "words": [
+     "autumn",
+     "column",
+     "rhino",
+     "solemn"
+    ],
+    "passage": [
+     "In autumn I saw a rhino at the zoo.",
+     "He stood by a stone column.",
+     "His face was solemn and still."
+    ],
+    "questions": [
+     "When did I see the rhino?",
+     "Where did he stand?"
+    ]
+   }
+  },
+  "og5-04": {
+   "one": {
+    "subject": "shell",
+    "title": "A Graph of the Rocks",
+    "words": [
+     "graph",
+     "scope",
+     "log",
+     "phone"
+    ],
+    "passage": [
+     "I drew a graph of the rocks.",
+     "Then I used a scope to look close.",
+     "I kept a log and called it in on the phone."
+    ],
+    "questions": [
+     "What did I draw?",
+     "What did I keep?"
+    ]
+   },
+   "multi": {
+    "subject": "shell",
+    "title": "A Paragraph on Each Shell",
+    "words": [
+     "biology",
+     "geology",
+     "paragraph",
+     "telescope"
+    ],
+    "passage": [
+     "I study biology and geology.",
+     "I wrote a paragraph on each shell.",
+     "Then I looked at the stars through a telescope."
+    ],
+    "questions": [
+     "What do I study?",
+     "What did I write?"
+    ]
+   }
+  },
+  "og5-05": {
+   "one": {
+    "subject": "pot",
+    "title": "The Chef and the Soup",
+    "words": [
+     "chef",
+     "soup",
+     "group",
+     "youth"
+    ],
+    "passage": [
+     "The chef made soup for the group.",
+     "A youth from my class helped him.",
+     "The pot was as big as a drum!"
+    ],
+    "questions": [
+     "Who made the soup?",
+     "Who helped him?"
+    ]
+   },
+   "multi": {
+    "subject": "pot",
+    "title": "The Chef's Machine",
+    "words": [
+     "machine",
+     "routine",
+     "brochure",
+     "parachute"
+    ],
+    "passage": [
+     "The chef has a routine with his machine.",
+     "A brochure on the wall explains it.",
+     "The lid opens like a parachute!"
+    ],
+    "questions": [
+     "What does the chef have a routine with?",
+     "What explains it?"
+    ]
+   }
+  },
+  "og5-06": {
+   "one": {
+    "subject": "mug",
+    "title": "My Warm Mug",
+    "words": [
+     "month",
+     "love",
+     "glove",
+     "done"
+    ],
+    "passage": [
+     "This month I love my warm mug.",
+     "I hold it with a glove.",
+     "When it is done, I wash it out."
+    ],
+    "questions": [
+     "What do I love this month?",
+     "What do I hold it with?"
+    ]
+   },
+   "multi": {
+    "subject": "mug",
+    "title": "The Oven Above the Shelf",
+    "words": [
+     "oven",
+     "above",
+     "money",
+     "other"
+    ],
+    "passage": [
+     "The oven sits above the shelf.",
+     "I spent my money on a new one.",
+     "The other one was done for."
+    ],
+    "questions": [
+     "Where does the oven sit?",
+     "What did I spend my money on?"
+    ]
+   }
+  },
+  "og5-07": {
+   "one": {
+    "subject": "bird",
+    "title": "The Worm and the Word",
+    "words": [
+     "worm",
+     "word",
+     "work",
+     "world"
+    ],
+    "passage": [
+     "A bird found a worm at work.",
+     "She said not one word.",
+     "It was worth the whole world to her!"
+    ],
+    "questions": [
+     "What did the bird find?",
+     "What was it worth?"
+    ]
+   },
+   "multi": {
+    "subject": "bird",
+    "title": "Homework and the Worker",
+    "words": [
+     "homework",
+     "worker",
+     "worry",
+     "worse"
+    ],
+    "passage": [
+     "I had homework and did not worry.",
+     "A worker came to fix the roof.",
+     "The noise made it worse!"
+    ],
+    "questions": [
+     "What did I have?",
+     "What made it worse?"
+    ]
+   }
+  },
+  "og5-08": {
+   "one": {
+    "subject": "bus",
+    "title": "The Pack in the Box",
+    "words": [
+     "pack",
+     "box",
+     "bag",
+     "sign"
+    ],
+    "passage": [
+     "I sent a pack in a box.",
+     "I put a bag of books in with it.",
+     "Then I had to sign my name."
+    ],
+    "questions": [
+     "What did I send?",
+     "What did I have to do?"
+    ]
+   },
+   "multi": {
+    "subject": "bus",
+    "title": "The Package to the Village",
+    "words": [
+     "package",
+     "village",
+     "distance",
+     "balance"
+    ],
+    "passage": [
+     "The package went to the next village.",
+     "It was a long distance by bus.",
+     "The driver kept his balance on the hill."
+    ],
+    "questions": [
+     "Where did the package go?",
+     "What did the driver keep?"
+    ]
+   }
+  },
+  "og5-09": {
+   "one": {
+    "subject": "fish",
+    "title": "I Caught a Fish at Dawn",
+    "words": [
+     "caught",
+     "taught",
+     "thought",
+     "bought"
+    ],
+    "passage": [
+     "I caught a fish at dawn.",
+     "My dad taught me how.",
+     "I thought I had bought the wrong hook!"
+    ],
+    "questions": [
+     "What did I catch at dawn?",
+     "Who taught me how?"
+    ]
+   },
+   "multi": {
+    "subject": "fish",
+    "title": "My Daughter Brought the Net",
+    "words": [
+     "daughter",
+     "naughty",
+     "brought",
+     "ought"
+    ],
+    "passage": [
+     "My daughter brought the net.",
+     "She was a bit naughty about the bait.",
+     "We ought to go back out again!"
+    ],
+    "questions": [
+     "Who brought the net?",
+     "What ought we to do?"
+    ]
+   }
+  }
+ }
+}

@@ -28,6 +28,7 @@ import WORD_SORT from "./reading-word-sort.json" with { type: "json" };
 import SOUND_MAP from "./reading-sound-mapping.json" with { type: "json" };
 import PHONEME_INTRO from "./reading-phoneme-intro.json" with { type: "json" };
 import PARTW from "./reading-part-words.json" with { type: "json" };
+import RTD from "./reading-read-think-draw-page.json" with { type: "json" };
 
 /**
  * The parts this page may offer as their own focus: the ones with a word
@@ -6274,6 +6275,144 @@ const ADAPTATIONS: Adaptation[] = [
     },
   },
   {
+    /*
+     * Read, Think & Draw: a decodable sheet with a drawing at the end of it.
+     *
+     * The child reads three lines built from this lesson's pattern, answers
+     * two questions about them, then draws the thing the lines are about by
+     * following six steps. The drawing is the comprehension check: a child
+     * who read "a crab grabbed it with one claw" and drew a crab understood
+     * it, and no answer line proves that as plainly.
+     *
+     * TWO SHEETS, ONE RULE. The multisyllabic toggle already swaps the word
+     * ladder for its harder version, so it swaps this too: toggle off and the
+     * sheet is built on one-syllable words, toggle on and it is built on two
+     * syllables and more. Both are written per lesson in
+     * reading-read-think-draw.json and checked for decodability against the
+     * sequence by check-read-think-draw.mjs, through the same engine
+     * check-passages.mjs uses.
+     *
+     * The first block is headed READ THE LINES, not READ IT. The print-chip
+     * rule tags a sheet by the first mark it finds inside it, and "· READ IT"
+     * is the mark that claims the reading page: sharing that string put this
+     * sheet on the reading chip and left it with no chip of its own.
+     *
+     * The drawings arrive as data URIs rather than markup. This page's
+     * template escapes every {{ }} binding and has no raw-HTML escape hatch,
+     * so an <img src> is the only way a per-skill picture gets onto a sheet.
+     */
+    name: "add a read, think and draw sheet to every lesson",
+    apply: (html) => {
+      const end = "</body>";
+      if (!html.includes(end)) return html;
+
+      let out = html.replace(
+        end,
+        '<script id="sor-rtd" type="application/json">' +
+          JSON.stringify(RTD).replace(/</g, "\\u003c") +
+          "</script>\n" + end,
+      );
+
+      // The data for the selected skill, picked by the multisyllabic toggle.
+      const preamble = "    const real = (isMulti ? wordPool : real0).slice(0, 10);";
+      if (!out.includes(preamble)) return html;
+      out = out.replace(
+        preamble,
+        preamble +
+          "\n    const RTDATA = (() => { try {\n" +
+          "      return JSON.parse(document.getElementById('sor-rtd').textContent);\n" +
+          "    } catch (e) { return { lessons: {}, draw: {} }; } })();\n" +
+          "    // The id can arrive with a part suffix (`vce|2`); the sheet is\n" +
+          "    // written per skill, so the part is dropped before the lookup.\n" +
+          "    const RTDL = (RTDATA.lessons[id] || RTDATA.lessons[String(id).split('|')[0]] || null);\n" +
+          "    const RTDS = RTDL ? (isMulti ? RTDL.multi : RTDL.one) || RTDL.one : null;",
+      );
+
+      // Its fields on every workbook page object, beside the syllable sheet's.
+      const sylAnchor =
+        "          sylBox: { ...p.box1, display: show(isKey ? 'key' : 'wb') ? 'flex' : 'none' },";
+      if (!out.includes(sylAnchor)) return html;
+      out = out.replace(
+        sylAnchor,
+        "          rtdBox: { ...p.box1,\n" +
+          "            // A lesson with no sheet written for it shows nothing at\n" +
+          "            // all, rather than a heading over an empty box.\n" +
+          "            display: RTDS && show(isKey ? 'key' : 'wb') ? 'flex' : 'none' },\n" +
+          "          rtdTitle: RTDS ? RTDS.title : '',\n" +
+          "          rtdSubject: RTDS ? 'DRAW THE ' + RTDS.subject.toUpperCase() : '',\n" +
+          "          rtdWords: RTDS ? RTDS.words.map((w) => ({ w })) : [],\n" +
+          "          rtdLines: RTDS ? RTDS.passage.map((t) => ({ t })) : [],\n" +
+          "          rtdQs: RTDS ? RTDS.questions.map((q, i) => ({ n: i + 1, q,\n" +
+          "            // The key answers nothing here: both questions are about\n" +
+          "            // the child's own reading of three lines in front of them.\n" +
+          "            ans: '' })) : [],\n" +
+          "          rtdSteps: RTDS ? (RTDATA.draw[RTDS.subject] || [])\n" +
+          "            .map((img, i) => ({ n: i + 1, img })) : [],\n" +
+          sylAnchor,
+      );
+
+      // The sheet, in both copies of the workbook block -- the child's and
+      // the key's -- found the same way the syllable page finds them.
+      const kicker = ">TEN WORDS A DAY<";
+      const divTag = '<div data-wb="true" style="{{ p.box1 }}">';
+      if (!out.includes(kicker) || !out.includes(divTag)) return html;
+      const sheet =
+        '<div data-wb="true" style="{{ p.rtdBox }}">\n' +
+        '      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:3px solid #4B6049;padding-bottom:8px">\n' +
+        "        <div>\n" +
+        '          <div style="font-family:Outfit,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;color:#618459">{{ p.kicker }} · READ THINK DRAW</div>\n' +
+        '          <div style="font-size:26px;font-weight:800;color:#2F3E2E;line-height:1.1">\u{1F3A8} {{ p.rtdTitle }}</div>\n' +
+        "        </div>\n" +
+        '        <div style="font-size:14px;font-weight:600;white-space:nowrap">Name ____________  Date ______</div>\n' +
+        "      </div>\n" +
+        '      <div style="display:flex;gap:8px">\n' +
+        '        <sc-for list="{{ p.rtdWords }}" as="w" hint-placeholder-count="4">\n' +
+        '          <div style="flex:1;border:1.5px solid #C9D3C4;border-radius:9px;padding:6px 0;text-align:center;font-size:19px;font-weight:700;color:#2F3E2E">{{ w.w }}</div>\n' +
+        "        </sc-for>\n" +
+        "      </div>\n" +
+        '      <div style="background:#FDF6E7;border:1.5px solid #E4D3A8;border-radius:8px;padding:9px 13px">\n' +
+        '        <div style="font-family:Outfit,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:#9A7B33">1 · READ THE LINES  ·  three times  ☆ ☆ ☆</div>\n' +
+        '        <sc-for list="{{ p.rtdLines }}" as="l" hint-placeholder-count="3">\n' +
+        '          <div style="font-size:17px;line-height:1.5;color:#2F3E2E;margin-top:3px">{{ l.t }}</div>\n' +
+        "        </sc-for>\n" +
+        "      </div>\n" +
+        '      <div style="display:flex;flex-direction:column;gap:5px">\n' +
+        '        <div style="font-family:Outfit,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:#618459">2 · THINK ABOUT IT</div>\n' +
+        '        <sc-for list="{{ p.rtdQs }}" as="q" hint-placeholder-count="2">\n' +
+        '          <div style="break-inside:avoid;page-break-inside:avoid">\n' +
+        '            <div style="font-size:15px;font-weight:600;color:#2F3E2E">{{ q.n }}. {{ q.q }}</div>\n' +
+        '            <div style="border-bottom:1.5px solid #C9D3C4;height:21px"></div>\n' +
+        "          </div>\n" +
+        "        </sc-for>\n" +
+        "      </div>\n" +
+        '      <div style="display:flex;flex-direction:column;gap:5px">\n' +
+        '        <div style="font-family:Outfit,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:#618459">3 · {{ p.rtdSubject }} — ONE STEP AT A TIME</div>\n' +
+        '        <div style="display:flex;gap:6px">\n' +
+        '          <sc-for list="{{ p.rtdSteps }}" as="s" hint-placeholder-count="6">\n' +
+        '            <div style="flex:1;border:1.5px solid #C9D3C4;border-radius:9px;padding:4px;position:relative">\n' +
+        '              <div style="position:absolute;top:2px;left:5px;font-size:10px;font-weight:700;color:#9A7B33">{{ s.n }}</div>\n' +
+        '              <img src="{{ s.img }}" alt="" style="display:block;width:100%;aspect-ratio:1" />\n' +
+        "            </div>\n" +
+        "          </sc-for>\n" +
+        "        </div>\n" +
+        "      </div>\n" +
+        '      <div style="flex:1;display:flex;flex-direction:column;gap:4px;min-height:150px">\n' +
+        '        <div style="font-family:Outfit,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:#618459">MY DRAWING</div>\n' +
+        '        <div style="flex:1;border:2px dashed #C9D3C4;border-radius:11px"></div>\n' +
+        "      </div>\n" +
+        "    </div>\n    ";
+      const spots = [];
+      for (let at = out.indexOf(kicker); at !== -1; at = out.indexOf(kicker, at + 1)) {
+        const open = out.lastIndexOf(divTag, at);
+        if (open !== -1) spots.push(open);
+      }
+      if (spots.length !== 2) return html;
+      // Back to front, so an earlier insertion does not move a later index.
+      for (const at of spots.reverse()) out = out.slice(0, at) + sheet + out.slice(at);
+      return out;
+    },
+  },
+  {
     // A print chip for every part of the workbook.
     //
     // There were six chips and twenty-two printable sheets, so most of the
@@ -6321,6 +6460,7 @@ const ADAPTATIONS: Adaptation[] = [
         ["\u00B7 WORD SORT", "sort"],
         ["\u00B7 SOUND SPELLING", "map"],
         ["\u00B7 MEET THE SOUND", "meet"],
+        ["\u00B7 READ THINK DRAW", "rtd"],
       ];
       let out = html;
       for (const [mark, key] of MARKS) {
@@ -6356,7 +6496,8 @@ const ADAPTATIONS: Adaptation[] = [
           "          ['sound', '\u{1F50A} Sound drill'],\n" +
           "          ['sort', '\u{1F5C2} Word sort'],\n" +
           "          ['map', '\u{1F50D} Sound spelling'],\n" +
-          "          ['meet', '\u{1F5E3} Meet the sound']];",
+          "          ['meet', '\u{1F5E3} Meet the sound'],\n" +
+          "          ['rtd', '\u{1F3A8} Read, think & draw']];",
       );
 
       // 3. The off list, where the print fit can see it.

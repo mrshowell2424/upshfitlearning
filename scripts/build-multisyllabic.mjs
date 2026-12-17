@@ -194,6 +194,11 @@ function corpus() {
     "reading-daily-practice.json",
     // Thirty words a day, half of them made up on purpose.
     "continuum-daily.json",
+    // Both are written by build-read-think-draw.mjs from the authored file
+    // below, so harvesting them would count the same passages twice. The
+    // page one is mostly base64 drawings, which are not words at all.
+    "reading-read-think-draw-index.json",
+    "reading-read-think-draw-page.json",
   ]);
   // What the bank is actually built from.
   //
@@ -217,6 +222,10 @@ function corpus() {
     "reading-mystery-plan.json", "reading-part-words.json",
     "reading-passages.json", "reading-phoneme-intro.json",
     "reading-prerequisites.json", "reading-read-think.json",
+    // Decodable passages a child reads off the sheet, so yes by the rule
+    // above. check-read-think-draw.mjs has already proved every word of them
+    // legal for the lesson they sit on.
+    "reading-read-think-draw.json",
     "reading-rope.json", "reading-sentence-lab.json",
     "reading-sequence.json", "reading-sight-words.json",
     "reading-skill-splits.json", "reading-sound-mapping.json",
