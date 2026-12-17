@@ -32,7 +32,7 @@
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { deriveSequence } from "./lib/sequence.mjs";
+import { deriveSequence, skRows } from "./lib/sequence.mjs";
 import { LESSON_SPANS, lessonSpan } from "./lib/lesson-span.mjs";
 import { packWords, widePool } from "./lib/pack-words.mjs";
 import { EXTRA_LESSONS } from "./lib/extra-lessons.mjs";
@@ -46,7 +46,11 @@ import { EXTRA_LESSONS } from "./lib/extra-lessons.mjs";
  * honest to show. It has: the ten words are right there in field 6, chosen for
  * the lesson when it was written.
  */
-const OWN = new Map(EXTRA_LESSONS.map((r) => [r[0], r[6]]));
+const OWN = new Map(
+  // SK first, EXTRA_LESSONS second, so a Hub lesson that also appears in the
+  // page keeps the words extra-lessons.mjs gives it, as it always has.
+  skRows().concat(EXTRA_LESSONS).map((r) => [r[0], r[6]]),
+);
 const fromOwn = (key) => OWN.get(key) ?? null;
 
 

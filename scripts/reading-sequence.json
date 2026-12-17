@@ -362,6 +362,50 @@
       "wordSource": "lesson"
     },
     {
+      "key": "r-all",
+      "name": "R-controlled all five: ar, or, er, ir, ur",
+      "level": 2,
+      "words": [
+        "car",
+        "star",
+        "farm",
+        "dark",
+        "corn",
+        "fork",
+        "storm",
+        "short",
+        "her",
+        "fern",
+        "bird",
+        "shirt",
+        "turn",
+        "hurt"
+      ],
+      "wordSource": "lesson"
+    },
+    {
+      "key": "r-multi",
+      "name": "R-controlled in two-syllable words",
+      "level": 2,
+      "words": [
+        "garden",
+        "market",
+        "harvest",
+        "carpet",
+        "corner",
+        "forgot",
+        "morning",
+        "order",
+        "winter",
+        "perfect",
+        "thirty",
+        "dirty",
+        "turkey",
+        "purple"
+      ],
+      "wordSource": "lesson"
+    },
+    {
       "key": "ai-ay",
       "name": "Vowel teams ai, ay",
       "level": 2,

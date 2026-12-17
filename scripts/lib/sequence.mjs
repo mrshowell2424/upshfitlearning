@@ -45,6 +45,11 @@ export const SCOPE = {
   y: "2-02",
   "ck-tch": "2-03",
   "ar-or": "2-04",
+  // The two that take all five spellings at once, after er-ir-ur (2-04a)
+  // has introduced the other three: one syllable, then two. Without a
+  // number they sort on "all" and "ulti" and land under Level 5.
+  "r-all": "2-04b",
+  "r-multi": "2-04c",
   "ai-ay": "2-05a",
   "ee-ea": "2-05b",
   "oa-ow": "2-05c",
@@ -80,6 +85,23 @@ const COVER = {
 };
 
 /**
+ * The `const SK = [` rows, read out of the page.
+ *
+ * Exported because the row carries the lesson's own ten-odd words in field 6,
+ * the same slot EXTRA_LESSONS uses, and build-sequence needs them: a lesson
+ * with no spelling bank and no OG pack -- the two r-controlled lessons that
+ * teach all five spellings at once are both -- otherwise comes out of the
+ * sequence with no review words, and the lesson after it shows an empty slot.
+ */
+export function skRows(root = ".") {
+  const s = readFileSync(`${root}/content-reading-materials/science-of-reading/lesson-builder.html`, "utf8");
+  const i = s.indexOf("const SK = [");
+  if (i === -1) throw new Error("lesson-builder.html no longer contains `const SK = [`");
+  const literal = s.slice(i + "const SK = ".length, s.indexOf("\n    ];", i) + "\n    ]".length);
+  return eval(literal);
+}
+
+/**
  * The interleaved sequence, in teaching order.
  *
  * Returns [{ key, name, level }], level being the OG level number, or 1
@@ -91,13 +113,7 @@ export function deriveSequence(root = ".") {
   new Function(readFileSync(R + "og-concepts.js", "utf8"))();
   new Function(readFileSync(R + "og-pack-data.js", "utf8"))();
 
-  const s = readFileSync(`${root}/content-reading-materials/science-of-reading/lesson-builder.html`, "utf8");
-  const i = s.indexOf("const SK = [");
-  if (i === -1) throw new Error("lesson-builder.html no longer contains `const SK = [`");
-  const literal = s.slice(i + "const SK = ".length, s.indexOf("\n    ];", i) + "\n    ]".length);
-  const SKF = eval(literal);
-
-  const rows = SKF.concat(EXTRA_LESSONS).map((r) => ({ key: r[0], name: r[1], band: r[2] }));
+  const rows = skRows(root).concat(EXTRA_LESSONS).map((r) => ({ key: r[0], name: r[1], band: r[2] }));
   global.OG_CONCEPTS.filter((c) => !COVER[c.id] && global.OG_PACKS[c.id]).forEach((c) =>
     rows.push({ key: "og" + c.id, name: c.name, band: "Level " + c.level }),
   );

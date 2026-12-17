@@ -99,6 +99,42 @@
     "Change the r to l."
    ]
   },
+  "r-all": {
+   "start": "turn",
+   "words": [
+    "turn",
+    "burn",
+    "barn",
+    "born",
+    "corn",
+    "cord",
+    "card"
+   ],
+   "clues": [
+    "Change the t to b.",
+    "Change the u to a.",
+    "Change the a to o.",
+    "Change the b to c.",
+    "Change the n to d.",
+    "Change the o to a."
+   ]
+  },
+  "r-multi": {
+   "start": "garden",
+   "words": [
+    "garden",
+    "gardens",
+    "hardens",
+    "harden",
+    "harder"
+   ],
+   "clues": [
+    "Add -s.",
+    "Change the g to h.",
+    "Take off -s.",
+    "Change the n to r."
+   ]
+  },
   "ar-or|ar": {
    "start": "farm",
    "words": [

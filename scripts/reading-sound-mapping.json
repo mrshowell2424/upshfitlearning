@@ -1362,6 +1362,161 @@
    ]
   },
   {
+   "key": "r-all",
+   "name": "R-controlled all five: ar, or, er, ir, ur",
+   "level": 2,
+   "rows": [
+    {
+     "w": "car",
+     "boxes": [
+      "c",
+      "ar"
+     ]
+    },
+    {
+     "w": "star",
+     "boxes": [
+      "s",
+      "t",
+      "ar"
+     ]
+    },
+    {
+     "w": "farm",
+     "boxes": [
+      "f",
+      "ar",
+      "m"
+     ]
+    },
+    {
+     "w": "dark",
+     "boxes": [
+      "d",
+      "ar",
+      "k"
+     ]
+    },
+    {
+     "w": "corn",
+     "boxes": [
+      "c",
+      "or",
+      "n"
+     ]
+    },
+    {
+     "w": "fork",
+     "boxes": [
+      "f",
+      "or",
+      "k"
+     ]
+    },
+    {
+     "w": "storm",
+     "boxes": [
+      "s",
+      "t",
+      "or",
+      "m"
+     ]
+    },
+    {
+     "w": "short",
+     "boxes": [
+      "sh",
+      "or",
+      "t"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "r-multi",
+   "name": "R-controlled in two-syllable words",
+   "level": 2,
+   "rows": [
+    {
+     "w": "garden",
+     "boxes": [
+      "g",
+      "ar",
+      "d",
+      "e",
+      "n"
+     ]
+    },
+    {
+     "w": "harvest",
+     "boxes": [
+      "h",
+      "ar",
+      "v",
+      "e",
+      "s",
+      "t"
+     ]
+    },
+    {
+     "w": "carpet",
+     "boxes": [
+      "c",
+      "ar",
+      "p",
+      "e",
+      "t"
+     ]
+    },
+    {
+     "w": "corner",
+     "boxes": [
+      "c",
+      "or",
+      "n",
+      "er"
+     ]
+    },
+    {
+     "w": "morning",
+     "boxes": [
+      "m",
+      "or",
+      "n",
+      "i",
+      "ng"
+     ]
+    },
+    {
+     "w": "order",
+     "boxes": [
+      "or",
+      "d",
+      "er"
+     ]
+    },
+    {
+     "w": "winter",
+     "boxes": [
+      "w",
+      "i",
+      "n",
+      "t",
+      "er"
+     ]
+    },
+    {
+     "w": "dirty",
+     "boxes": [
+      "d",
+      "ir",
+      "t",
+      "y"
+     ]
+    }
+   ]
+  },
+  {
    "key": "ai-ay",
    "name": "Vowel teams ai, ay",
    "level": 2,

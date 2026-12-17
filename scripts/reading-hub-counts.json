@@ -7,14 +7,14 @@
  "concepts": 219,
  "passages": 657,
  "passageLevels": 3,
- "sequence": 69,
- "ladders": 219,
+ "sequence": 71,
+ "ladders": 221,
  "spelling": 53,
  "heartWords": 59,
  "threads": 13,
  "sentenceLab": 650,
  "morphemes": 18,
- "writingPassages": 62,
+ "writingPassages": 64,
  "writingTypes": 6,
- "multisyllabicWords": 17843
+ "multisyllabicWords": 16995
 }
