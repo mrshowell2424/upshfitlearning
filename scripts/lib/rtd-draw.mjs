@@ -124,6 +124,11 @@ const quadruped = (o = {}) => {
           : [line(bx - brx, by - 6, bx - brx - 9, by - 13)]),
       ...(o.wool ? [path(`M ${bx - 18} ${by - bry} q 6 -7 12 0 q 6 -7 12 0 q 6 -7 11 1`)] : []),
       ...(o.beard ? [line(hx + 4, hy + hr - 1, hx + 4, hy + hr + 7)] : []),
+      // On the snout drawn in part 3, not beside the head: pinned to the head
+      // circle it floated clear of the face with a gap where the nose is.
+      ...(o.noseHorn
+        ? [shut([[hx + hr - 10, hy + 1], [hx + hr - 1, hy - 14], [hx + hr + 3, hy + 3]])]
+        : []),
     ],
   ];
 };
@@ -157,15 +162,21 @@ const fishArch = (o = {}) => {
   const cx = o.cx ?? 52, cy = o.cy ?? 50, rx = o.rx ?? 28, ry = o.ry ?? 17;
   return [
     [ellipse(cx, cy, rx, ry)],
-    [shut([[cx - rx + 1, cy], [cx - rx - 16, cy - 13], [cx - rx - 16, cy + 13]])],
+    o.flukes
+      ? [path(`M ${cx - rx + 1} ${cy} q -12 -3 -18 -11 q 10 3 18 5 q 8 -2 18 -5 q -6 8 -18 11`)]
+      : [shut([[cx - rx + 1, cy], [cx - rx - 16, cy - 13], [cx - rx - 16, cy + 13]])],
     [shut([[cx - 7, cy - ry + 1], [cx + 1, cy - ry - 15], [cx + 12, cy - ry + 2]])],
     o.lower === "none"
       ? [path(`M ${cx + 8} ${cy + ry - 2} q 6 7 13 4`)]
       : [shut([[cx - 2, cy + ry - 1], [cx + 5, cy + ry + 11], [cx + 12, cy + ry - 3]])],
-    [dot(cx + rx - 11, cy - 4), ...(o.spout ? [path(`M ${cx + 4} ${cy - ry - 2} q -3 -12 4 -16`)] : [])],
+    [dot(cx + rx - 11, cy - 4),
+     ...(o.spout ? [path(`M ${cx + 4} ${cy - ry - 2} q -3 -12 4 -16`)] : []),
+     ...(o.beak ? [path(`M ${cx + rx - 3} ${cy - 2} q 12 3 16 6 q -8 2 -15 4`)] : [])],
     o.gills
       ? [path(`M ${cx + rx - 18} ${cy - 9} q -5 9 0 18`), path(`M ${cx + rx - 13} ${cy - 8} q -4 8 0 16`)]
-      : [path(`M ${cx + rx - 6} ${cy + 2} q 5 4 9 1`), circle(cx + rx - 16, cy, 7)],
+      : o.smile
+        ? [path(`M ${cx + rx - 14} ${cy + 5} q 8 5 15 1`)]
+        : [path(`M ${cx + rx - 6} ${cy + 2} q 5 4 9 1`), circle(cx + rx - 16, cy, 7)],
   ];
 };
 
@@ -250,6 +261,22 @@ const boatArch = (o = {}) => {
 /* ------------------------------------------------- one-off constructions */
 
 const ONEOFF = {
+  turtle: () => [
+    [path("M 22 62 q 28 -34 56 0")],
+    [path("M 22 62 q 28 13 56 0")],
+    [circle(84, 54, 9)],
+    [path("M 36 50 q 2 14 1 20"), path("M 50 44 q 0 16 0 22"), path("M 64 50 q -2 14 -1 20")],
+    [path("M 30 64 q -3 12 6 12"), path("M 52 68 q -2 12 7 11"), path("M 70 66 q 2 12 10 9")],
+    [dot(87, 51), path("M 22 62 q -9 3 -11 10")],
+  ],
+  pumpkin: () => [
+    [ellipse(50, 58, 30, 24)],
+    [path("M 50 34 q -9 24 0 48")],
+    [path("M 36 36 q -7 22 0 44")],
+    [path("M 64 36 q 7 22 0 44")],
+    [rect(46, 24, 8, 11, 2)],
+    [path("M 54 28 q 13 -8 18 2 q -10 3 -18 -2")],
+  ],
   bat: () => [
     [circle(50, 40, 15)],
     [shut([[39, 29], [41, 14], [49, 26]]), shut([[61, 29], [59, 14], [51, 26]])],
@@ -429,6 +456,8 @@ const SUBJECTS = {
   ship: () => boatArch({ kind: "ship" }),
   boat: () => boatArch({ kind: "sail" }),
   barn: () => building({ roof: "gambrel" }),
+  rhino: () => quadruped({ ears: "round", tail: "up", noseHorn: true, brx: 28 }),
+  dolphin: () => fishArch({ beak: true, flukes: true, smile: true, lower: "none", ry: 15 }),
 };
 
 export function buildParts(subject) {

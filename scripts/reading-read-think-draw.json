@@ -151,7 +151,7 @@
      "unpack"
     ],
     "passage": [
-     "We ran a zigzag path up to the sunset.",
+     "We drove the van up a zigzag path to the sunset.",
      "Dad got upset at the hill.",
      "At the top we did unpack the bags and sat."
     ],
@@ -513,7 +513,7 @@
     "passage": [
      "A rabbit hid in my helmet.",
      "I had a napkin and a picnic in my pack.",
-     "The rabbit ate the picnic and left the napkin!"
+     "My cat ate the picnic and left the napkin!"
     ],
     "questions": [
      "Where did the rabbit hide?",
@@ -953,7 +953,7 @@
     "passage": [
      "I was reading between the trees.",
      "The leaves fell on my book.",
-     "I lost the meaning of each line!"
+     "Three sheep came by and I lost the meaning of each line!"
     ],
     "questions": [
      "Where was I reading?",
@@ -1182,7 +1182,7 @@
     ]
    },
    "multi": {
-    "subject": "rat",
+    "subject": "pumpkin",
     "title": "The Hamster and the Pumpkin",
     "words": [
      "sandwich",
@@ -1312,7 +1312,7 @@
     ],
     "passage": [
      "I made a mistake on the subway.",
-     "I got off at the postgame stop.",
+     "I got off at the postgame stop and took a bus.",
      "Then I did misspell the street name!"
     ],
     "questions": [
@@ -1393,7 +1393,7 @@
     "passage": [
      "The city has a giant engine in its center.",
      "It makes a gentle hum all night.",
-     "I can hear it from my place on the hill."
+     "I can hear it over the bus from my place."
     ],
     "questions": [
      "What is in the center of the city?",
@@ -1593,7 +1593,7 @@
     "passage": [
      "In the evening I was reading in the field.",
      "I found money between two stones.",
-     "I gave it back to the chief."
+     "I gave it back to the chief, who was out with his sheep."
     ],
     "questions": [
      "When was I reading?",
@@ -1913,7 +1913,7 @@
     "passage": [
      "A robin sat by the river.",
      "Our cabin had a lemon tree out front.",
-     "The robin ate from that tree every day."
+     "That bird ate from the tree every day."
     ],
     "questions": [
      "Where did the robin sit?",
@@ -1942,7 +1942,7 @@
     ]
    },
    "multi": {
-    "subject": "pot",
+    "subject": "turtle",
     "title": "The Turtle Under the Table",
     "words": [
      "table",
@@ -1972,8 +1972,8 @@
      "grass"
     ],
     "passage": [
-     "A man set a can on the grass.",
-     "He put a bag down next to it.",
+     "A man set a can and a pot on the grass.",
+     "He put a bag down next to them.",
      "Then he sat and drank from the can."
     ],
     "questions": [
@@ -1993,7 +1993,7 @@
     "passage": [
      "A panda sat on my sofa.",
      "He had a soda and a banana.",
-     "He left the peel right on the sofa!"
+     "Then he left the peel and moved to my bed!"
     ],
     "questions": [
      "Who sat on my sofa?",
@@ -2054,7 +2054,7 @@
     "passage": [
      "I act in a play down at the hall.",
      "I pack my bag and fix my hat.",
-     "Then I mix with the rest of the cast."
+     "I ride the bus there and mix with the cast."
     ],
     "questions": [
      "Where do I act?",
@@ -2174,7 +2174,7 @@
     "passage": [
      "I fill in a form by hand.",
      "The script tells me what to write.",
-     "I take part of it down to the port."
+     "I take part of it down to the port in my car."
     ],
     "questions": [
      "What do I fill in?",
@@ -2191,7 +2191,7 @@
      "inform"
     ],
     "passage": [
-     "A tractor can transport a lot.",
+     "A tractor can transport more than my car.",
      "I wrote a report about it.",
      "It did inform the whole class."
     ],
@@ -2212,7 +2212,7 @@
      "test"
     ],
     "passage": [
-     "I must not miss the test.",
+     "I must not miss the test on how a jet flies.",
      "My coach is strict but fair.",
      "I trust him to get me through it."
     ],
@@ -2273,7 +2273,7 @@
     "passage": [
      "The audio and the video both worked.",
      "The audience sat down.",
-     "Then I began to conduct the band."
+     "Then I began to conduct, and the drum came in first."
     ],
     "questions": [
      "What both worked?",
@@ -2351,7 +2351,7 @@
      "lion"
     ],
     "passage": [
-     "The radio played a piano tune.",
+     "The radio played a piano tune over my drum.",
      "It was quiet at first.",
      "Then it roared like a lion!"
     ],
@@ -2412,7 +2412,7 @@
      "space"
     ],
     "passage": [
-     "I take my part in the band.",
+     "I take my part on the drum in the band.",
      "I face the front of the space.",
      "There is no place I would rather be."
     ],
@@ -2431,7 +2431,7 @@
      "delicious"
     ],
     "passage": [
-     "The musician and the magician shared a stage.",
+     "The musician set her drum beside the magician.",
      "It was a special night.",
      "After the show we had a delicious meal."
     ],
@@ -2493,7 +2493,7 @@
     ],
     "passage": [
      "I walk to school with my phone.",
-     "We drew a graph of the tide.",
+     "We drew a graph of the tide and the fish in it.",
      "My head had an ache by the end of it!"
     ],
     "questions": [
@@ -2502,7 +2502,7 @@
     ]
    },
    "multi": {
-    "subject": "fish",
+    "subject": "dolphin",
     "title": "The Dolphin and the Echo",
     "words": [
      "dolphin",
@@ -2582,7 +2582,7 @@
     ]
    },
    "multi": {
-    "subject": "pig",
+    "subject": "rhino",
     "title": "The Solemn Rhino",
     "words": [
      "autumn",
@@ -2612,7 +2612,7 @@
      "phone"
     ],
     "passage": [
-     "I drew a graph of the rocks.",
+     "I drew a graph of the rocks and one shell.",
      "Then I used a scope to look close.",
      "I kept a log and called it in on the phone."
     ],
@@ -2673,7 +2673,7 @@
     "passage": [
      "The chef has a routine with his machine.",
      "A brochure on the wall explains it.",
-     "The lid opens like a parachute!"
+     "The lid of the pot opens like a parachute!"
     ],
     "questions": [
      "What does the chef have a routine with?",
@@ -2713,7 +2713,7 @@
     "passage": [
      "The oven sits above the shelf.",
      "I spent my money on a new one.",
-     "The other one was done for."
+     "The other one could not even warm a mug."
     ],
     "questions": [
      "Where does the oven sit?",
@@ -2753,7 +2753,7 @@
     "passage": [
      "I had homework and did not worry.",
      "A worker came to fix the roof.",
-     "The noise made it worse!"
+     "The noise and a loud bird made it worse!"
     ],
     "questions": [
      "What did I have?",
@@ -2774,7 +2774,7 @@
     "passage": [
      "I sent a pack in a box.",
      "I put a bag of books in with it.",
-     "Then I had to sign my name."
+     "Then I had to sign my name and load the bus."
     ],
     "questions": [
      "What did I send?",
@@ -2833,7 +2833,7 @@
     "passage": [
      "My daughter brought the net.",
      "She was a bit naughty about the bait.",
-     "We ought to go back out again!"
+     "We ought to go back out for more fish!"
     ],
     "questions": [
      "Who brought the net?",

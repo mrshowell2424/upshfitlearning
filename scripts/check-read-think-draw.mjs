@@ -13,7 +13,8 @@
  *      Level 1, not frozen on the day short a was introduced.
  *   2. The practice words appear in the passage. A word strip the story
  *      never uses is decoration.
- *   3. The drawing exists, has six steps, and its subject is decodable too.
+ *   3. The drawing exists, has six steps, its subject is decodable, and the
+ *      passage actually names it.
  *   4. No two sheets share a title or an opening line.
  *
  *   bun run scripts/check-read-think-draw.mjs
@@ -84,6 +85,13 @@ for (const [id, both] of Object.entries(C.lessons)) {
         if (panels(d.subject).length !== 6) bad(id, kind, `"${d.subject}" is not six steps`);
       } catch (e) { bad(id, kind, `"${d.subject}" will not draw: ${e.message}`); }
       if (!legalAt(d.subject, reach, id)) bad(id, kind, `subject "${d.subject}" is not decodable here`);
+      // The passage has to name the thing the child is asked to draw. A sheet
+      // that reads about a turtle and then says "draw the pot" is two
+      // activities stapled together, and the drawing stops being the
+      // comprehension check it is there to be. Substring, so a story about
+      // puppies may ask for a pup and a cupcake may ask for a cake.
+      const said = [d.title, ...(d.passage || [])].join(" ").toLowerCase();
+      if (!said.includes(d.subject)) bad(id, kind, `draws "${d.subject}", which the passage never names`);
     }
 
     // 4. no two sheets are the same sheet
