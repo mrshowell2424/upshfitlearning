@@ -102,6 +102,19 @@ for (const [id, both] of Object.entries(C.lessons)) {
       if (!(d.passage || []).some(names))
         bad(id, kind, `draws "${d.subject}", which the passage never names`);
     }
+    // A comprehension question has to need the passage to answer it. These two
+    // shapes do not, and both got in by accident: when the rule above started
+    // demanding the drawn thing by name, a yes/no question was the easy way to
+    // get any noun into a question, and 33 of 57 rewrites came out that way --
+    // "Did we inspect the jet?" against a passage opening "We had to inspect
+    // the jet". The answer is yes without reading a word. An either/or carries
+    // the answer in the question itself.
+    for (const [n, q] of (d.questions || []).entries()) {
+      if (/^(did|do|does|is|are|was|were|can|could|will|would|ought|have|has|should)\b/i.test(q))
+        bad(id, kind, `Q${n + 1} is answerable without reading: "${q}"`);
+      if (/,\s*(?:the|a|an)?\s*\w+\s+or\s+/i.test(q))
+        bad(id, kind, `Q${n + 1} carries its own answer: "${q}"`);
+    }
 
     // 4. no two sheets are the same sheet
     const t = d.title.toLowerCase(), o = (d.passage || [])[0]?.toLowerCase();
