@@ -1,5 +1,6 @@
 import { Anthropic } from "@anthropic-ai/sdk";
 import { entitlementFromRequest } from "@/lib/auth/entitlement";
+import type { lesson_blueprints, standard_unpacks } from "@/lib/db/schema";
 
 const client = new Anthropic();
 
@@ -69,37 +70,41 @@ export async function POST(request: Request) {
   }
 }
 
+type UnpackRow = typeof standard_unpacks.$inferSelect;
+type BlueprintRow = typeof lesson_blueprints.$inferSelect;
+
 /**
  * What the prompt builder reads off the request body.
  *
- * Deliberately the shape that ARRIVES, not the shape of the table. These come
- * from `await request.json()`, so they are whatever the client posted, and the
- * client forwards rows it was handed.
+ * camelCase on purpose, and it is not a mismatch with the snake_case columns.
+ * match/[code]/page.tsx renames every one of these on the way out of the
+ * database -- route_name to routeName, mastery_statement to masteryStatement,
+ * a step's `name` to `title` -- and client.tsx posts that object here
+ * untouched. Each field below is typed from the column it came from, so a
+ * column whose type changes surfaces here rather than in a silent fallback.
  *
- * NOTE, unresolved on purpose: the reads below are camelCase -- masteryStatement,
- * routeName, routeLine, efSupports, successCriteria, and `title` on a step --
- * while standard_unpacks and lesson_blueprints spell those mastery_statement,
- * route_name, route_line, success_criteria, and call the step field `name`.
- * Every one of those lookups is undefined today and falls back silently, so
- * the prompt is built without them. Writing the correct names here would
- * change what the generator sends to the model, which is more than a type
- * fix; the generator is off behind GENERATOR_ENABLED while that is decided.
+ * Every field is optional because this is a request body: the route cannot
+ * assume the client sent a complete object, and each read has a fallback.
  */
 type UnpackInput = {
-  verbs?: Array<string | { word?: string }>;
-  concepts?: string[];
-  vocabulary?: Array<string | { term?: string; word?: string }>;
-  ladder?: Array<string | { name?: string }>;
-  masteryStatement?: string;
+  // Both allow a bare string as well as the row's object, because this is a
+  // body off the wire and the reads below guard for it. The object half is
+  // taken from the column so it cannot drift from it.
+  verbs?: Array<string | NonNullable<UnpackRow["verbs"]>[number]>;
+  concepts?: NonNullable<UnpackRow["concepts"]>;
+  vocabulary?: NonNullable<UnpackRow["vocabulary"]>;  // already string | {term,…}
+  ladder?: Array<string | NonNullable<UnpackRow["ladder"]>[number]>;
+  masteryStatement?: UnpackRow["mastery_statement"];
 };
 
 type BlueprintInput = {
-  title?: string;
-  routeName?: string;
-  routeLine?: string;
+  title?: BlueprintRow["title"];
+  routeName?: BlueprintRow["route_name"];
+  routeLine?: BlueprintRow["route_line"];
+  /** Renamed from the row's `name` by page.tsx, along with science_tag. */
   steps?: Array<{ title?: string }>;
-  efSupports?: string[];
-  successCriteria?: string[];
+  efSupports?: NonNullable<BlueprintRow["ef_supports"]>;
+  successCriteria?: NonNullable<BlueprintRow["success_criteria"]>;
 };
 
 function buildPrompt(
@@ -126,7 +131,9 @@ function buildPrompt(
     .join(", ");
   const concepts = (unpack?.concepts ?? []).join(", ");
   const vocabulary = (unpack?.vocabulary ?? [])
-    .map((v) => (typeof v === "string" ? v : v.term ?? v.word))
+    // The row holds either a bare string (older rows) or {term, definition};
+    // there is no `word` on a vocabulary entry, so nothing falls back to one.
+    .map((v) => (typeof v === "string" ? v : v.term))
     .filter(Boolean)
     .join(", ");
   const mastery = unpack?.masteryStatement || "Master the standard";
