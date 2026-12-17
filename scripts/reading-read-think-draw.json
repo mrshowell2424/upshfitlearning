@@ -97,8 +97,8 @@
      "No! So he sat on the bed and let me go."
     ],
     "questions": [
-     "Who had to go?",
-     "Who sat on the bed?"
+     "What did he do on the bed?",
+     "What did I say?"
     ]
    },
    "multi": {
@@ -117,7 +117,7 @@
     ],
     "questions": [
      "Who did open the box?",
-     "Who got into bed?"
+     "What did I put over the bed?"
     ]
    }
   },
