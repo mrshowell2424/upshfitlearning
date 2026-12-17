@@ -53,7 +53,22 @@ function sheet(id, kind, d, level) {
   // that could outrun the line on its own, and a break inside it beats a spill
   // off the edge of a page that gets printed.
   const nb = (t) => `<span style="white-space:nowrap">${t}</span>`;
-  const label = `${nb(`LEVEL ${level}`)} &middot; ${esc(NAME[id] || id).toUpperCase()} &middot; ${nb(sizeWord)}`;
+  // A lesson name that only restates a syllable COUNT is dropped from the
+  // kicker, because the kicker's own last segment states the count for this
+  // sheet. Left in, the two either repeated each other or flatly disagreed:
+  // og1-02 printed "OPEN SYLLABLE (ONE SYLLABLE) - TWO SYLLABLES OR MORE", and
+  // r-multi printed "R-CONTROLLED IN TWO-SYLLABLE WORDS - ONE SYLLABLE".
+  //
+  // Narrow on purpose. Plenty of lessons are NAMED for a syllable pattern --
+  // "Two syllables VC/CV", "Open syllable V/CV", "Final stable syllables",
+  // "Closed syllable exceptions" -- and those say what is being taught, not how
+  // long the words are. Only a parenthetical count, or a trailing "in
+  // N-syllable words", goes. The SK table itself is untouched: the lesson
+  // builder and every checker still see the full name.
+  const lessonName = (NAME[id] || id)
+    .replace(/\s*\((?:one|single|two|multi)[- ]?syllabl\w*\)/i, "")
+    .replace(/\s+in\s+(?:one|single|two|multi)[- ]?syllabl\w*\s+words\b/i, "");
+  const label = `${nb(`LEVEL ${level}`)} &middot; ${esc(lessonName).toUpperCase()} &middot; ${nb(sizeWord)}`;
   const words = d.words.map((w) => `
         <div style="border:3px solid ${RULE};border-radius:14px;padding:9px 0;text-align:center;font-size:30px;font-weight:600;flex:1">${esc(w)}</div>`).join("");
   const lines = d.passage.map((p) => `<div style="margin-bottom:10px">${esc(p)}</div>`).join("");
