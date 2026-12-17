@@ -46,7 +46,14 @@ const steps = (subject) => panels(subject).map((svg, i) => `
 function sheet(id, kind, d, level) {
   const badge = kind === "multi" ? `${d.subject.length > 7 ? "" : ""}2+` : "1";
   const sizeWord = kind === "multi" ? "TWO SYLLABLES OR MORE" : "ONE SYLLABLE";
-  const label = `LEVEL ${level} &middot; ${esc(NAME[id] || id).toUpperCase()} &middot; ${sizeWord}`;
+  // The kicker wraps rather than truncating, and the two short segments are
+  // held together so it breaks at a separator instead of mid-phrase. Left to
+  // itself the longest label broke as "... OR, ER, IR, UR \u00B7 TWO / SYLLABLES
+  // OR MORE". The lesson name is deliberately NOT held: it is the one segment
+  // that could outrun the line on its own, and a break inside it beats a spill
+  // off the edge of a page that gets printed.
+  const nb = (t) => `<span style="white-space:nowrap">${t}</span>`;
+  const label = `${nb(`LEVEL ${level}`)} &middot; ${esc(NAME[id] || id).toUpperCase()} &middot; ${nb(sizeWord)}`;
   const words = d.words.map((w) => `
         <div style="border:3px solid ${RULE};border-radius:14px;padding:9px 0;text-align:center;font-size:30px;font-weight:600;flex:1">${esc(w)}</div>`).join("");
   const lines = d.passage.map((p) => `<div style="margin-bottom:10px">${esc(p)}</div>`).join("");
@@ -62,7 +69,7 @@ function sheet(id, kind, d, level) {
   <div style="display:flex;align-items:center;gap:20px;border-bottom:5px solid ${RULE};padding-bottom:16px">
     <div style="min-width:104px;height:80px;padding:0 14px;border-radius:20px;background:${NAVY};color:${CREAM};font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${badge}</div>
     <div style="flex:1;min-width:0">
-      <div style="font-size:19px;font-weight:700;letter-spacing:0.15em;color:${GOLD};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${label}</div>
+      <div style="font-size:19px;font-weight:700;letter-spacing:0.15em;color:${GOLD};line-height:1.3">${label}</div>
       <div style="font-size:36px;font-weight:700;line-height:1.14;margin-top:3px">Read, Think &amp; Draw: ${esc(d.title)}</div>
     </div>
   </div>
