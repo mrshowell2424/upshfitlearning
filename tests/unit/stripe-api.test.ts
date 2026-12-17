@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
+import type { TestStripeEvent } from "./fixtures/stripe-fixtures";
 
 // Mock Stripe API responses and request handling
 interface MockRequest {
@@ -105,7 +106,7 @@ describe("Stripe API Routes", () => {
   });
 
   describe("POST /api/stripe/webhooks", () => {
-    let mockEvent: any;
+    let mockEvent: TestStripeEvent;
     let mockRequest: Partial<MockRequest>;
 
     beforeEach(() => {
@@ -163,7 +164,7 @@ describe("Stripe API Routes", () => {
       mockEvent.type = "checkout.session.completed";
 
       const subscription = {
-        userId: mockEvent.data.object.metadata.userId,
+        userId: mockEvent.data.object.metadata?.userId,
         stripeSubscriptionId: mockEvent.data.object.subscription,
         stripeCustomerId: mockEvent.data.object.customer,
         tier: "pro",

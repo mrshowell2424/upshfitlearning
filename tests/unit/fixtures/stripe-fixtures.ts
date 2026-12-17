@@ -1,5 +1,29 @@
 // Mock Stripe fixtures for testing
 
+/**
+ * The slice of a Stripe event these tests build and read.
+ *
+ * Not Stripe's own Event type: the fixtures assemble objects by hand and
+ * reassign `data.object` between cases, so the index signature is what lets a
+ * test add a field this type never listed without reaching for `any` again.
+ */
+export type TestStripeEvent = {
+  id?: string;
+  type: string;
+  data: {
+    object: {
+      id?: string;
+      customer?: string;
+      subscription?: string;
+      status?: string;
+      payment_status?: string;
+      metadata?: Record<string, string>;
+      [key: string]: unknown;
+    };
+  };
+  [key: string]: unknown;
+};
+
 export const stripeFixtures = {
   // Checkout Sessions
   checkoutSession: {
@@ -372,7 +396,7 @@ export const stripeHelpers = {
   },
 
   // Mock Stripe event processing
-  processEvent(event: any) {
+  processEvent(event: TestStripeEvent) {
     switch (event.type) {
       case "checkout.session.completed":
         return {
@@ -421,7 +445,7 @@ export const stripeHelpers = {
   },
 
   // Create test event with custom properties
-  createEvent(type: string, data: any) {
+  createEvent(type: string, data: TestStripeEvent["data"]) {
     return {
       id: `evt_test_${Date.now()}`,
       object: "event",

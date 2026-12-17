@@ -40,7 +40,7 @@ export interface EventPayload {
   category: EventCategory;
   userId?: string;
   sessionId: string;
-  data?: Record<string, any>;
+  data?: Record<string, unknown>;
   properties?: {
     userAgent?: string;
     referer?: string;
@@ -53,11 +53,11 @@ export async function trackEvent(payload: EventPayload) {
   console.log('Event tracked:', payload);
 }
 
-export async function getEvents(startDate: Date, endDate: Date, filters?: any) {
+export async function getEvents(startDate: Date, endDate: Date, filters?: Record<string, unknown>) {
   return [];
 }
 
-export async function analyzeCohort(cohortDefinition: any) {
+export async function analyzeCohort(cohortDefinition: Record<string, unknown>) {
   return {
     cohortName: '',
     userCount: 0,

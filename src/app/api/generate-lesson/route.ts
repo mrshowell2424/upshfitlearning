@@ -69,12 +69,45 @@ export async function POST(request: Request) {
   }
 }
 
+/**
+ * What the prompt builder reads off the request body.
+ *
+ * Deliberately the shape that ARRIVES, not the shape of the table. These come
+ * from `await request.json()`, so they are whatever the client posted, and the
+ * client forwards rows it was handed.
+ *
+ * NOTE, unresolved on purpose: the reads below are camelCase -- masteryStatement,
+ * routeName, routeLine, efSupports, successCriteria, and `title` on a step --
+ * while standard_unpacks and lesson_blueprints spell those mastery_statement,
+ * route_name, route_line, success_criteria, and call the step field `name`.
+ * Every one of those lookups is undefined today and falls back silently, so
+ * the prompt is built without them. Writing the correct names here would
+ * change what the generator sends to the model, which is more than a type
+ * fix; the generator is off behind GENERATOR_ENABLED while that is decided.
+ */
+type UnpackInput = {
+  verbs?: Array<string | { word?: string }>;
+  concepts?: string[];
+  vocabulary?: Array<string | { term?: string; word?: string }>;
+  ladder?: Array<string | { name?: string }>;
+  masteryStatement?: string;
+};
+
+type BlueprintInput = {
+  title?: string;
+  routeName?: string;
+  routeLine?: string;
+  steps?: Array<{ title?: string }>;
+  efSupports?: string[];
+  successCriteria?: string[];
+};
+
 function buildPrompt(
   standard_code: string,
   format: string,
   student_needs: string[],
-  blueprint: any,
-  unpack: any
+  blueprint: BlueprintInput | null | undefined,
+  unpack: UnpackInput | null | undefined
 ): string {
   const efSupports = student_needs.includes("ef") ? "Include executive function supports (checklists, time management, step-by-step instructions)." : "";
   const visualSupports = student_needs.includes("visual") ? "Include visual supports (diagrams, color coding, graphic organizers)." : "";
@@ -87,19 +120,25 @@ function buildPrompt(
 
   // Flatten the authored blueprint/unpack into prompt-ready lines once, so each
   // format below reads the same facts.
-  const verbs = (unpack?.verbs ?? []).map((v: any) => v.word ?? v).join(", ");
+  const verbs = (unpack?.verbs ?? [])
+    .map((v) => (typeof v === "string" ? v : v.word))
+    .filter(Boolean)
+    .join(", ");
   const concepts = (unpack?.concepts ?? []).join(", ");
   const vocabulary = (unpack?.vocabulary ?? [])
-    .map((v: any) => (typeof v === "string" ? v : v.term ?? v.word))
+    .map((v) => (typeof v === "string" ? v : v.term ?? v.word))
     .filter(Boolean)
     .join(", ");
   const mastery = unpack?.masteryStatement || "Master the standard";
-  const ladder = (unpack?.ladder ?? []).map((r: any) => r.name ?? r).join(" → ");
+  const ladder = (unpack?.ladder ?? [])
+    .map((r) => (typeof r === "string" ? r : r.name))
+    .filter(Boolean)
+    .join(" → ");
 
   const lessonTitle = blueprint?.title ?? "Lesson";
   const route = [blueprint?.routeName, blueprint?.routeLine].filter(Boolean).join(" — ");
   const stepList = (blueprint?.steps ?? [])
-    .map((s: any) => s.title)
+    .map((s) => s.title)
     .filter(Boolean)
     .join(" → ");
   const efSupportList = (blueprint?.efSupports ?? []).join(", ");
@@ -254,7 +293,12 @@ Create a 2-3 criteria rubric that clearly distinguishes proficiency levels and i
   return "";
 }
 
-function parseGeneratedContent(format: string, text: string): any {
+/**
+ * The model's reply, as an object. Either the JSON it was asked for, or the
+ * raw text under `raw` when it did not return any. The caller only passes
+ * this straight into a JSON response, so there is nothing to narrow.
+ */
+function parseGeneratedContent(format: string, text: string): Record<string, unknown> {
   try {
     // Try to extract JSON from the response
     const jsonMatch = text.match(/\{[\s\S]*\}/);

@@ -179,7 +179,7 @@ async function seedResources() {
       try {
         await db.insert(resources).values(batch);
       } catch (e) {
-        console.error(`Batch ${i}-${i + batchSize} failed:`, (e as any).message?.substring(0, 200));
+        console.error(`Batch ${i}-${i + batchSize} failed:`, (e instanceof Error ? e.message : String(e)).substring(0, 200));
         throw e;
       }
       const progress = Math.min(i + batchSize, toInsert.length);
@@ -191,9 +191,10 @@ async function seedResources() {
   console.log(`✅ Resources: ${count} rows`);
 
   // Quick validation: show 5 newest
-  const newest = (await db.select().from(resources).orderBy().limit(5)) as any[];
+  // Drizzle already types these rows from the schema; the cast was hiding that.
+  const newest = await db.select().from(resources).orderBy().limit(5);
   console.log("📌 Sample (5 newest):");
-  newest.forEach((r: any) => {
+  newest.forEach((r) => {
     console.log(
       `  - "${r.title}" (${r.skill}, ${r.grade_band}) [inferred: skill=${r.skill_is_inferred}, grade=${r.grade_band_is_inferred}]`
     );
@@ -213,7 +214,9 @@ async function seedArticles() {
     skipEmptyLines: true,
   });
 
-  const rows = results.data as any[];
+  // Papa.parse with header:true and dynamicTyping:false gives string cells
+  // keyed by the header row, and a missing column is simply absent.
+  const rows = results.data as Record<string, string | undefined>[];
   const toInsert: typeof articles.$inferInsert[] = [];
 
   console.log(`📝 Processing ${rows.length} articles...`);

@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Fallbacks for the two public Supabase values.
@@ -41,7 +41,10 @@ const supabaseAnonKey =
 export const supabase =
   supabaseUrl && supabaseAnonKey
     ? createClient(supabaseUrl, supabaseAnonKey, { auth: { flowType: "pkce" } })
-    : ({} as any);
+    // A stub when the env vars are absent, so importing this module cannot
+    // throw at build time. Typed as the client it stands in for: every caller
+    // below already guards with `supabase?.auth?.x` before using it.
+    : ({} as unknown as SupabaseClient);
 
 export async function getCurrentUser() {
   const {

@@ -112,7 +112,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     loadAuth()
 
     // Listen for auth changes
-    let subscription: any = null
+    let subscription: { unsubscribe: () => void } | null = null
     try {
       if (supabase?.auth?.onAuthStateChange) {
         const {

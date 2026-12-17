@@ -8,19 +8,26 @@ import { DOK_DESCRIPTIONS, type DokLevel } from '@/lib/utils/unpack'
  * blueprint that's the lesson; on the other tabs it's the standard itself, since
  * those views are about the standard rather than one lesson built from it.
  */
-export function LessonBanner({ blueprint, standard, unpack }: { blueprint?: any; standard?: any; unpack?: any }) {
+/** Only the fields this banner reads; the tabs below it take the full rows. */
+type BannerProps = {
+  blueprint?: { title?: string | null; badge?: string | null } | null
+  standard?: { code?: string | null; name?: string | null; gradeLabel?: string | null } | null
+  unpack?: { dok?: DokLevel | null } | null
+}
+
+export function LessonBanner({ blueprint, standard, unpack }: BannerProps) {
   const { activeTab } = useMatchTab()
-  const dok = unpack?.dok as DokLevel | undefined
+  const dok = unpack?.dok ?? undefined
 
   const standardLine = [standard?.code, standard?.name].filter(Boolean).join(' — ')
 
   const views: Record<string, { heading?: string; sub?: string; badge?: string }> = {
     blueprint: {
-      heading: blueprint?.title,
+      heading: blueprint?.title ?? undefined,
       sub: [standard?.gradeLabel && `${standard.gradeLabel} lesson`, 'Science of Learning First']
         .filter(Boolean)
         .join(' · '),
-      badge: blueprint?.badge,
+      badge: blueprint?.badge ?? undefined,
     },
     unpack: { heading: standardLine, sub: 'Deconstructed' },
     resources: { heading: 'Resources to remix', sub: standardLine },

@@ -10,7 +10,7 @@ interface CostEntry {
   amount: number;
   quantity?: number;
   unit?: string;
-  tags?: Record<string, any>;
+  tags?: Record<string, unknown>;
 }
 
 interface ServiceCost {

@@ -69,7 +69,7 @@ export async function seedStandardsBatch({
         });
       console.log(`  ✓ ${standard.code}`);
     } catch (e) {
-      console.log(`  ✗ ${standard.code}: ${(e as any).message?.substring(0, 120)}`);
+      console.log(`  ✗ ${standard.code}: ${(e instanceof Error ? e.message : String(e)).substring(0, 120)}`);
     }
   }
 
@@ -80,7 +80,7 @@ export async function seedStandardsBatch({
       await db.insert(standard_unpacks).values(unpack);
       console.log(`  ✓ ${unpack.standard_code}`);
     } catch (e) {
-      console.log(`  ✗ ${unpack.standard_code}: ${(e as any).message?.substring(0, 120)}`);
+      console.log(`  ✗ ${unpack.standard_code}: ${(e instanceof Error ? e.message : String(e)).substring(0, 120)}`);
     }
   }
 
@@ -91,7 +91,7 @@ export async function seedStandardsBatch({
       await db.insert(lesson_blueprints).values(blueprint);
       console.log(`  ✓ ${blueprint.standard_code}`);
     } catch (e) {
-      console.log(`  ✗ ${blueprint.standard_code}: ${(e as any).message?.substring(0, 120)}`);
+      console.log(`  ✗ ${blueprint.standard_code}: ${(e instanceof Error ? e.message : String(e)).substring(0, 120)}`);
     }
   }
 

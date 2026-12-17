@@ -107,6 +107,22 @@ type OpenTab = (tab: MatchTab) => void;
  *
  * Flip this to true once /api/generate-lesson is keyed and gated.
  */
+/**
+ * What /api/generate-lesson sends back. The route hands through whatever JSON
+ * the model produced, so every field is optional: this describes what the
+ * preview below reads, not a contract the model is held to.
+ */
+type GeneratedLesson = {
+  content?: {
+    title?: string
+    instructions?: string
+    description?: string
+    slides?: Array<{ number?: number; title?: string; bullets?: string[] }>
+    sections?: Array<{ heading?: string; content?: string; bullets?: string[] }>
+    criteria?: Array<{ skill?: string; proficiency_levels?: unknown[] }>
+  }
+}
+
 const GENERATOR_ENABLED = false;
 
 // The lesson blueprint is the free taste; the others are All-Access.
@@ -1298,7 +1314,7 @@ function GenerateTab({
   const [selectedFormat, setSelectedFormat] = useState("presentation");
   const [studentNeeds, setStudentNeeds] = useState<string[]>([]);
   const [generating, setGenerating] = useState(false);
-  const [generated, setGenerated] = useState<any>(null);
+  const [generated, setGenerated] = useState<GeneratedLesson | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showUpgrade, setShowUpgrade] = useState(false);
   const { isPremium } = useAuth();
@@ -1440,7 +1456,7 @@ function GenerateTab({
 
             {selectedFormat === "presentation" && generated.content?.slides && (
               <div className="space-y-4">
-                {generated.content.slides.slice(0, 3).map((slide: any) => (
+                {generated.content.slides.slice(0, 3).map((slide) => (
                   <div key={slide.number} className="border-l-4 border-coral pl-4 py-2">
                     <p className="font-semibold">{slide.title}</p>
                     {slide.bullets && (
@@ -1460,7 +1476,7 @@ function GenerateTab({
 
             {selectedFormat === "document" && generated.content?.sections && (
               <div className="space-y-3">
-                {generated.content.sections.slice(0, 3).map((section: any) => (
+                {generated.content.sections.slice(0, 3).map((section) => (
                   <div key={section.heading}>
                     <p className="font-semibold text-sm">{section.heading}</p>
                     <p className="text-xs text-text-muted mt-1">
@@ -1477,7 +1493,7 @@ function GenerateTab({
             {selectedFormat === "worksheet" && (
               <div>
                 <p className="text-sm mb-3">{generated.content?.instructions}</p>
-                {generated.content?.sections?.slice(0, 2).map((section: any) => (
+                {generated.content?.sections?.slice(0, 2).map((section) => (
                   <div key={section.heading} className="mb-3">
                     <p className="font-semibold text-sm">{section.heading}</p>
                     <p className="text-xs text-text-muted mt-1">{section.content?.substring(0, 80)}</p>
@@ -1490,7 +1506,7 @@ function GenerateTab({
             {selectedFormat === "assessment" && (
               <div className="space-y-3">
                 <p className="text-sm mb-3">{generated.content?.description}</p>
-                {generated.content?.criteria?.slice(0, 2).map((criterion: any) => (
+                {generated.content?.criteria?.slice(0, 2).map((criterion) => (
                   <div key={criterion.skill}>
                     <p className="font-semibold text-sm">{criterion.skill}</p>
                     <p className="text-xs text-text-muted">
