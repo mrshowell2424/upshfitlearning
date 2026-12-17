@@ -85,13 +85,22 @@ for (const [id, both] of Object.entries(C.lessons)) {
         if (panels(d.subject).length !== 6) bad(id, kind, `"${d.subject}" is not six steps`);
       } catch (e) { bad(id, kind, `"${d.subject}" will not draw: ${e.message}`); }
       if (!legalAt(d.subject, reach, id)) bad(id, kind, `subject "${d.subject}" is not decodable here`);
-      // The passage has to name the thing the child is asked to draw. A sheet
-      // that reads about a turtle and then says "draw the pot" is two
-      // activities stapled together, and the drawing stops being the
-      // comprehension check it is there to be. Substring, so a story about
-      // puppies may ask for a pup and a cupcake may ask for a cake.
-      const said = [d.title, ...(d.passage || [])].join(" ").toLowerCase();
-      if (!said.includes(d.subject)) bad(id, kind, `draws "${d.subject}", which the passage never names`);
+      // The thing the child draws has to be what the sheet is ABOUT, not a
+      // noun that happens to appear in it. Naming it somewhere in the passage
+      // is too low a bar: "A man set a can and a pot on the grass" passed it
+      // while both questions asked about the can, so a child could answer the
+      // whole sheet correctly without once noticing the pot they are then told
+      // to draw. Requiring it in the title or in a question is what makes the
+      // drawing a comprehension check instead of a second, unrelated task.
+      //
+      // Whole word, with a plural allowed, NOT a substring. "carpet" contains
+      // "car" and "thirty" contains "hat"; under a substring test a sheet about
+      // a carpet counted as a sheet about a car, which is how one got through.
+      const names = (t) => new RegExp(`\\b${d.subject}(s|es)?\\b`, "i").test(t || "");
+      if (!names(d.title) && !(d.questions || []).some(names))
+        bad(id, kind, `draws "${d.subject}", which neither the title nor a question names`);
+      if (!(d.passage || []).some(names))
+        bad(id, kind, `draws "${d.subject}", which the passage never names`);
     }
 
     // 4. no two sheets are the same sheet

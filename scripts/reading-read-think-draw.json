@@ -98,7 +98,7 @@
     ],
     "questions": [
      "Who had to go?",
-     "Where did he sit?"
+     "Who sat on the bed?"
     ]
    },
    "multi": {
@@ -117,7 +117,7 @@
     ],
     "questions": [
      "Who did open the box?",
-     "Where was the box?"
+     "Who got into bed?"
     ]
    }
   },
@@ -156,7 +156,7 @@
      "At the top we did unpack the bags and sat."
     ],
     "questions": [
-     "What path did we run?",
+     "Where did the van go?",
      "Who got upset?"
     ]
    }
@@ -237,7 +237,7 @@
     ],
     "questions": [
      "Where is the something?",
-     "What would I rather it was?"
+     "Is it a fish or a cat?"
     ]
    }
   },
@@ -277,7 +277,7 @@
     ],
     "questions": [
      "What did I mix up?",
-     "Where does a prefix sit?"
+     "What did the fox run off with?"
     ]
    }
   },
@@ -353,11 +353,11 @@
     "passage": [
      "I put a cupcake inside my pack.",
      "In the sunshine I ate it up.",
-     "Next time I will take a pancake as well."
+     "Next time I will bake a pancake and a cake."
     ],
     "questions": [
      "What did I put inside my pack?",
-     "What will I take next time?"
+     "Will I bake a cake next time?"
     ]
    }
   },
@@ -517,7 +517,7 @@
     ],
     "questions": [
      "Where did the rabbit hide?",
-     "What did the rabbit eat?"
+     "What did my cat eat?"
     ]
    }
   },
@@ -553,11 +553,11 @@
     "passage": [
      "I made a mistake with my pancake.",
      "I put a cupcake inside it!",
-     "Mom ate the pancake and said it was the best mistake yet."
+     "Mom ate the cake and said it was the best mistake yet."
     ],
     "questions": [
      "What was my mistake?",
-     "Who ate the pancake?"
+     "Who ate the cake?"
     ]
    }
   },
@@ -596,7 +596,7 @@
      "A nonstop job is a big job!"
     ],
     "questions": [
-     "What did I unlock?",
+     "Did I unlock the lid?",
      "How did I unpack it?"
     ]
    }
@@ -672,12 +672,12 @@
     ],
     "passage": [
      "My baby sister is happy with her candy.",
-     "Our puppy wants it too.",
+     "Our pup wants it too.",
      "A happy baby and a happy puppy make a lot of fun!"
     ],
     "questions": [
      "Who is happy with the candy?",
-     "Who wants the candy too?"
+     "Does the pup want the candy too?"
     ]
    }
   },
@@ -757,7 +757,7 @@
     ],
     "questions": [
      "Where do I go in the morning?",
-     "Where is the corn?"
+     "Is the corn by the barn?"
     ]
    }
   },
@@ -837,7 +837,7 @@
     ],
     "questions": [
      "When do we harvest?",
-     "Where does the corn sit?"
+     "Is the corn in the barn?"
     ]
    }
   },
@@ -871,12 +871,12 @@
      "thirty"
     ],
     "passage": [
-     "We drove to the market on Thursday.",
+     "We drove the car to the market on Thursday.",
      "I got a carpet and a turkey.",
      "It cost thirty dollars in all!"
     ],
     "questions": [
-     "Where did we drive?",
+     "Where did the car go?",
      "What did I get?"
     ]
    }
@@ -957,7 +957,7 @@
     ],
     "questions": [
      "Where was I reading?",
-     "What fell on my book?"
+     "Did three sheep come by?"
     ]
    }
   },
@@ -1117,7 +1117,7 @@
     ],
     "questions": [
      "Where did I read?",
-     "What flew around my head?"
+     "Did a moth go around my head?"
     ]
    }
   },
@@ -1156,7 +1156,7 @@
      "I am sorry the berry got squished!"
     ],
     "questions": [
-     "What do I carry?",
+     "Is the berry in my pot?",
      "Why am I sorry?"
     ]
    }
@@ -1178,7 +1178,7 @@
     ],
     "questions": [
      "Where did I have my lunch?",
-     "What slipped out of my hand?"
+     "Did a fish slip out of my hand?"
     ]
    },
    "multi": {
@@ -1298,7 +1298,7 @@
     ],
     "questions": [
      "What can I spell?",
-     "What do I ride after the game?"
+     "Do I ride the bus after the game?"
     ]
    },
    "multi": {
@@ -1317,7 +1317,7 @@
     ],
     "questions": [
      "Where did I make a mistake?",
-     "What did I misspell?"
+     "Did I take a bus?"
     ]
    }
   },
@@ -1378,7 +1378,7 @@
     ],
     "questions": [
      "What do I keep in a cage?",
-     "Who sits on the cage?"
+     "What bird sits on the cage?"
     ]
    },
    "multi": {
@@ -1397,7 +1397,7 @@
     ],
     "questions": [
      "What is in the center of the city?",
-     "What sound does it make?"
+     "Can I hear it over the bus?"
     ]
    }
   },
@@ -1418,7 +1418,7 @@
     ],
     "questions": [
      "Where do I wear a badge?",
-     "Who stands at the edge?"
+     "Did a large car come over?"
     ]
    },
    "multi": {
@@ -1477,7 +1477,7 @@
     ],
     "questions": [
      "What does my robot read?",
-     "Who sleeps through it?"
+     "Does my cat sleep through it?"
     ]
    }
   },
@@ -1517,7 +1517,7 @@
     ],
     "questions": [
      "When did the author sit outside?",
-     "What was the yard noisy with?"
+     "Where was the crab?"
     ]
    }
   },
@@ -1557,7 +1557,7 @@
     ],
     "questions": [
      "What rules do they obey?",
-     "Where do they wait?"
+     "When did the train come in?"
     ]
    }
   },
@@ -1578,7 +1578,7 @@
     ],
     "questions": [
      "Who sat in the best seat?",
-     "Where did he lose his key?"
+     "What did the sheep eat?"
     ]
    },
    "multi": {
@@ -1597,7 +1597,7 @@
     ],
     "questions": [
      "When was I reading?",
-     "What did I find?"
+     "Who was out with his sheep?"
     ]
    }
   },
@@ -1676,7 +1676,7 @@
      "I follow it with my eyes until it is gone."
     ],
     "questions": [
-     "What do I see below?",
+     "Where is the boat?",
      "What moves on the snow?"
     ]
    }
@@ -1737,7 +1737,7 @@
      "Is it true that it was good? It is!"
     ],
     "questions": [
-     "What did I make?",
+     "Did I make the stew in my pot?",
      "How many ate it?"
     ]
    },
@@ -1837,7 +1837,7 @@
     ],
     "questions": [
      "What was I hoping to do?",
-     "What did I do first?"
+     "When did I bake the cake?"
     ]
    }
   },
@@ -1873,11 +1873,11 @@
     "passage": [
      "The puppies made the babies happier.",
      "It was the funniest thing I saw all week.",
-     "Then babies and puppies all fell asleep."
+     "Then the babies and one pup fell asleep."
     ],
     "questions": [
      "Who made the babies happier?",
-     "What happened at the end?"
+     "Did one pup fall asleep?"
     ]
    }
   },
@@ -1917,7 +1917,7 @@
     ],
     "questions": [
      "Where did the robin sit?",
-     "What tree was out front?"
+     "What did the bird eat from?"
     ]
    }
   },
@@ -1964,7 +1964,7 @@
   "og3-09": {
    "one": {
     "subject": "pot",
-    "title": "The Can on the Grass",
+    "title": "The Pot on the Grass",
     "words": [
      "can",
      "bag",
@@ -1972,13 +1972,13 @@
      "grass"
     ],
     "passage": [
-     "A man set a can and a pot on the grass.",
-     "He put a bag down next to them.",
+     "A man set a pot on the grass.",
+     "He put a can and a bag next to it.",
      "Then he sat and drank from the can."
     ],
     "questions": [
      "What did the man set on the grass?",
-     "What did he put next to it?"
+     "What was next to the pot?"
     ]
    },
    "multi": {
@@ -1997,7 +1997,7 @@
     ],
     "questions": [
      "Who sat on my sofa?",
-     "What did he leave?"
+     "Who moved to my bed?"
     ]
    }
   },
@@ -2058,7 +2058,7 @@
     ],
     "questions": [
      "Where do I act?",
-     "What do I fix?"
+     "Do I ride the bus to the hall?"
     ]
    },
    "multi": {
@@ -2077,7 +2077,7 @@
     ],
     "questions": [
      "Where does the action start?",
-     "Who comes to watch?"
+     "What does the train set in motion?"
     ]
    }
   },
@@ -2156,7 +2156,7 @@
      "Then I did refill the pan and replay the clip."
     ],
     "questions": [
-     "What did I have to redo?",
+     "Did I have to redo the cake?",
      "What did I refill?"
     ]
    }
@@ -2178,7 +2178,7 @@
     ],
     "questions": [
      "What do I fill in?",
-     "Where do I take part of it?"
+     "Do I take it down in my car?"
     ]
    },
    "multi": {
@@ -2196,7 +2196,7 @@
      "It did inform the whole class."
     ],
     "questions": [
-     "What can a tractor do?",
+     "Can a tractor transport more than my car?",
      "What did I write?"
     ]
    }
@@ -2217,7 +2217,7 @@
      "I trust him to get me through it."
     ],
     "questions": [
-     "What must I not miss?",
+     "Is the test on how a jet flies?",
      "Who do I trust?"
     ]
    },
@@ -2236,7 +2236,7 @@
      "They do that job with great respect."
     ],
     "questions": [
-     "What did we inspect?",
+     "Did we inspect the jet?",
      "What was it for the crew?"
     ]
    }
@@ -2277,7 +2277,7 @@
     ],
     "questions": [
      "What both worked?",
-     "What did I begin to do?"
+     "When did the drum come in?"
     ]
    }
   },
@@ -2316,7 +2316,7 @@
      "Nature gave me the best wind all year."
     ],
     "questions": [
-     "What did I take a picture of?",
+     "Did I take a picture of my kite?",
      "What gave me the best wind?"
     ]
    }
@@ -2338,7 +2338,7 @@
     ],
     "questions": [
      "How was the hall at first?",
-     "What got loud?"
+     "Did the drum get loud?"
     ]
    },
    "multi": {
@@ -2356,7 +2356,7 @@
      "Then it roared like a lion!"
     ],
     "questions": [
-     "What did the radio play?",
+     "What did the radio play over my drum?",
      "How was it at first?"
     ]
    }
@@ -2417,7 +2417,7 @@
      "There is no place I would rather be."
     ],
     "questions": [
-     "What do I take in the band?",
+     "Do I take my part on the drum?",
      "Where do I face?"
     ]
    },
@@ -2436,7 +2436,7 @@
      "After the show we had a delicious meal."
     ],
     "questions": [
-     "Who shared a stage?",
+     "Where did the musician set her drum?",
      "What did we have after?"
     ]
    }
@@ -2498,7 +2498,7 @@
     ],
     "questions": [
      "What do I walk to school with?",
-     "What did we draw?"
+     "Did we draw the fish in the tide?"
     ]
    },
    "multi": {
@@ -2538,7 +2538,7 @@
     ],
     "questions": [
      "What is a myth?",
-     "Where do I type my notes?"
+     "Do I type my notes on the bus?"
     ]
    },
    "multi": {
@@ -2617,7 +2617,7 @@
      "I kept a log and called it in on the phone."
     ],
     "questions": [
-     "What did I draw?",
+     "Did I draw the rocks and one shell?",
      "What did I keep?"
     ]
    },
@@ -2658,7 +2658,7 @@
     ],
     "questions": [
      "Who made the soup?",
-     "Who helped him?"
+     "How big was the pot?"
     ]
    },
    "multi": {
@@ -2677,7 +2677,7 @@
     ],
     "questions": [
      "What does the chef have a routine with?",
-     "What explains it?"
+     "How does the lid of the pot open?"
     ]
    }
   },
@@ -2717,7 +2717,7 @@
     ],
     "questions": [
      "Where does the oven sit?",
-     "What did I spend my money on?"
+     "Could the other one warm a mug?"
     ]
    }
   },
@@ -2757,7 +2757,7 @@
     ],
     "questions": [
      "What did I have?",
-     "What made it worse?"
+     "What made it worse, the bird or the worker?"
     ]
    }
   },
@@ -2778,7 +2778,7 @@
     ],
     "questions": [
      "What did I send?",
-     "What did I have to do?"
+     "Did I load the bus?"
     ]
    },
    "multi": {
@@ -2797,7 +2797,7 @@
     ],
     "questions": [
      "Where did the package go?",
-     "What did the driver keep?"
+     "Was it a long distance by bus?"
     ]
    }
   },
@@ -2837,7 +2837,7 @@
     ],
     "questions": [
      "Who brought the net?",
-     "What ought we to do?"
+     "Ought we to go back out for more fish?"
     ]
    }
   }
