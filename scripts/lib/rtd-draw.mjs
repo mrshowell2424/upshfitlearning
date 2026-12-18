@@ -403,13 +403,24 @@ const ONEOFF = {
     [circle(36, 38, 8)],
     [dot(34, 35), line(28, 41, 16, 46), poly([[16, 46], [21, 43]]), poly([[16, 46], [21, 49]])],
   ],
+  // The last two steps were the weakest drawing in the set. Step 5 put two
+  // 6px closed triangles beside the tail: at 2.2 stroke with rounded joins
+  // they filled in and read as dark blobs, not bows. Step 6 drew a line out
+  // of each crossbar tip into empty space -- nothing a kite has, and a child
+  // following it would not know what mark to make. The bows are now proper
+  // bow ties straddling the tail, and the last step is the string.
   kite: () => [
-    [poly([[50, 14], [78, 46], [50, 80], [22, 46], [50, 14]])],
-    [line(50, 14, 50, 80)],
-    [line(22, 46, 78, 46)],
-    [path("M 50 80 q -9 5 -1 10 q 8 5 0 9")],
-    [shut([[43, 83], [49, 86], [43, 89]]), shut([[56, 92], [50, 95], [56, 98]])],
-    [line(22, 46, 8, 36), line(78, 46, 92, 36)],
+    [poly([[50, 8], [74, 36], [50, 64], [26, 36], [50, 8]])],
+    [line(50, 8, 50, 64)],
+    [line(26, 36, 74, 36)],
+    [path("M 50 64 q 12 8 0 16 q -12 8 0 16")],
+    [
+      shut([[49, 67], [56, 72], [49, 77]]),
+      shut([[63, 67], [56, 72], [63, 77]]),
+      shut([[37, 83], [44, 88], [37, 93]]),
+      shut([[51, 83], [44, 88], [51, 93]]),
+    ],
+    [path("M 50 64 q -20 14 -44 24")],
   ],
   cake: () => [
     [ellipse(50, 44, 28, 8)],
