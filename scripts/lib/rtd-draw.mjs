@@ -124,10 +124,16 @@ const quadruped = (o = {}) => {
           : [line(bx - brx, by - 6, bx - brx - 9, by - 13)]),
       ...(o.wool ? [path(`M ${bx - 18} ${by - bry} q 6 -7 12 0 q 6 -7 12 0 q 6 -7 11 1`)] : []),
       ...(o.beard ? [line(hx + 4, hy + hr - 1, hx + 4, hy + hr + 7)] : []),
-      // On the snout drawn in part 3, not beside the head: pinned to the head
-      // circle it floated clear of the face with a gap where the nose is.
+      // A curved cone standing on the muzzle drawn in part 3, not a triangle
+      // measured off the head circle. Pinned to the head it stood on the back
+      // of the skull with its point through the right ear, and a straight
+      // triangle out at the nose read as a fin. Curving the front edge and
+      // tapering the back is what makes it a horn; starting it inside the
+      // muzzle ellipse is what keeps it on the nose. The 3px offsets hold it
+      // clear of the ear at hx + 9, which is the only thing it can collide
+      // with up there.
       ...(o.noseHorn
-        ? [shut([[hx + hr - 10, hy + 1], [hx + hr - 1, hy - 14], [hx + hr + 3, hy + 3]])]
+        ? [path(`M ${hx + hr - 3} ${hy + 3} q 2 -13 9 -18 q 0 11 -3 20 Z`)]
         : []),
     ],
   ];
