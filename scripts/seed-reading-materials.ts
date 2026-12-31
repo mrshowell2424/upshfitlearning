@@ -7080,7 +7080,19 @@ function brandFor(hex: string, accent: string): string {
  * through the ramps could only move it off them.
  */
 function recolours(rel: string): boolean {
-  return !rel.startsWith("design-thinking/") && rel !== "pbl/choice-board.html";
+  return (
+    !rel.startsWith("design-thinking/") &&
+    rel !== "pbl/choice-board.html" &&
+    // The Social Edge is the one material a STUDENT reads, not a teacher, and
+    // its palette is the point: signal yellow, hot pink and teal on black, the
+    // visual language of a magazine rather than of this site's chrome. Run
+    // through the kit it comes out cream on black -- "EDGE" in the masthead
+    // stops being an accent and reads as off-white against white, the quiz
+    // banner and the issue badge lose every bit of their pop, and the nav's
+    // current-page pill goes pale-on-pale. The recolour is right for a
+    // workbook, which should look like Upshift; it is wrong for this.
+    !rel.startsWith("social-edge/")
+  );
 }
 
 /**

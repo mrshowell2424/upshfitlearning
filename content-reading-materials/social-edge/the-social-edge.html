@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Social Edge — Student Magazine</title>
+<meta name="claude:search" content="The Social Edge is an interactive student magazine about social skills, friendship, and communication. It features short magazine-style articles and BuzzFeed-style personality quizzes on topics like being a good friend, body language, reading emotions, handling conflict, and starting conversations. Designed for middle and high school students in a cool, engaging format similar to a teen magazine.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#111;--white:#fff;--accent:#111;
+  --yellow:#FFE135;--pink:#FF6B9D;--blue:#4ECDC4;--purple:#9B5DE5;--orange:#FF9F43;
+  --gray:#f4f4f4;--mid:#888;
+}
+body{font-family:'Poppins',sans-serif;background:#fff;color:var(--black);overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  nav,.detail-back,.quiz-selector,.quiz-btn{display:none!important}
+  #cover,#articles,#quiz-page{display:none!important}
+  #article-detail{display:block!important;min-height:unset}
+  .detail-hero{height:80px;font-size:3rem;background:#f4f4f4!important;color:#111!important;print-color-adjust:exact}
+  .detail-content{padding:20px 0;max-width:100%}
+  .detail-label{background:#111!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .detail-title{font-size:1.8rem}
+  .detail-deck{border-left:3px solid #111;color:#333}
+  .detail-body p,.tip-box li{color:#111}
+  .stat-callout{background:#111!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .stat-callout .stat-num{color:#FFE135!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tip-box{background:#f4f4f4!important;border-left:3px solid #111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11pt}
+}
+
+/* NAV */
+nav{background:var(--black);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:4px solid var(--yellow)}
+.nav-logo{font-size:1.3rem;font-weight:900;color:var(--yellow);letter-spacing:-1px}
+.nav-links{display:flex;gap:12px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links button{background:none;border:none;color:var(--white);font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;padding:6px 14px;border-radius:20px;transition:background .2s}
+.nav-links button:hover,.nav-links button.active{background:var(--yellow);color:var(--black)}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* COVER */
+#cover{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+.cover-top{padding:40px 32px 0;max-width:900px;margin:0 auto}
+.issue-tag{display:inline-block;background:var(--yellow);color:var(--black);font-size:.7rem;font-weight:800;letter-spacing:2px;padding:4px 12px;border-radius:3px;margin-bottom:16px}
+.cover-title{font-size:clamp(3rem,10vw,7rem);font-weight:900;line-height:1;letter-spacing:-3px}
+.cover-title span{color:var(--yellow)}
+.cover-sub{font-size:1.1rem;color:#aaa;margin-top:12px;font-weight:400;max-width:420px}
+.cover-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;padding:3px;margin-top:36px}
+.cover-card{padding:28px 20px;position:relative;cursor:pointer;transition:transform .2s}
+.cover-card:hover{transform:scale(1.02)}
+.cover-card-num{font-size:3rem;font-weight:900;line-height:1;opacity:.15;position:absolute;top:12px;right:16px}
+.cover-card h3{font-size:1rem;font-weight:800;line-height:1.2;margin-bottom:8px}
+.cover-card p{font-size:.75rem;opacity:.8;line-height:1.5}
+.c1{background:var(--yellow);color:var(--black)}
+.c2{background:var(--pink);color:var(--white)}
+.c3{background:var(--blue);color:var(--black)}
+.cover-quiz-banner{background:var(--yellow);color:var(--black);text-align:center;padding:20px 32px;margin-top:3px;cursor:pointer;font-weight:900;font-size:1.2rem;letter-spacing:-0.5px;transition:background .2s}
+.cover-quiz-banner:hover{background:#ffd900}
+.cover-quiz-banner span{text-decoration:underline;text-underline-offset:4px}
+
+/* ARTICLES PAGE */
+.articles-hero{background:var(--black);color:var(--white);padding:40px 32px;border-bottom:4px solid var(--black)}
+.articles-hero h2{font-size:clamp(2rem,6vw,3.5rem);font-weight:900;letter-spacing:-1px}
+.articles-hero p{color:#aaa;margin-top:8px;max-width:500px}
+.tips-strip{background:var(--black);padding:20px 32px;border-bottom:3px solid #222;overflow-x:auto}
+.tips-strip::-webkit-scrollbar{display:none}
+.tips-label{font-size:.65rem;font-weight:800;letter-spacing:2px;color:var(--yellow);margin-bottom:12px}
+.tips-row{display:flex;gap:14px;min-width:max-content}
+.tip-card{background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:14px 18px;width:196px;flex-shrink:0}
+.tip-card p{font-size:.75rem;line-height:1.6;color:#ccc}
+.articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;padding:0}
+.article-card{border:3px solid var(--black);margin:-1.5px;cursor:pointer;transition:transform .15s,z-index .15s;position:relative;overflow:hidden;background:#fff}
+.article-card:hover{transform:scale(1.02);z-index:5;box-shadow:6px 6px 0 var(--black)}
+.article-card-top{height:160px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.article-tag{position:absolute;top:12px;left:12px;font-size:.65rem;font-weight:800;letter-spacing:1.5px;padding:3px 10px;border-radius:2px;background:var(--black);color:var(--white)}
+.article-body{padding:20px}
+.article-body h3{font-size:1.1rem;font-weight:800;line-height:1.25;margin-bottom:8px}
+.article-body p{font-size:.8rem;color:#555;line-height:1.6}
+.article-read{display:inline-block;margin-top:12px;font-size:.75rem;font-weight:800;color:var(--black);text-decoration:underline;text-underline-offset:3px}
+
+/* ARTICLE DETAIL */
+#article-detail{background:#fff}
+.detail-back{background:var(--black);color:var(--yellow);border:none;font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem;padding:14px 24px;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%}
+.detail-hero{height:200px;display:flex;align-items:center;justify-content:center;font-size:6rem}
+.detail-content{max-width:680px;margin:0 auto;padding:40px 24px}
+.detail-label{font-size:.7rem;font-weight:800;letter-spacing:2px;padding:4px 12px;border-radius:2px;display:inline-block;margin-bottom:16px}
+.detail-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;letter-spacing:-1px;line-height:1.1;margin-bottom:8px}
+.detail-deck{font-size:1.1rem;color:#555;line-height:1.6;margin-bottom:32px;border-left:4px solid var(--yellow);padding-left:16px}
+.detail-body h4{font-size:1.1rem;font-weight:800;margin:28px 0 10px}
+.detail-body p{font-size:.95rem;line-height:1.75;color:#333;margin-bottom:16px}
+.tip-box{background:var(--gray);border-left:4px solid var(--black);padding:20px 24px;margin:24px 0;border-radius:0 8px 8px 0}
+.tip-box h5{font-size:.8rem;font-weight:800;letter-spacing:1.5px;margin-bottom:12px}
+.tip-box ul{padding-left:16px}
+.tip-box li{font-size:.9rem;line-height:1.75;margin-bottom:4px}
+.stat-callout{background:var(--black);color:var(--white);padding:28px;text-align:center;margin:32px 0;border-radius:8px}
+.stat-callout .stat-num{font-size:3.5rem;font-weight:900;color:var(--yellow);line-height:1}
+.stat-callout .stat-label{font-size:.9rem;margin-top:4px;opacity:.8}
+
+/* QUIZ PAGE */
+#quiz-page{background:var(--black);color:var(--white);min-height:100vh}
+.quiz-header{padding:40px 32px 0;max-width:720px;margin:0 auto}
+.quiz-header .issue-tag{background:var(--pink)}
+.quiz-header h2{font-size:clamp(2rem,6vw,3.5rem);font-weight:900;letter-spacing:-1px;line-height:1.1;margin:12px 0 8px}
+.quiz-header p{color:#aaa;font-size:.95rem;line-height:1.6}
+.quiz-selector{display:flex;gap:12px;padding:24px 32px;max-width:720px;margin:0 auto;overflow-x:auto}
+.quiz-selector::-webkit-scrollbar{display:none}
+.quiz-btn{flex-shrink:0;background:transparent;border:2px solid #444;color:#aaa;font-family:'Poppins',sans-serif;font-weight:700;font-size:.8rem;padding:10px 20px;border-radius:30px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.quiz-btn.active,.quiz-btn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.quiz-wrapper{max-width:720px;margin:0 auto;padding:0 32px 60px}
+.quiz-intro{display:block}
+.quiz-intro-card{background:#1a1a1a;border:2px solid #333;border-radius:12px;padding:32px;margin-bottom:16px}
+.quiz-intro-emoji{font-size:3rem;margin-bottom:12px}
+.quiz-intro-title{font-size:1.4rem;font-weight:800;margin-bottom:8px}
+.quiz-intro-desc{color:#aaa;font-size:.9rem;line-height:1.6;margin-bottom:20px}
+.quiz-start-btn{background:var(--yellow);color:var(--black);border:none;font-family:'Poppins',sans-serif;font-weight:800;font-size:1rem;padding:14px 32px;border-radius:30px;cursor:pointer;transition:transform .15s}
+.quiz-start-btn:hover{transform:scale(1.05)}
+
+/* QUIZ ACTIVE */
+.quiz-active{display:none}
+.quiz-progress-bar{background:#222;border-radius:4px;height:6px;margin-bottom:32px;overflow:hidden}
+.quiz-progress-fill{background:var(--yellow);height:100%;border-radius:4px;transition:width .4s}
+.quiz-q-label{font-size:.75rem;font-weight:800;letter-spacing:2px;color:#666;margin-bottom:8px}
+.quiz-question{font-size:clamp(1.1rem,3vw,1.5rem);font-weight:800;line-height:1.35;margin-bottom:28px}
+.quiz-options{display:grid;gap:10px}
+.quiz-opt{background:#1a1a1a;border:2px solid #333;color:var(--white);font-family:'Poppins',sans-serif;font-weight:600;font-size:.9rem;padding:16px 20px;border-radius:10px;cursor:pointer;text-align:left;transition:all .2s;line-height:1.4}
+.quiz-opt:hover{border-color:var(--yellow);background:#222}
+.quiz-opt.selected{border-color:var(--yellow);background:var(--yellow);color:var(--black)}
+.quiz-next-btn{background:var(--yellow);color:var(--black);border:none;font-family:'Poppins',sans-serif;font-weight:800;font-size:.95rem;padding:14px 32px;border-radius:30px;cursor:pointer;margin-top:20px;display:none;transition:transform .15s}
+.quiz-next-btn:hover{transform:scale(1.04)}
+.quiz-next-btn.show{display:inline-block}
+
+/* QUIZ RESULT */
+.quiz-result{display:none;text-align:center;padding:40px 0}
+.result-emoji{font-size:5rem;line-height:1;margin-bottom:16px}
+.result-type{font-size:.75rem;font-weight:800;letter-spacing:2px;padding:4px 14px;border-radius:3px;display:inline-block;margin-bottom:16px;background:var(--yellow);color:var(--black)}
+.result-title{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;letter-spacing:-1px;margin-bottom:12px}
+.result-desc{font-size:.95rem;color:#ccc;line-height:1.75;max-width:500px;margin:0 auto 28px}
+.result-strengths{background:#1a1a1a;border:2px solid #333;border-radius:12px;padding:24px;text-align:left;margin-bottom:20px}
+.result-strengths h5{font-size:.75rem;font-weight:800;letter-spacing:1.5px;color:var(--yellow);margin-bottom:12px}
+.result-strengths li{font-size:.9rem;color:#ccc;line-height:1.75;padding-left:16px;position:relative}
+.result-strengths li::before{content:"✦";position:absolute;left:0;color:var(--yellow);font-size:.7rem}
+.quiz-redo{background:transparent;border:2px solid #444;color:var(--white);font-family:'Poppins',sans-serif;font-weight:700;padding:12px 28px;border-radius:30px;cursor:pointer;font-size:.9rem;margin-top:12px;transition:border-color .2s}
+.quiz-redo:hover{border-color:var(--yellow);color:var(--yellow)}
+/* FACTS */
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0}
+.fact-card{border:3px solid var(--black);margin:-1.5px;padding:28px 24px}
+.fact-num{font-size:3rem;font-weight:900;color:var(--yellow);line-height:1;margin-bottom:4px;-webkit-text-stroke:1.5px var(--black)}
+.fact-label{font-size:.62rem;font-weight:800;letter-spacing:2px;color:#999;margin-bottom:8px}
+.fact-title{font-size:1rem;font-weight:800;line-height:1.3;margin-bottom:8px}
+.fact-body{font-size:.82rem;color:#555;line-height:1.65}
+/* GLOSSARY */
+.glossary-wrap{padding:40px 32px 60px;max-width:760px;margin:0 auto}
+.glossary-entry{border-bottom:2px solid #eee;padding:16px 0;display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start}
+@media(max-width:600px){.glossary-entry{grid-template-columns:1fr}}
+.glossary-term{font-size:.95rem;font-weight:800}
+.glossary-tag{font-size:.6rem;font-weight:800;letter-spacing:1.5px;background:var(--black);color:var(--yellow);padding:3px 8px;border-radius:2px;display:inline-block;margin-top:4px}
+.glossary-def{font-size:.87rem;color:#444;line-height:1.7}
+/* TEACHERS */
+.teachers-content{max-width:760px;margin:0 auto;padding:40px 32px 60px}
+.teachers-intro{background:#f4f4f4;border-left:4px solid var(--yellow);padding:20px 24px;margin-bottom:36px;border-radius:0 8px 8px 0;font-size:.87rem;line-height:1.75}
+.theme-block{margin-bottom:44px}
+.theme-block h3{font-size:1.1rem;font-weight:900;border-bottom:3px solid var(--black);padding-bottom:10px;margin-bottom:16px}
+.theme-arts{font-size:.67rem;font-weight:800;letter-spacing:1.5px;color:#999;margin-bottom:12px}
+.dq{background:#fafafa;border-left:4px solid var(--yellow);padding:11px 16px;margin:8px 0;font-size:.86rem;line-height:1.6;border-radius:0 6px 6px 0}
+.activity{background:var(--black);color:var(--white);padding:20px;border-radius:8px;margin:16px 0}
+.act-label{font-size:.62rem;font-weight:800;letter-spacing:2px;color:var(--yellow);margin-bottom:6px}
+.activity p{font-size:.86rem;line-height:1.65}
+.sel-wrap{margin-top:36px;padding-top:24px;border-top:2px solid #eee}
+.sel-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sel-tag{background:#eee;color:#333;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:20px}
+/* GOALS */
+.goals-wrap{max-width:720px;margin:0 auto;padding:40px 32px 60px}
+.goals-areas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+@media(max-width:600px){.goals-areas{grid-template-columns:repeat(2,1fr)}}
+.ga-btn{background:#f4f4f4;border:3px solid #eee;border-radius:10px;padding:18px 12px;cursor:pointer;text-align:center;transition:all .2s;font-family:'Poppins',sans-serif;width:100%}
+.ga-btn:hover{border-color:var(--black);transform:scale(1.03)}
+.ga-btn.selected{border-color:var(--black);background:var(--yellow)}
+.ga-emoji{font-size:2rem;margin-bottom:6px}
+.ga-name{font-size:.78rem;font-weight:800}
+.goals-form-box{background:#f9f9f9;border-radius:12px;padding:24px;display:none}
+.goals-form-box.show{display:block}
+.gf-label{font-size:.65rem;font-weight:800;letter-spacing:1.5px;color:#888;margin-bottom:6px;display:block;margin-top:16px}
+.gf-sugg{background:#fff;border-left:4px solid var(--yellow);padding:14px 18px;margin-bottom:16px;border-radius:0 8px 8px 0}
+.gf-sugg h5{font-size:.65rem;font-weight:800;letter-spacing:1.5px;color:#aaa;margin-bottom:8px}
+.gf-sugg ul{padding-left:14px}
+.gf-sugg li{font-size:.85rem;line-height:1.75}
+.gf-ta{width:100%;border:2px solid #eee;border-radius:8px;padding:10px 14px;font-family:'Poppins',sans-serif;font-size:.88rem;resize:vertical;min-height:60px;transition:border-color .2s;margin-top:6px}
+.gf-ta:focus{outline:none;border-color:var(--black)}
+.gf-btn{background:var(--black);color:var(--white);border:none;font-family:'Poppins',sans-serif;font-weight:800;font-size:.88rem;padding:12px 28px;border-radius:30px;cursor:pointer;margin-top:16px;transition:transform .15s}
+.gf-btn:hover{transform:scale(1.04)}
+.cc-wrap{background:var(--black);color:var(--white);border-radius:12px;padding:28px;margin-top:24px;display:none}
+.cc-wrap.show{display:block}
+.cc-label{font-size:.62rem;font-weight:800;letter-spacing:2px;color:var(--yellow);margin-bottom:16px}
+.cc-line{padding:10px 0;border-bottom:1px solid #2a2a2a;font-size:.88rem;line-height:1.6}
+.cc-line:last-child{border-bottom:none}
+.cc-line em{color:var(--yellow);font-style:normal;font-weight:700}
+.goals-redo{background:transparent;border:2px solid #333;color:#888;font-family:'Poppins',sans-serif;padding:8px 20px;border-radius:30px;cursor:pointer;font-size:.82rem;margin-top:12px;font-weight:600}
+.goals-redo:hover{border-color:#666;color:#ccc}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">THE SOCIAL EDGE</div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('cover',this)">Home</button>
+    <button onclick="showPage('articles',this)">Articles</button>
+    <button onclick="showPage('quiz-page',this)">Quizzes</button>
+    <button onclick="showPage('facts',this)">🧠 Did You Know?</button>
+    <button onclick="showPage('glossary',this)">📖 Glossary</button>
+    <button onclick="showPage('teachers',this)">🎓 For Teachers</button>
+    <button onclick="showPage('goals',this)">🎯 My Goals</button>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div id="cover" class="page active">
+  <div class="cover-top">
+    <div class="issue-tag">VOLUME 1 · ISSUE 1</div>
+    <div class="cover-title">THE<br>SOCIAL<br><span>EDGE</span></div>
+    <p class="cover-sub">Your guide to making friends, keeping them, and crushing it in every conversation.</p>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-card c1" onclick="openArticle('spark')">
+      <div class="cover-card-num">01</div>
+      <h3>The Spark Signal</h3>
+      <p>What makes people want to talk to you before you even say a word</p>
+    </div>
+    <div class="cover-card c2" onclick="openArticle('friendship')">
+      <div class="cover-card-num">02</div>
+      <h3>What Real Friends Actually Do</h3>
+      <p>The difference between a contact and a friend might surprise you</p>
+    </div>
+    <div class="cover-card c3" onclick="openArticle('conflict')">
+      <div class="cover-card-num">03</div>
+      <h3>Stay Cool When It Gets Hot</h3>
+      <p>How to keep your calm when someone is pushing every button you have</p>
+    </div>
+  </div>
+  <div class="cover-quiz-banner" onclick="showPage('quiz-page',null);showQuizIntro('friend')">
+    🎯 QUIZ: <span>What Kind of Friend Are You?</span> — Take it inside →
+  </div>
+  <div style="background:#f4f4f4;padding:40px 32px">
+    <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div style="cursor:pointer" onclick="openArticle('body')">
+        <div style="font-size:.7rem;font-weight:800;letter-spacing:2px;margin-bottom:8px;color:#888">BODY LANGUAGE</div>
+        <div style="font-size:1.3rem;font-weight:800;line-height:1.3;margin-bottom:6px;color:#111">Your Body Talks. Is It Saying What You Want?</div>
+        <div style="font-size:.85rem;color:#555">55% of communication is body language. Here's how to make yours work for you.</div>
+      </div>
+      <div style="cursor:pointer" onclick="openArticle('curiosity')">
+        <div style="font-size:.7rem;font-weight:800;letter-spacing:2px;margin-bottom:8px;color:#888">SOCIAL SKILLS</div>
+        <div style="font-size:1.3rem;font-weight:800;line-height:1.3;margin-bottom:6px;color:#111">The One Skill That Makes Everyone Like You More</div>
+        <div style="font-size:.85rem;color:#555">Research says curious people are rated smarter, warmer, and more fun to be around.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLES LIST -->
+<div id="articles" class="page">
+  <div class="articles-hero">
+    <h2>All Articles</h2>
+    <p>Short reads packed with real tips on friendship, communication, and social skills.</p>
+  </div>
+  <div class="tips-strip">
+    <div class="tips-label">✦ QUICK TIPS</div>
+    <div class="tips-row">
+      <div class="tip-card"><p>If you forget someone's name, just ask — it's way less awkward than avoiding it forever.</p></div>
+      <div class="tip-card"><p>Lower your voice when things get tense. People almost always match your energy down.</p></div>
+      <div class="tip-card"><p>When someone shares good news, ask "what's that been like?" — it doubles the moment.</p></div>
+      <div class="tip-card"><p>The best way to end a conversation? Give them an easy out: "I'll let you get back to it."</p></div>
+      <div class="tip-card"><p>Nodding twice says you hear them. Three times starts to feel like you're rushing them.</p></div>
+      <div class="tip-card"><p>Want someone to feel seen? Remember one thing they told you and bring it up next time.</p></div>
+    </div>
+  </div>
+  <div class="articles-grid">
+    <div class="article-card" onclick="openArticle('spark')">
+      <div class="article-card-top" style="background:var(--yellow)"><div class="article-tag">FIRST IMPRESSIONS</div>⚡</div>
+      <div class="article-body">
+        <h3>The Spark Signal: What Makes People Want to Talk to You</h3>
+        <p>Some people walk into a room and everyone wants to talk to them. It's not luck.</p>
+        <span class="article-read">Read →</span>
+      </div>
+    </div>
+    <div class="article-card" onclick="openArticle('friendship')">
+      <div class="article-card-top" style="background:var(--pink)"><div class="article-tag">FRIENDSHIP</div>💛</div>
+      <div class="article-body">
+        <h3>What Real Friends Actually Do (And What They Don't)</h3>
+        <p>There's a difference between a friend and a contact. Here's what separates them.</p>
+        <span class="article-read">Read →</span>
+      </div>
+    </div>
+    <div class="article-card" onclick="openArticle('conflict')">
+      <div class="article-card-top" style="background:var(--blue)"><div class="article-tag">CONFLICT</div>🧊</div>
+      <div class="article-body">
+        <h3>Stay Cool When It Gets Hot: The Art of Staying Calm</h3>
+        <p>When you stay calm while everyone else loses it, you hold all the power.</p>
+        <span class="article-read">Read →</span>
+      </div>
+    </div>
+    <div class="article-card" onclick="openArticle('body')">
+      <div class="article-card-top" style="background:var(--purple)"><div class="article-tag">BODY LANGUAGE</div>🕺</div>
+      <div class="article-body">
+        <h3>Your Body Talks: Is It Saying What You Want?</h3>
+        <p>Before you say a single word, your body has already told people everything.</p>
+        <span class="article-read">Read →</span>
+      </div>
+    </div>
+    <div class="article-card" onclick="openArticle('curiosity')">
+      <div class="article-card-top" style="background:var(--orange)"><div class="article-tag">SOCIAL SKILLS</div>🔍</div>
+      <div class="article-body">
+        <h3>The One Skill That Makes Everyone Like You More</h3>
+        <p>Research is clear: curious people are more likeable, trusted, and fun to be around.</p>
+        <span class="article-read">Read →</span>
+      </div>
+    </div>
+    <div class="article-card" onclick="openArticle('compliment')">
+      <div class="article-card-top" style="background:#E8F5E9"><div class="article-tag">KINDNESS</div>💬</div>
+      <div class="article-body">
+        <h3>How to Give a Compliment That Actually Lands</h3>
+        <p>Generic compliments get forgotten in seconds. Specific ones get remembered for years.</p>
+        <span class="article-read">Read →</span>
+      </div>
+    </div>
+    <div class="article-card" onclick="openArticle('listening')">
+      <div class="article-card-top" style="background:#E8F0FE"><div class="article-tag">ACTIVE LISTENING</div>👂</div>
+      <div class="article-body"><h3>Are You Actually Listening?</h3><p>Most people are thinking about what to say next while someone is talking. That's not listening.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('room')">
+      <div class="article-card-top" style="background:#FFF3E0"><div class="article-tag">SOCIAL AWARENESS</div>👁️</div>
+      <div class="article-body"><h3>How to Read the Room</h3><p>The most socially skilled people pick up on things others miss. Here's how to train that skill.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('apology')">
+      <div class="article-card-top" style="background:#FCE4EC"><div class="article-tag">RELATIONSHIPS</div>🌱</div>
+      <div class="article-body"><h3>The Art of a Real Apology</h3><p>A bad apology can make things worse. Here's what a real one actually looks like.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('join')">
+      <div class="article-card-top" style="background:#EDE7F6"><div class="article-tag">SOCIAL SKILLS</div>🚪</div>
+      <div class="article-body"><h3>How to Join a Group Without Awkwardness</h3><p>Walking up mid-conversation is nerve-wracking. There's a move that works almost every time.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('empathy')">
+      <div class="article-card-top" style="background:#E0F7FA"><div class="article-tag">EMPATHY</div>🫶</div>
+      <div class="article-body"><h3>When to Give Advice (and When to Just Listen)</h3><p>Most people don't want your advice. They want something harder — and more valuable.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('eyecontact')">
+      <div class="article-card-top" style="background:#FFF9C4"><div class="article-tag">CONNECTION</div>👀</div>
+      <div class="article-body"><h3>The Eye Contact Sweet Spot</h3><p>Too little feels distant. Too much feels intense. Here's how to find the spot that actually connects.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('sayno')">
+      <div class="article-card-top" style="background:#F3E5F5"><div class="article-tag">ASSERTIVENESS</div>🛑</div>
+      <div class="article-body"><h3>How to Say No Without Losing Friends</h3><p>Saying yes when you mean no doesn't make you a good friend. It makes you a resentful one.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('digital')">
+      <div class="article-card-top" style="background:#E8EAF6"><div class="article-tag">DIGITAL LIFE</div>📱</div>
+      <div class="article-body"><h3>Texting vs. Talking: When Digital Gets Complicated</h3><p>Some conversations should never happen over text. Here's how to know the difference.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('celebrate')">
+      <div class="article-card-top" style="background:#FFF8E1"><div class="article-tag">KINDNESS</div>🎉</div>
+      <div class="article-body"><h3>How to Actually Celebrate Other People</h3><p>Most people are secretly competitive. The ones who aren't are magnetic. Here's the difference.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('trust')">
+      <div class="article-card-top" style="background:#E8F5E9"><div class="article-tag">TRUST</div>🤝</div>
+      <div class="article-body"><h3>How Trust Actually Gets Built (and Broken)</h3><p>Trust isn't given all at once. It's built in tiny moments — and lost in them too.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('gratitude')">
+      <div class="article-card-top" style="background:#FFF3E0"><div class="article-tag">MINDSET</div>🌟</div>
+      <div class="article-body"><h3>Why Gratitude Changes Everything</h3><p>Gratitude isn't just being polite. Research shows it rewires how your brain sees the world — and how people see you.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('gossip')">
+      <div class="article-card-top" style="background:#FCE4EC"><div class="article-tag">RELATIONSHIPS</div>🤫</div>
+      <div class="article-body"><h3>The Truth About Gossip</h3><p>Gossip feels like connection. It isn't. Here's what it actually does to your relationships and your reputation.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('askhelp')">
+      <div class="article-card-top" style="background:#E3F2FD"><div class="article-tag">VULNERABILITY</div>🙋</div>
+      <div class="article-body"><h3>Asking for Help Is a Strength</h3><p>Most people think asking for help makes them look weak. Research shows the opposite.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('confidence')">
+      <div class="article-card-top" style="background:#E8F5E9"><div class="article-tag">CONFIDENCE</div>✨</div>
+      <div class="article-body"><h3>Confidence vs. Arrogance: The Real Difference</h3><p>Confident people make others feel good. Arrogant people make others feel small. Here's what separates them.</p><span class="article-read">Read →</span></div>
+    </div>
+    <div class="article-card" onclick="openArticle('feedback')">
+      <div class="article-card-top" style="background:#F3E5F5"><div class="article-tag">GROWTH</div>💡</div>
+      <div class="article-body"><h3>How to Give Feedback Without Ruining a Friendship</h3><p>Honest feedback is one of the most caring things you can do — when you do it right.</p><span class="article-read">Read →</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE DETAIL -->
+<div id="article-detail" class="page">
+  <button class="detail-back" onclick="goBackFromArticle()">← Back</button>
+  <div id="detail-content"></div>
+</div>
+
+<!-- QUIZ PAGE -->
+<div id="quiz-page" class="page">
+  <div class="quiz-header">
+    <div class="issue-tag" style="background:var(--pink)">QUIZZES</div>
+    <h2>Find Out What Kind of Communicator You Are</h2>
+    <p>These quizzes are based on real social science research. No wrong answers — just honest ones.</p>
+  </div>
+  <div class="quiz-selector">
+    <button class="quiz-btn active" onclick="selectQuiz('friend',this)">🤝 What Kind of Friend Are You?</button>
+    <button class="quiz-btn" onclick="selectQuiz('style',this)">💬 What's Your Conversation Style?</button>
+    <button class="quiz-btn" onclick="selectQuiz('conflict',this)">🌊 How Do You Handle Conflict?</button>
+    <button class="quiz-btn" onclick="selectQuiz('listen',this)">👂 Are You a Good Listener?</button>
+    <button class="quiz-btn" onclick="selectQuiz('empath',this)">🫶 What's Your Empathy Style?</button>
+    <button class="quiz-btn" onclick="selectQuiz('comfortzone',this)">🌍 What's Your Social Energy Type?</button>
+    <button class="quiz-btn" onclick="selectQuiz('pressure',this)">🛡️ How Do You Handle Peer Pressure?</button>
+    <button class="quiz-btn" onclick="selectQuiz('gratitudestyle',this)">🌟 How Do You Show Appreciation?</button>
+    <button class="quiz-btn" onclick="selectQuiz('stresschat',this)">🌡️ How Do You Communicate Under Pressure?</button>
+  </div>
+  <div class="quiz-wrapper">
+    <div class="quiz-intro" id="quiz-intro"></div>
+    <div class="quiz-active" id="quiz-active">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-fill"></div></div>
+      <div class="quiz-q-label" id="quiz-q-label"></div>
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <button class="quiz-next-btn" id="quiz-next" onclick="nextQuestion()">Next →</button>
+    </div>
+    <div class="quiz-result" id="quiz-result"></div>
+  </div>
+</div>
+
+<!-- GOALS PAGE -->
+<div id="goals" class="page">
+  <div class="articles-hero" style="background:var(--black);color:var(--white)"><h2>My Social Skills Goals</h2><p>Pick one area to grow in — then write a simple plan you can actually follow this week.</p></div>
+  <div class="goals-wrap">
+    <div style="font-size:.65rem;font-weight:800;letter-spacing:2px;color:#aaa;margin-bottom:16px">STEP 1 — CHOOSE YOUR FOCUS AREA</div>
+    <div class="goals-areas">
+      <button class="ga-btn" data-area="friendship" onclick="gSel(this)"><div class="ga-emoji">🤝</div><div class="ga-name">Friendship</div></button>
+      <button class="ga-btn" data-area="communication" onclick="gSel(this)"><div class="ga-emoji">💬</div><div class="ga-name">Communication</div></button>
+      <button class="ga-btn" data-area="conflict" onclick="gSel(this)"><div class="ga-emoji">🌊</div><div class="ga-name">Conflict</div></button>
+      <button class="ga-btn" data-area="listening" onclick="gSel(this)"><div class="ga-emoji">👂</div><div class="ga-name">Listening</div></button>
+      <button class="ga-btn" data-area="empathy" onclick="gSel(this)"><div class="ga-emoji">🫶</div><div class="ga-name">Empathy</div></button>
+      <button class="ga-btn" data-area="assertive" onclick="gSel(this)"><div class="ga-emoji">🛡️</div><div class="ga-name">Assertiveness</div></button>
+    </div>
+    <div class="goals-form-box" id="gform">
+      <div style="font-size:.65rem;font-weight:800;letter-spacing:2px;color:#aaa;margin-bottom:12px">STEP 2 — SET YOUR GOAL</div>
+      <div class="gf-sugg"><h5>GROWTH IDEAS FOR <span id="gf-an"></span></h5><ul id="gf-list"></ul></div>
+      <label class="gf-label">I WANT TO GET BETTER AT...</label>
+      <textarea class="gf-ta" id="gf-goal" placeholder="Describe the specific skill or habit you want to work on"></textarea>
+      <label class="gf-label">THIS WEEK I WILL SPECIFICALLY...</label>
+      <textarea class="gf-ta" id="gf-action" placeholder="Name one concrete thing you'll try at least once this week"></textarea>
+      <button class="gf-btn" onclick="gCommit()">Create My Commitment Card →</button>
+    </div>
+    <div class="cc-wrap" id="gcc">
+      <div class="cc-label">📌 MY SOCIAL SKILLS COMMITMENT</div>
+      <div class="cc-line">Growth area: <em id="cc-a"></em></div>
+      <div class="cc-line">My goal: <em id="cc-g"></em></div>
+      <div class="cc-line">This week I will: <em id="cc-ac"></em></div>
+      <div class="cc-line" style="color:#666;font-size:.78rem">Screenshot this or print (Ctrl+P) to keep your commitment where you'll see it.</div>
+      <button class="goals-redo" onclick="gReset()">↺ Start Over</button>
+    </div>
+  </div>
+  <script>
+  const gA={friendship:{n:'Friendship',s:['Show up for someone when it\'s inconvenient for you','Remember one thing someone told you and bring it up next time','Reach out to a friend without a specific reason — just to check in']},communication:{n:'Communication',s:['Ask a genuinely curious question before giving your opinion','Let a pause sit 3 seconds instead of filling it right away','Notice when you\'re planning your response instead of actually listening']},conflict:{n:'Conflict',s:['Notice your early warning sign and pause before reacting','Keep your voice the same level or quieter than the other person','Wait 10 minutes before responding when upset — then come back']},listening:{n:'Listening',s:['Ask a follow-up question based on exactly what they said','Put your phone face down in every conversation today','Ask “do you want advice or just to vent?” before diving in']},empathy:{n:'Empathy',s:['Say “that makes sense” before anything else when someone shares','Ask “what\'s that been like for you?” instead of jumping to advice','Pay attention to the feeling behind the words, not just the words']},assertive:{n:'Assertiveness',s:['Practice saying no clearly and calmly once today','Say what you actually think before asking others what they think','Hold your position for 10 seconds before reconsidering when pushed']}};
+  let gCur=null;
+  function gSel(btn){gCur=btn.dataset.area;document.querySelectorAll('.ga-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');const a=gA[gCur];document.getElementById('gf-an').textContent=a.n;document.getElementById('gf-list').innerHTML=a.s.map(s=>`<li>${s}</li>`).join('');document.getElementById('gf-goal').value='';document.getElementById('gf-action').value='';document.getElementById('gcc').classList.remove('show');const f=document.getElementById('gform');f.classList.add('show');setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'start'}),50);}
+  function gCommit(){const goal=document.getElementById('gf-goal').value.trim();const action=document.getElementById('gf-action').value.trim();if(!goal||!action){alert('Please fill in both fields to create your commitment card.');return;}document.getElementById('cc-a').textContent=gA[gCur].n;document.getElementById('cc-g').textContent=goal;document.getElementById('cc-ac').textContent=action;const c=document.getElementById('gcc');c.classList.add('show');setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),50);}
+  function gReset(){document.querySelectorAll('.ga-btn').forEach(b=>b.classList.remove('selected'));document.getElementById('gform').classList.remove('show');document.getElementById('gcc').classList.remove('show');gCur=null;}
+  </script>
+</div>
+
+<!-- FACTS PAGE -->
+<div id="facts" class="page">
+  <div class="articles-hero"><h2>Did You Know?</h2><p>The science of social skills — real research that changes how you see yourself and other people.</p></div>
+  <div class="facts-grid">
+    <div class="fact-card" style="background:var(--black);color:var(--white)"><div class="fact-num" style="color:var(--yellow);-webkit-text-stroke:0">7</div><div class="fact-label" style="color:#aaa">FIRST IMPRESSIONS</div><div class="fact-title">Your Brain Decides in 7 Seconds</div><div class="fact-body" style="color:#ccc">Most of that decision happens before you've said a word. Your posture, expression, and energy do the talking first.</div></div>
+    <div class="fact-card"><div class="fact-num">7%</div><div class="fact-label">COMMUNICATION</div><div class="fact-title">Only 7% of Communication Is Your Words</div><div class="fact-body">The other 93% is body language (55%) and tone of voice (38%). Your words matter — but how you say them matters more.</div></div>
+    <div class="fact-card" style="background:var(--yellow)"><div class="fact-num" style="-webkit-text-stroke:0">50</div><div class="fact-label">FRIENDSHIP</div><div class="fact-title">It Takes 50 Hours to Make a Casual Friend</div><div class="fact-body">And about 200 hours to reach close friendship. It's not about one good conversation — it's consistent time together.</div></div>
+    <div class="fact-card"><div class="fact-num" style="-webkit-text-stroke:0">↑</div><div class="fact-label">CONNECTION</div><div class="fact-title">Making Mistakes Can Make You More Likeable</div><div class="fact-body">The “Pratfall Effect”: when someone is already seen as competent, a small mistake makes them more human — and more likeable.</div></div>
+    <div class="fact-card"><div class="fact-num" style="-webkit-text-stroke:0">🧠</div><div class="fact-label">NEUROSCIENCE</div><div class="fact-title">Mirror Neurons Make Emotions Contagious</div><div class="fact-body">Your brain fires the same neurons watching someone feel something as when you feel it yourself. This is why a genuine smile is almost impossible not to return.</div></div>
+    <div class="fact-card" style="background:var(--black);color:var(--white)"><div class="fact-num" style="color:var(--yellow);-webkit-text-stroke:0">15</div><div class="fact-label" style="color:#aaa">HEALTH</div><div class="fact-title">Loneliness = 15 Cigarettes a Day</div><div class="fact-body" style="color:#ccc">Chronic loneliness is as damaging to physical health as smoking 15 cigarettes daily. Human connection is not optional — it’s biological.</div></div>
+    <div class="fact-card"><div class="fact-num" style="-webkit-text-stroke:0">∞</div><div class="fact-label">MEMORY</div><div class="fact-title">People Remember How You Made Them Feel</div><div class="fact-body">Not what you said, not what happened — how you made them feel. That's what sticks for years.</div></div>
+    <div class="fact-card" style="background:var(--blue)"><div class="fact-num" style="-webkit-text-stroke:0">90%</div><div class="fact-label">LISTENING</div><div class="fact-title">Active Listeners Retain 3.5× More</div><div class="fact-body">The average person retains about 25% of what they hear. Active listeners — who engage, ask questions, and summarize — retain up to 90%.</div></div>
+    <div class="fact-card"><div class="fact-num">21</div><div class="fact-label">GRATITUDE</div><div class="fact-title">21 Days of Gratitude Changes Your Brain</div><div class="fact-body">Writing 3 things you're grateful for each day for 21 days measurably increases happiness — and the effect lasts months after you stop.</div></div>
+    <div class="fact-card" style="background:var(--yellow)"><div class="fact-num" style="-webkit-text-stroke:0">60%</div><div class="fact-label">CONNECTION</div><div class="fact-title">The Eye Contact Sweet Spot</div><div class="fact-body">Direct eye contact activates the brain’s reward system — the same area that fires when you get a compliment. The comfortable zone is around 60% of the conversation.</div></div>
+    <div class="fact-card"><div class="fact-num">EQ↑</div><div class="fact-label">GROWTH</div><div class="fact-title">Emotional Intelligence Can Be Grown</div><div class="fact-body">Unlike IQ, EQ is significantly improvable with intention and practice. Social skills aren't fixed traits — they’re learnable.</div></div>
+    <div class="fact-card"><div class="fact-num">7</div><div class="fact-label">HEALTH</div><div class="fact-title">Social Connection Adds Years to Your Life</div><div class="fact-body">People with strong social relationships live an average of 7 years longer than those who are socially isolated. Connection is a health intervention.</div></div>
+    <div class="fact-card" style="background:var(--black);color:var(--white)"><div class="fact-num" style="color:var(--yellow);-webkit-text-stroke:0">📛</div><div class="fact-label" style="color:#aaa">TRUST</div><div class="fact-title">Hearing Your Name Is Neurologically Special</div><div class="fact-body" style="color:#ccc">Your name activates a unique neural pattern no other word triggers. People become more alert, engaged, and valued when they hear their name.</div></div>
+    <div class="fact-card"><div class="fact-num" style="-webkit-text-stroke:0">👀</div><div class="fact-label">ATTRACTION</div><div class="fact-title">You Like People More Just by Seeing Them</div><div class="fact-body">The “Mere Exposure Effect”: familiarity breeds liking. The more you see someone — even without interacting — the more positively you tend to feel toward them.</div></div>
+    <div class="fact-card"><div class="fact-num">65%</div><div class="fact-label">CONVERSATION</div><div class="fact-title">Most Talk Is About People, Not Ideas</div><div class="fact-body">About 65% of all conversation is social talk — sharing info about relationships and social situations. It's how humans have always built trust.</div></div>
+  </div>
+</div>
+
+<!-- GLOSSARY PAGE -->
+<div id="glossary" class="page">
+  <div class="articles-hero"><h2>Glossary</h2><p>Key social skills terms — defined in plain English so you can actually use them.</p></div>
+  <div class="glossary-wrap">
+    <div class="glossary-entry"><div><div class="glossary-term">Active Listening</div><div class="glossary-tag">SKILL</div></div><div class="glossary-def">Giving someone your full attention and showing it — through eye contact, nodding, and asking follow-up questions about what they actually said. The opposite of waiting for your turn to talk.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Assertiveness</div><div class="glossary-tag">SKILL</div></div><div class="glossary-def">Expressing what you need, think, or feel — directly and calmly. The middle ground between passive (saying nothing) and aggressive (saying too much).</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Body Language</div><div class="glossary-tag">COMMUNICATION</div></div><div class="glossary-def">Everything your body communicates without words — posture, eye contact, facial expression, and gestures. Makes up 55% of all communication.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Boundaries</div><div class="glossary-tag">RELATIONSHIPS</div></div><div class="glossary-def">The limits you set around what’s okay and not okay for you in a relationship or situation. Having them isn’t selfish — it’s what makes relationships sustainable.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Conflict</div><div class="glossary-tag">RELATIONSHIPS</div></div><div class="glossary-def">Disagreement or tension between two people. Not inherently bad — handled well, conflict can actually deepen a relationship and build real trust.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Empathy</div><div class="glossary-tag">CORE SKILL</div></div><div class="glossary-def">The ability to feel what someone else is feeling — not just think about their situation, but feel with them. Different from sympathy, which is feeling for someone from a distance.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Emotional Intelligence (EQ)</div><div class="glossary-tag">CORE SKILL</div></div><div class="glossary-def">The ability to notice, understand, and manage your own emotions — and to respond thoughtfully to others’ emotions. Can be significantly improved with practice.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Growth Mindset</div><div class="glossary-tag">MINDSET</div></div><div class="glossary-def">The belief that your abilities — including social skills — can grow with effort and practice. The opposite of a fixed mindset, which assumes traits are locked in.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Mirroring</div><div class="glossary-tag">CONNECTION</div></div><div class="glossary-def">Naturally and subtly matching another person’s body language, pace, or tone. When done naturally, it creates instant rapport — the other person feels understood.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Nonverbal Communication</div><div class="glossary-tag">COMMUNICATION</div></div><div class="glossary-def">Everything communicated without words: tone, body language, facial expressions, timing, and silence. Makes up 93% of all communication.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Rapport</div><div class="glossary-tag">CONNECTION</div></div><div class="glossary-def">A feeling of ease, warmth, and mutual understanding between two people. The sense that the conversation flows and both people are genuinely engaged.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Self-Regulation</div><div class="glossary-tag">CORE SKILL</div></div><div class="glossary-def">The ability to manage your emotional reactions — especially under stress. The gap between feeling something and acting on it.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Social Awareness</div><div class="glossary-tag">SKILL</div></div><div class="glossary-def">The ability to pick up on the energy, dynamics, and emotional state of a group or individual — to “read the room.” Can be developed with intentional practice.</div></div>
+    <div class="glossary-entry"><div><div class="glossary-term">Trust</div><div class="glossary-tag">RELATIONSHIPS</div></div><div class="glossary-def">Confidence that someone will be consistent, honest, and reliable. Built in small moments over time — and lost in them too. Much slower to rebuild than to build.</div></div>
+    <div class="glossary-entry" style="border-bottom:none"><div><div class="glossary-term">Vulnerability</div><div class="glossary-tag">CONNECTION</div></div><div class="glossary-def">Sharing something real about yourself — a struggle, a feeling, an uncertainty. Research shows it’s the foundation of genuine human connection.</div></div>
+  </div>
+</div>
+
+<!-- TEACHERS PAGE -->
+<div id="teachers" class="page">
+  <div class="articles-hero" style="background:var(--yellow);color:var(--black)"><h2>For Teachers</h2><p>Discussion questions, activity ideas, and SEL connections — organized by theme.</p></div>
+  <div class="teachers-content">
+    <div class="teachers-intro"><strong>How to use this magazine:</strong> Each article reads in 5–10 minutes and works as a bell ringer, advisory opener, or standalone SEL lesson. Quizzes work as self-reflection or journaling prompts. Articles print cleanly — open one and use Ctrl+P (Cmd+P on Mac). The magazine link is shareable — students can access it on any device.</div>
+    <div class="theme-block">
+      <h3>Theme 1 — First Impressions &amp; Body Language</h3>
+      <div class="theme-arts">ARTICLES: The Spark Signal · Your Body Talks · Eye Contact Sweet Spot</div>
+      <div class="dq">What’s one thing you noticed about someone’s body language today that told you something about how they were feeling?</div>
+      <div class="dq">Can you think of a time when your first impression of someone turned out to be wrong? What changed it?</div>
+      <div class="dq">If you could send one nonverbal signal better, what would it be — and why?</div>
+      <div class="activity"><div class="act-label">✦ ACTIVITY — SILENT WALK</div><p>Have students walk the room for 2 minutes using “open” body language, then 2 minutes of “closed.” Debrief: how did each feel from the inside? How did you perceive others?</p></div>
+    </div>
+    <div class="theme-block">
+      <h3>Theme 2 — Friendship &amp; Connection</h3>
+      <div class="theme-arts">ARTICLES: What Real Friends Do · How Trust Gets Built · Celebrate Other People · Why Gratitude Changes Everything</div>
+      <div class="dq">What’s one “small deposit” a friend has made recently that you noticed? What made it meaningful?</div>
+      <div class="dq">Think about someone you trust deeply. What did they do — over time — to earn that trust?</div>
+      <div class="dq">Is it easy or hard to genuinely celebrate other people’s wins? What makes it easier or harder?</div>
+      <div class="activity"><div class="act-label">✦ ACTIVITY — GRATITUDE LETTER</div><p>Students write 5 sentences thanking someone — naming one specific thing the person did and why it mattered. Research shows the act of writing increases wellbeing, even if undelivered.</p></div>
+    </div>
+    <div class="theme-block">
+      <h3>Theme 3 — Conflict &amp; Emotional Regulation</h3>
+      <div class="theme-arts">ARTICLES: Stay Cool When It Gets Hot · The Art of a Real Apology · How to Say No · Peer Pressure quiz</div>
+      <div class="dq">What’s your personal early warning sign that you’re losing your calm? What does your body do?</div>
+      <div class="dq">What’s the difference between a real apology and a fake one? Can you give an example of each?</div>
+      <div class="dq">Why is it hard to say no, even when you want to? What would make it easier?</div>
+      <div class="activity"><div class="act-label">✦ ACTIVITY — TRIGGER MAPPING</div><p>Students privately map their own conflict triggers: what sets them off, early warning signs, and what has worked before to slow them down. Personal — not shared unless the student chooses to.</p></div>
+    </div>
+    <div class="theme-block">
+      <h3>Theme 4 — Communication Skills</h3>
+      <div class="theme-arts">ARTICLES: Are You Listening · The One Skill Everyone Likes · Give Feedback · The Truth About Gossip · Texting vs. Talking</div>
+      <div class="dq">What’s the difference between hearing someone and actually listening? Can you feel the difference?</div>
+      <div class="dq">Why does gossip feel like bonding? What does it actually cost the person who does it?</div>
+      <div class="dq">Is there a conversation you know should happen in person but keeps happening over text? What’s holding it back?</div>
+      <div class="activity"><div class="act-label">✦ ACTIVITY — 3-MINUTE DEEP CONVERSATION</div><p>Pair students. Partner A shares a topic for 90 seconds. Partner B’s only job: listen and ask one follow-up question (no advice, no stories). Swap. Debrief: how did it feel to be fully heard?</p></div>
+    </div>
+    <div class="theme-block">
+      <h3>Theme 5 — Empathy &amp; Perspective-Taking</h3>
+      <div class="theme-arts">ARTICLES: When to Give Advice · How to Read the Room · Asking for Help Is a Strength · Empathy Style quiz</div>
+      <div class="dq">Think of the last time someone gave you advice you didn’t ask for. How did it land? What would have felt better?</div>
+      <div class="dq">What’s one thing you’ve noticed about a person recently that most people probably missed?</div>
+      <div class="dq">How do you show appreciation for the people close to you? Do they know it?</div>
+      <div class="activity"><div class="act-label">✦ ACTIVITY — PERSPECTIVE SHIFT</div><p>Present a brief social scenario — a conflict, a misunderstanding, a friendship moment. Students write 3 sentences from each person’s perspective. Share in small groups: how different were the perspectives?</p></div>
+    </div>
+    <div class="sel-wrap">
+      <div style="font-size:1rem;font-weight:800;margin-bottom:12px">SEL Standards (CASEL Framework)</div>
+      <div class="sel-tags"><div class="sel-tag">Self-Awareness</div><div class="sel-tag">Self-Management</div><div class="sel-tag">Social Awareness</div><div class="sel-tag">Relationship Skills</div><div class="sel-tag">Responsible Decision-Making</div><div class="sel-tag">Conflict Resolution</div><div class="sel-tag">Communication</div><div class="sel-tag">Empathy</div><div class="sel-tag">Assertiveness</div><div class="sel-tag">Emotional Regulation</div></div>
+      <p style="font-size:.82rem;color:#666;margin-top:16px;line-height:1.65">This magazine addresses all five CASEL core competencies. For detailed standards alignment by article or to build a full unit plan, contact Upshift Learning at <strong>stephanie@upshiftlearning.org</strong></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- PAGE NAV ----
+let previousPage = 'cover';
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+}
+
+// ---- ARTICLES ----
+const articles = {
+  spark: {
+    color: '#FFE135', textColor: '#111',
+    tag: 'FIRST IMPRESSIONS', emoji: '⚡',
+    title: 'The Spark Signal',
+    deck: 'Some people walk into a room and everyone wants to talk to them. It\'s not luck — it\'s a set of signals you can actually learn.',
+    body: `
+      <p>Vanessa Van Edwards calls it the "spark signal" — that invisible quality that makes certain people magnetic the moment they enter a space. Here's the thing: it has nothing to do with being loud, funny, or the most popular person in the room.</p>
+      <h4>What creates a spark?</h4>
+      <p>Your spark starts before you say a single word. It's your posture when you walk in. It's whether your face looks open or closed. It's where your eyes go when you enter — do you scan the room with interest, or stare at your phone?</p>
+      <div class="stat-callout"><div class="stat-num">7</div><div class="stat-label">seconds — how long it takes people to form a first impression of you</div></div>
+      <p>That's not much time. And the wild part? Their brain makes most of that call before you've even spoken. So what your body signals in those first moments matters more than whatever you plan to say.</p>
+      <h4>Spark signals vs. fizzle signals</h4>
+      <div class="tip-box"><h5>SPARK SIGNALS ✓</h5><ul><li>Face toward people when you're talking</li><li>Smile when you make eye contact</li><li>Look interested, not distracted</li><li>Stay open and relaxed in your posture</li><li>Acknowledge people when they enter</li></ul></div>
+      <div class="tip-box"><h5>FIZZLE SIGNALS ✗</h5><ul><li>Body turned away or closed off</li><li>Flat expression even when greeted</li><li>Phone out during conversations</li><li>Arms crossed, hunched, or tense</li><li>Ignoring people who walk in</li></ul></div>
+      <h4>The energy you bring in</h4>
+      <p>Energy is contagious. The energy you walk into a room with becomes the energy other people feel — before you've said anything. The good news: you can decide what that is before you walk in.</p>
+      <p>Try this: before your next class, hallway walk, or social situation, take one breath and decide what energy you're bringing in. Calm and grounded? Warm and open? You set the tone. And once you do that intentionally, the rest gets a lot easier.</p>
+    `
+  },
+  friendship: {
+    color: '#FF6B9D', textColor: '#fff',
+    tag: 'FRIENDSHIP', emoji: '💛',
+    title: 'What Real Friends Actually Do',
+    deck: 'Anyone can be a contact. Not everyone is a friend. Here\'s what actually separates them — and how to be the kind of person people are grateful to have in their corner.',
+    body: `
+      <p>Think about the people you feel closest to. What makes them different from the dozens of other people you know? It's probably not that they're funnier or cooler or more popular. It's something they do.</p>
+      <h4>The contact vs. friend line</h4>
+      <p>Contacts are people who are around when things are easy — when it's fun, low-stakes, or convenient. Real friends are the ones who show up when things are hard. That's the line. It's not about how long you've known someone. It's about whether they've been tested.</p>
+      <div class="stat-callout"><div class="stat-num">1</div><div class="stat-label">hard moment is often what turns a contact into a real friend</div></div>
+      <h4>What real friends actually do</h4>
+      <div class="tip-box"><h5>REAL FRIENDSHIP LOOKS LIKE THIS</h5><ul><li>Showing up when it's inconvenient for them</li><li>Remembering what you told them, even weeks later</li><li>Telling you the truth even when it's uncomfortable</li><li>Being consistent — not just there for the highlights</li><li>Accepting you without needing you to perform</li></ul></div>
+      <h4>How friendships get deeper</h4>
+      <p>Real friendships don't happen by accident — somebody has to go first. Someone has to ask the deeper question. Someone has to share something a little more real. Someone has to show up unprompted when the other person is struggling.</p>
+      <p>That person can be you. And the more you do it, the more people around you do it back.</p>
+      <h4>The small deposits that build real friendships</h4>
+      <p>You don't need a dramatic moment to deepen a friendship. It happens in small deposits over time: remembering something they mentioned, following up after something hard, checking in without a reason. These are the things people remember forever.</p>
+    `
+  },
+  conflict: {
+    color: '#4ECDC4', textColor: '#111',
+    tag: 'CONFLICT', emoji: '🧊',
+    title: 'Stay Cool When It Gets Hot',
+    deck: 'When you stay calm while everyone else loses it, you don\'t just handle the moment better — you hold all the power in the room.',
+    body: `
+      <p>Someone says something that hits wrong. Your face gets hot. Your heart rate spikes. And then — you say something you can't take back, or you shut down completely. Sound familiar?</p>
+      <p>Here's what's actually happening: your brain is getting flooded with stress hormones, and your rational thinking goes offline. This is real, it's biological, and it happens to everyone. But you can train yourself to slow it down.</p>
+      <h4>Regulated vs. flooded</h4>
+      <div class="tip-box"><h5>WHEN YOU STAY REGULATED</h5><ul><li>You slow your breathing before you respond</li><li>You keep your voice lower than theirs</li><li>You focus on the problem, not on "winning"</li><li>You buy yourself time: "Give me a second"</li><li>You name what you feel: "I'm frustrated" — and that actually helps</li></ul></div>
+      <div class="stat-callout"><div class="stat-num">10%</div><div class="stat-label">quieter than the other person — that's the magic move. Lower your voice, and they almost always lower theirs too.</div></div>
+      <h4>Know your triggers before the moment hits</h4>
+      <p>What specific things set you off fastest? What does your body do right before you explode or shut down? Getting familiar with your early warning signs is what gives you a window to intervene before things escalate.</p>
+      <p>Try this: think of a recent situation that got heated. What was the first sign you were losing your calm — before it was obvious? That signal is your intervention window next time.</p>
+      <h4>The person who stays calm holds the power</h4>
+      <p>Staying calm isn't the same as giving up or being a pushover. It's choosing to be effective over being reactive. The person who can hold their composure while everything gets tense is the person everyone wants in their corner when it matters.</p>
+    `
+  },
+  body: {
+    color: '#9B5DE5', textColor: '#fff',
+    tag: 'BODY LANGUAGE', emoji: '🕺',
+    title: 'Your Body Talks: Is It Saying What You Want?',
+    deck: '55% of communication is body language. 38% is tone. Only 7% is your actual words. So most of what you\'re communicating never comes out of your mouth.',
+    body: `
+      <p>You could say the perfect thing and completely undermine it with your body. And you could say almost nothing and still make someone feel genuinely seen — just by what your body does.</p>
+      <h4>Your body is talking right now</h4>
+      <p>Feet pointed at the door. Arms crossed. Eyes drifting to your phone. Each of these is a signal — and other people's brains read them automatically, without even trying. The question isn't whether your body is communicating. It's whether it's saying what you want.</p>
+      <div class="stat-callout"><div class="stat-num">55%</div><div class="stat-label">of communication is body language — before your words even land</div></div>
+      <h4>Body language that works</h4>
+      <div class="tip-box"><h5>WHAT OPENS PEOPLE UP</h5><ul><li>Face toward them fully — not sideways</li><li>Open chest, hands visible and relaxed</li><li>Leaning slightly toward them</li><li>Nodding naturally as you follow along</li><li>Eye contact that's comfortable, not a stare</li></ul></div>
+      <h4>The science of mirroring</h4>
+      <p>When you subtly mirror someone's body language — their posture, their energy level, their pace — they feel an instant connection, even if they can't explain why. It's not copying. It's your body saying "I'm with you." It's completely natural, and it builds rapport faster than almost anything else.</p>
+      <h4>What your resting face is saying</h4>
+      <p>Your "resting face" is sending a message whether you intend it to or not. Take a moment to notice: what does your expression look like when you're just sitting, thinking, or walking down the hall? For some people, the default reads as approachable. For others, it reads as unapproachable — even when they feel totally neutral inside.</p>
+      <p>The fix is simple: a slight softening around the eyes and mouth. It doesn't need to be a smile. Just open and present.</p>
+    `
+  },
+  curiosity: {
+    color: '#FF9F43', textColor: '#fff',
+    tag: 'SOCIAL SKILLS', emoji: '🔍',
+    title: 'The One Skill That Makes Everyone Like You More',
+    deck: 'Research shows that curious people are consistently rated as more intelligent, more trustworthy, and more fun to be around — even when they say less.',
+    body: `
+      <p>What if the secret to being more likeable had nothing to do with being funnier, smarter, or more confident? What if it was just about being genuinely curious about the people in front of you?</p>
+      <h4>What the research actually says</h4>
+      <p>Studies consistently show that people who ask good questions and show real interest are rated more positively by the people they talk to — even when those people can't quite explain why. The feeling of being genuinely curious about someone makes them feel interesting, valued, and seen.</p>
+      <div class="stat-callout"><div class="stat-num">1</div><div class="stat-label">good opening question can completely transform a conversation</div></div>
+      <h4>The difference between curious and nosy</h4>
+      <p>Curiosity is a gift. Nosiness is curiosity that ignores the other person's limits. Genuine curiosity listens for hesitation, follows their lead, and is happy to hear "I'd rather not get into that." It makes people feel respected — which makes them want to open up even more.</p>
+      <h4>Questions that open vs. questions that close</h4>
+      <div class="tip-box"><h5>OPENING QUESTIONS ✓</h5><ul><li>"What was that like for you?"</li><li>"What made you decide to do that?"</li><li>"What do you actually think about it?"</li><li>"What's something people usually miss about this?"</li></ul></div>
+      <div class="tip-box"><h5>CLOSING QUESTIONS ✗</h5><ul><li>"Did you like it?" (yes/no)</li><li>"Was it fun?" (yes/no)</li><li>"So what do you do?" (too broad, no direction)</li><li>"Have you tried ___?" (immediately pivots to advice)</li></ul></div>
+      <h4>Getting genuinely curious about anyone</h4>
+      <p>Here's the thing about curiosity: it's trainable. Even if you don't naturally find someone interesting, you can almost always find something genuinely surprising about them if you ask the right question. Everyone has a story that would blow your mind. Most people just never get asked.</p>
+    `
+  },
+  compliment: {
+    color: '#E8F5E9', textColor: '#111',
+    tag: 'KINDNESS', emoji: '💬',
+    title: 'How to Give a Compliment That Actually Lands',
+    deck: 'Generic compliments get forgotten in seconds. Specific ones get remembered for years. Here\'s the difference — and how to get it right every time.',
+    body: `
+      <p>You've received a bad compliment. You know the kind — "You're so great!" or "You did a good job!" It lands flat. It feels like the person said it because they had to, not because they meant it.</p>
+      <p>And you've probably received a great one too. The kind that made you feel actually seen — like someone paid attention to something specific about you that you hadn't even said out loud. Those ones stick with you forever.</p>
+      <h4>What makes a compliment land</h4>
+      <div class="tip-box"><h5>COMPLIMENTS THAT WORK</h5><ul><li>Specific — names exactly what you noticed</li><li>Sincere — you actually mean it</li><li>Personal — ties to their effort or character</li><li>Timely — said when it's relevant, not as an afterthought</li><li>Simple — doesn't come attached to a request</li></ul></div>
+      <div class="stat-callout"><div class="stat-num">∞</div><div class="stat-label">The specific compliment someone gave you that you still remember today</div></div>
+      <h4>The specific compliment formula</h4>
+      <p>It's a simple three-step process:</p>
+      <p><strong>1. Observe</strong> — What specifically did they do, say, or create that you noticed?</p>
+      <p><strong>2. Connect</strong> — What does it say about them? Their character, their effort, their skill?</p>
+      <p><strong>3. Say it</strong> — Put it together. "When you _____, it showed me _____." Then stop. Don't add anything after it. Let it land.</p>
+      <h4>How to receive one</h4>
+      <p>Here's the part most people miss: receiving a compliment well is just as important as giving one. When you deflect with "Oh it was nothing" or immediately give one back, you're actually making the other person regret saying it.</p>
+      <p>Try this instead: make eye contact, smile, and say "Thank you — that actually means a lot." Then let the moment sit. You don't have to say anything else.</p>
+    `
+  },
+  listening: {
+    color: '#E8F0FE', textColor: '#111', tag: 'ACTIVE LISTENING', emoji: '👂',
+    title: 'Are You Actually Listening?',
+    deck: 'Most people are thinking about what to say next while someone else is talking. That\'s not listening — and the person talking can usually tell.',
+    body: `
+      <p>Real listening is rarer than you think. Most of us are half-present — nodding along while our brain is already planning what to say next. The other person almost always feels it, even when they can't explain why.</p>
+      <h4>What real listening looks like</h4>
+      <div class='tip-box'><h5>REAL LISTENING ✓</h5><ul><li>Your full attention is on them, not your next line</li><li>You let pauses happen without rushing to fill them</li><li>You ask follow-up questions based on what they said</li><li>You remember what they told you later</li></ul></div>
+      <div class='stat-callout'><div class='stat-num'>25%</div><div class='stat-label'>of what someone says is what most people retain after a conversation</div></div>
+      <h4>The question that changes everything</h4>
+      <p>Instead of jumping to advice, try asking: "What's that been like for you?" It opens the conversation deeper than any advice could — and tells them you care about their experience, not just your response.</p>
+      <h4>Why listening builds trust fast</h4>
+      <p>People open up to those who actually listen. The more you do it, the more people want to talk to you — not because you say great things, but because they feel genuinely heard.</p>
+    `
+  },
+  room: {
+    color: '#FFF3E0', textColor: '#111', tag: 'SOCIAL AWARENESS', emoji: '👁️',
+    title: 'How to Read the Room',
+    deck: 'The most socially skilled people pick up on things others miss. It\'s not a gift — it\'s a skill you can actually train yourself to use.',
+    body: `
+      <p>Reading the room means noticing what's really happening beneath the surface — the energy, the tension, what someone's body is saying while their words say something else. Most people are too busy being in the moment to observe it. You can learn to do both.</p>
+      <h4>What to look for</h4>
+      <div class='tip-box'><h5>SIGNALS WORTH NOTICING</h5><ul><li>Energy level: is the room lighter or heavier than when you arrived?</li><li>Who's talking vs. who's gone quiet</li><li>Body language that doesn't match the words</li><li>Jokes that land flat or hit a nerve</li></ul></div>
+      <div class='stat-callout'><div class='stat-num'>3</div><div class='stat-label'>seconds — how long a real room check takes before you speak or join a group</div></div>
+      <h4>Practice this everywhere</h4>
+      <p>Before your next class or group, pause for three seconds and just observe. What's the vibe? Who seems comfortable and who doesn't? You don't have to do anything yet — just notice. The more you practice, the more automatic it becomes.</p>
+    `
+  },
+  apology: {
+    color: '#FCE4EC', textColor: '#111', tag: 'RELATIONSHIPS', emoji: '🌱',
+    title: 'The Art of a Real Apology',
+    deck: 'A bad apology can make things worse than no apology at all. Here\'s what separates a real one from one that makes people even more frustrated.',
+    body: `
+      <p>You've probably received a bad apology — the kind that starts with "I'm sorry you feel that way" or "I'm sorry, but..." and left you feeling worse. Bad apologies don't repair anything. Sometimes they damage trust further.</p>
+      <h4>Fake vs. real</h4>
+      <div class='tip-box'><h5>FAKE APOLOGY SIGNS ✗</h5><ul><li>"I'm sorry you feel that way" — puts it on them</li><li>"I'm sorry, but..." — the "but" cancels everything before it</li><li>Explaining your reasons before saying sorry</li><li>Demanding forgiveness right after</li></ul></div>
+      <div class='tip-box'><h5>REAL APOLOGY STRUCTURE ✓</h5><ul><li>Name what you did specifically — not vague</li><li>Acknowledge the impact, not just your intent</li><li>No "but" — full stop after the apology</li><li>Give them space to respond</li></ul></div>
+      <div class='stat-callout'><div class='stat-num'>0</div><div class='stat-label'>The number of times "but" should appear after "I'm sorry"</div></div>
+      <h4>Intent vs. impact</h4>
+      <p>"I didn't mean it that way" might be true — but it doesn't change how the other person felt. A real apology acknowledges both: "I didn't mean to hurt you, and I can see that I did."</p>
+    `
+  },
+  join: {
+    color: '#EDE7F6', textColor: '#111', tag: 'SOCIAL SKILLS', emoji: '🚪',
+    title: 'How to Join a Group Without Awkwardness',
+    deck: 'Walking up to a group mid-conversation is one of the most nerve-wracking social moments. There\'s a move that works almost every time.',
+    body: `
+      <p>Few things feel as exposed as walking up to a group that's already talking, laughing, mid-story — and trying to slot in. Most people either avoid it or barrel in too hard. There's a third option that works almost every time.</p>
+      <h4>The approach that works</h4>
+      <p>Don't try to immediately enter the conversation. Drift toward the group, stay slightly at the edge, and let it continue. You're there, but not demanding attention yet. The group will naturally acknowledge you — and they almost always do.</p>
+      <div class='stat-callout'><div class='stat-num'>30</div><div class='stat-label'>seconds of patience — that's usually all it takes before a group naturally opens up</div></div>
+      <h4>The entry move</h4>
+      <div class='tip-box'><h5>HOW TO JOIN ✓</h5><ul><li>Find the most welcoming face — usually on the edge of the group</li><li>Make eye contact and smile before saying anything</li><li>Comment on what they're talking about, not on yourself</li><li>Ask a question that invites more from them</li></ul></div>
+      <h4>What if it doesn't work?</h4>
+      <p>Sometimes a group really is in the middle of something private. That's not a rejection — it's timing. A simple "I'll let you all finish" and stepping back gracefully takes more confidence than forcing it.</p>
+    `
+  },
+  empathy: {
+    color: '#E0F7FA', textColor: '#111', tag: 'EMPATHY', emoji: '🫶',
+    title: 'When to Give Advice (and When to Just Listen)',
+    deck: 'Most of the time, people don\'t want your advice. They want something harder to give — and more valuable.',
+    body: `
+      <p>Someone comes to you with a problem. Your brain immediately starts solving it. But if they didn't ask for advice, there's a good chance they don't want it yet. What they usually want first is to feel like someone gets it.</p>
+      <h4>Ask before you answer</h4>
+      <p>Before you do anything, try this: "Do you want help thinking it through, or do you just need to vent?" It tells them you're paying attention to what they actually need — not just defaulting to fix-it mode.</p>
+      <div class='stat-callout'><div class='stat-num'>1</div><div class='stat-label'>question before you respond — "do you want to vent, or help thinking it through?"</div></div>
+      <h4>What empathy actually sounds like</h4>
+      <div class='tip-box'><h5>EMPATHY VS. ADVICE</h5><ul><li>Empathy: "That sounds really hard. How are you doing with it?"</li><li>Advice: "You should just tell them how you feel."</li><li>Empathy: "That makes sense — that's a lot to deal with."</li><li>Empathy doesn't fix the problem — it makes the person feel less alone in it</li></ul></div>
+      <h4>When advice actually helps</h4>
+      <p>Advice lands best after someone has felt heard and is ready to move from feeling to solving. Empathy first, advice only after. Skip the first part and your advice lands like criticism.</p>
+    `
+  },
+  eyecontact: {
+    color: '#FFF9C4', textColor: '#111', tag: 'CONNECTION', emoji: '👀',
+    title: 'The Eye Contact Sweet Spot',
+    deck: 'Too little feels cold. Too much feels intense. Here\'s how to find the spot that actually connects people to you.',
+    body: `
+      <p>Eye contact is one of the most powerful social tools you have — and one of the most misused. Too little and people read you as uninterested or unconfident. Too much and they feel studied or uncomfortable. The sweet spot is in between, and it's learnable.</p>
+      <h4>What the research says</h4>
+      <div class='stat-callout'><div class='stat-num'>60%</div><div class='stat-label'>of a conversation is comfortable — that's the zone most people feel connected without feeling stared at</div></div>
+      <h4>The 60% rule</h4>
+      <p>Aim to hold eye contact about 60% of the time when you're talking and closer to 80% when you're listening. Breaking eye contact naturally — by glancing briefly to the side or down — is totally normal. It signals you're thinking, not avoiding. Breaking it by looking at your phone signals something else entirely.</p>
+      <h4>What your eyes say when you're not making contact</h4>
+      <div class='tip-box'><h5>WHAT YOUR EYE DIRECTION SIGNALS</h5><ul><li>Looking up: thinking, remembering</li><li>Looking to the side: distracted or checking out</li><li>Looking down: embarrassed, withdrawn, or processing</li><li>Phone or screen: this is not a priority</li></ul></div>
+      <h4>Warm vs. intense eye contact</h4>
+      <p>The difference between warm eye contact and intense eye contact isn't just duration — it's your face. Relaxed eyes with a slight softening around them feel warm. Wide, unblinking eyes feel like a stare. Relax your face and eye contact becomes a tool for connection, not intimidation.</p>
+    `
+  },
+  sayno: {
+    color: '#F3E5F5', textColor: '#111', tag: 'ASSERTIVENESS', emoji: '🛑',
+    title: 'How to Say No Without Losing Friends',
+    deck: 'Saying yes when you mean no doesn\'t make you a good friend. It makes you a resentful one — and people can feel that.',
+    body: `
+      <p>Saying no feels risky. It feels like rejection, like letting people down, like making things awkward. So most people say yes instead — and then feel frustrated, overwhelmed, or walked on. Here's the thing: the ability to say no is one of the most important skills you can build, for yourself and for the people around you.</p>
+      <h4>Why no is actually kind</h4>
+      <p>When you say yes and don't mean it, you're not protecting the relationship. You're building quiet resentment. A real no — delivered with warmth — is more honest and more respectful than a yes you can't back up.</p>
+      <div class='stat-callout'><div class='stat-num'>0</div><div class='stat-label'>reasons you need to give for saying no to something that doesn't feel right</div></div>
+      <h4>How to say no without drama</h4>
+      <div class='tip-box'><h5>NO THAT WORKS ✓</h5><ul><li>"I can't do that one, but I appreciate you asking."</li><li>"That doesn't work for me right now."</li><li>"I'm going to sit this one out."</li><li>"That's not something I want to do." (Full stop. No need to add more.)</li></ul></div>
+      <h4>What happens when you say no</h4>
+      <p>Here's what actually happens when you say no with confidence: most people respect it. The ones who don't, or who make you feel guilty for it, are telling you something important about how they see the relationship. That information is valuable.</p>
+    `
+  },
+  digital: {
+    color: '#E8EAF6', textColor: '#111', tag: 'DIGITAL LIFE', emoji: '📱',
+    title: 'Texting vs. Talking: When Digital Gets Complicated',
+    deck: 'Some conversations should never happen over text. Here\'s how to know the difference — and what your digital habits actually say about you.',
+    body: `
+      <p>Texting has changed how we fight, how we apologize, how we show up for people — and not always for the better. The problem isn't digital communication itself. It's using digital communication for things it was never built to handle.</p>
+      <h4>What text can't do</h4>
+      <div class='tip-box'><h5>CONVERSATIONS THAT BELONG IN PERSON</h5><ul><li>Serious apologies — they need a face</li><li>Breaking up or ending a friendship</li><li>Telling someone something hard</li><li>Resolving a real conflict</li><li>Anything where tone matters (which is almost everything)</li></ul></div>
+      <div class='stat-callout'><div class='stat-num'>93%</div><div class='stat-label'>of communication is nonverbal — none of that travels over text</div></div>
+      <h4>The read receipt problem</h4>
+      <p>Read receipts have made "leaving someone on read" a whole emotional event. Here's a helpful reframe: seeing a read receipt doesn't tell you anything about how the person feels — it just tells you they saw the message. People aren't always in a position to respond right when they read something. That's not a statement about you.</p>
+      <h4>What your texting habits say</h4>
+      <p>How you text — how fast, how much, how often you check in — tells people a lot about your anxiety level and your attachment style, often more than you intend. The best texters are intentional: they're warm and consistent, not compulsive or avoidant.</p>
+    `
+  },
+  celebrate: {
+    color: '#FFF8E1', textColor: '#111', tag: 'KINDNESS', emoji: '🎉',
+    title: 'How to Actually Celebrate Other People',
+    deck: 'Most people are secretly competitive. The ones who genuinely aren\'t are magnetic. Here\'s the difference — and how to get there.',
+    body: `
+      <p>Someone gets the thing you wanted. The promotion. The recognition. The relationship. The score. What happens inside you in that moment says a lot about where you are. And the good news is that the ability to genuinely celebrate others is completely learnable.</p>
+      <h4>Why it's hard</h4>
+      <p>It's hard because other people's wins can feel like evidence of your own falling behind. That's a comparison trap, and almost everyone falls into it. The first step out of it is just noticing when it happens, without judging yourself for it.</p>
+      <div class='stat-callout'><div class='stat-num'>1</div><div class='stat-label'>specific thing you name about their win makes your celebration feel real, not generic</div></div>
+      <h4>What genuine celebration looks like</h4>
+      <div class='tip-box'><h5>HOW TO CELEBRATE SOMEONE FOR REAL</h5><ul><li>Name the specific thing they did that led to the win</li><li>Ask them how they feel about it, not just what happened</li><li>Follow up later — "how's that going?"</li><li>Tell other people about their win when they're not there</li></ul></div>
+      <h4>The abundance mindset shift</h4>
+      <p>Genuinely celebrating others gets easier when you stop seeing life as a competition with a fixed number of wins. Someone else's success doesn't take anything from you. And the more you celebrate others, the more they want to celebrate you back.</p>
+    `
+  },
+  trust: {
+    color: '#E8F5E9', textColor: '#111', tag: 'TRUST', emoji: '🤝',
+    title: 'How Trust Actually Gets Built (and Broken)',
+    deck: 'Trust isn\'t given all at once. It\'s built in tiny moments over time — and it can be lost in them too.',
+    body: `
+      <p>Most people think trust is something you give to someone because they've earned it in one big moment. But that's not how it actually works. Trust is built in a thousand tiny moments: the small promise you kept, the thing you didn't say behind someone's back, the time you showed up when you didn't have to.</p>
+      <h4>The trust equation</h4>
+      <div class='tip-box'><h5>WHAT BUILDS TRUST</h5><ul><li>Following through on small things consistently</li><li>Keeping what people tell you to yourself</li><li>Being honest even when it's uncomfortable</li><li>Showing up when it's not convenient</li><li>Not talking about people behind their backs</li></ul></div>
+      <div class='stat-callout'><div class='stat-num'>10x</div><div class='stat-label'>longer it takes to rebuild trust than to break it — small moments in both directions add up fast</div></div>
+      <h4>How trust breaks</h4>
+      <div class='tip-box'><h5>WHAT BREAKS TRUST</h5><ul><li>Saying one thing and doing another</li><li>Sharing what people told you in confidence</li><li>Not showing up when you said you would</li><li>Talking about people differently when they're not there</li></ul></div>
+      <h4>Rebuilding after a break</h4>
+      <p>Trust can be rebuilt, but it takes longer than it took to build the first time, and it requires consistency over time — not one big gesture. If you broke someone's trust, the question isn't what you can do to fix it fast. It's what you can do consistently to show you've actually changed.</p>
+    `
+  },
+  gratitude: {
+    color: '#FFF3E0', textColor: '#111', tag: 'MINDSET', emoji: '🌟',
+    title: 'Why Gratitude Changes Everything',
+    deck: 'Gratitude isn\'t just about being polite. Research shows it rewires your brain — and transforms how the people around you experience you.',
+    body: `
+      <p>Gratitude has a reputation problem. It sounds like a self-help buzzword, something you write in a journal and forget. But the research on gratitude is actually pretty wild. It's one of the few things that consistently makes people happier, more connected, and more liked — all at once.</p>
+      <h4>What gratitude actually does</h4>
+      <div class='stat-callout'><div class='stat-num'>23%</div><div class='stat-label'>lower stress hormones in people who regularly practice noticing what's going well</div></div>
+      <h4>The social power of expressed gratitude</h4>
+      <p>Here's the part most people miss: gratitude is most powerful when it's expressed, not just felt. When you tell someone specifically what they did that helped you and why it mattered, it doesn't just make them feel good — it deepens the relationship. It signals that you pay attention, that you notice, that you're the kind of person who doesn't take things for granted.</p>
+      <div class='tip-box'><h5>WHAT EXPRESSED GRATITUDE SOUNDS LIKE</h5><ul><li>"When you did _____, it actually meant a lot because _____"</li><li>"I've been thinking about what you said last week. It really helped."</li><li>"I don't think I ever said thank you for _____, but I should have."</li></ul></div>
+      <h4>Gratitude vs. flattery</h4>
+      <p>Flattery is about making someone feel good in the moment. Gratitude is about naming something real. People can tell the difference immediately. Gratitude builds trust. Flattery feels hollow after a few seconds.</p>
+    `
+  },
+  gossip: {
+    color: '#FCE4EC', textColor: '#111', tag: 'RELATIONSHIPS', emoji: '🤫',
+    title: 'The Truth About Gossip',
+    deck: 'Gossip feels like connection. But what it actually creates is distance — from the people you gossip about and, eventually, from the people you gossip with.',
+    body: `
+      <p>Gossip is everywhere. It feels like bonding. You share something about someone else, the other person leans in, you both feel close for a moment. That's real. But what's also real is what it costs you over time.</p>
+      <h4>What gossip actually signals</h4>
+      <p>When you gossip with someone, you feel bonded. But here's what they're also thinking: if this person talks about others to me, they talk about me to others. The closer you get to a gossip, the less you trust them. It's the fundamental paradox: gossip creates temporary connection and permanent distance.</p>
+      <div class='stat-callout'><div class='stat-num'>90%</div><div class='stat-label'>of people say they trust someone less after hearing them gossip about a mutual friend</div></div>
+      <h4>What to do instead</h4>
+      <div class='tip-box'><h5>WHEN YOU WANT TO VENT</h5><ul><li>Vent about the situation, not the person's character</li><li>Say what you need — "I just need to be heard" or "help me figure this out"</li><li>Keep it to one person you deeply trust</li><li>Ask yourself: would I say this if they were here?</li></ul></div>
+      <h4>The reputation of the person who doesn't gossip</h4>
+      <p>Here's something worth noticing: the people known for not gossiping are almost always the most trusted people in a group. Everyone goes to them. Everyone tells them things. That trust is worth more than any moment of connection gossip can create.</p>
+    `
+  },
+  askhelp: {
+    color: '#E3F2FD', textColor: '#111', tag: 'VULNERABILITY', emoji: '🙋',
+    title: 'Asking for Help Is a Strength',
+    deck: 'Most people think asking for help makes them look weak. Research consistently shows the opposite — it builds connection, trust, and respect.',
+    body: `
+      <p>Asking for help is one of the hardest things socially. It feels like admitting you can't handle something. It feels like burdening someone. It feels risky. But here's what the research keeps showing: people like you more after you ask them for help, not less.</p>
+      <h4>Why asking for help works</h4>
+      <p>When you ask someone for help, you're doing a few things at once: you're telling them you trust them, you're giving them an opportunity to feel useful, and you're showing you're not performing or pretending. All of those things make people want to be closer to you, not farther.</p>
+      <div class='stat-callout'><div class='stat-num'>+</div><div class='stat-label'>People consistently rate those who ask for help as more likeable and more competent, not less</div></div>
+      <h4>How to ask well</h4>
+      <div class='tip-box'><h5>ASKING FOR HELP THAT ACTUALLY WORKS</h5><ul><li>Be specific about what you need — vague asks are hard to fulfill</li><li>Give them an easy out: "only if you have time"</li><li>Say why you're asking them specifically</li><li>Thank them specifically afterward, not generically</li></ul></div>
+      <h4>The connection it creates</h4>
+      <p>Helping someone creates a bond. When you let someone help you, you're giving them that experience. The people who can ask for help — without shame and without overpowering — build the strongest relationships.</p>
+    `
+  },
+  confidence: {
+    color: '#E8F5E9', textColor: '#111', tag: 'CONFIDENCE', emoji: '✨',
+    title: 'Confidence vs. Arrogance: The Real Difference',
+    deck: 'Confident people make the people around them feel good. Arrogant people make others feel small. Here\'s what actually separates them — and how to build the right one.',
+    body: `
+      <p>Confidence and arrogance look similar from the outside but feel completely different when you're on the receiving end. Confidence draws people in. Arrogance pushes them away. And the gap between the two comes down to one thing: where your energy is directed.</p>
+      <h4>The core difference</h4>
+      <p>Confidence is focused outward — it's comfort in yourself that shows up as warmth and ease with others. Arrogance is focused inward — it's insecurity that shows up as the need to be seen as the best, the smartest, or the most important person in the room.</p>
+      <div class='tip-box'><h5>CONFIDENCE LOOKS LIKE</h5><ul><li>Celebrating others' wins without feeling threatened</li><li>Admitting you don't know something</li><li>Staying calm when challenged</li><li>Not needing to be the loudest in the room</li></ul></div>
+      <div class='tip-box'><h5>ARROGANCE LOOKS LIKE</h5><ul><li>One-upping others' stories</li><li>Needing to be right even when it doesn't matter</li><li>Interrupting to redirect attention back to yourself</li><li>Dismissing others' ideas before hearing them out</li></ul></div>
+      <div class='stat-callout'><div class='stat-num'>0</div><div class='stat-label'>Truly confident people have zero need to make others feel small</div></div>
+    `
+  },
+  feedback: {
+    color: '#F3E5F5', textColor: '#111', tag: 'GROWTH', emoji: '💡',
+    title: 'How to Give Feedback Without Ruining a Friendship',
+    deck: 'Honest feedback is one of the most caring things you can do — when you do it right. Done wrong, it can end a relationship. Here\'s the difference.',
+    body: `
+      <p>Most people avoid giving honest feedback because they're afraid of how it'll land. So they stay silent, build resentment, or give watered-down feedback that doesn't actually help. The irony is that real feedback — when given with care — is one of the most bonding things you can do with someone.</p>
+      <h4>Ask first</h4>
+      <p>The most underused move in feedback: "Can I share something with you?" It gives the other person agency. They're no longer receiving unsolicited critique — they're part of the conversation. That one question changes the entire dynamic.</p>
+      <div class='stat-callout'><div class='stat-num'>1</div><div class='stat-label'>question — "can I share something with you?" — changes everything about how feedback lands</div></div>
+      <h4>The structure that works</h4>
+      <div class='tip-box'><h5>FEEDBACK THAT ACTUALLY HELPS</h5><ul><li>Name the specific thing, not their character</li><li>Say the impact: "when you did X, it made Y happen"</li><li>Ask a question instead of prescribing a fix</li><li>End with what you believe they're capable of</li></ul></div>
+      <h4>What makes feedback feel like care</h4>
+      <p>The difference between feedback that feels like criticism and feedback that feels like care is almost entirely in your intent — and people can feel it. If you're giving feedback because you want them to succeed, they'll feel it. If you're giving it because you need to be right, they'll feel that too.</p>
+    `
+  }
+};
+
+let currentArticleSource = 'articles';
+function openArticle(id) {
+  currentArticleSource = document.querySelector('.page.active').id;
+  const a = articles[id];
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-hero" style="background:${a.color}">${a.emoji}</div>
+    <div class="detail-content">
+      <div class="detail-label" style="background:${a.color};color:${a.textColor}">${a.tag}</div>
+      <h1 class="detail-title">${a.title}</h1>
+      <p class="detail-deck">${a.deck}</p>
+      <div class="detail-body">${a.body}</div>
+    </div>
+  `;
+  showPage('article-detail', null);
+}
+function goBackFromArticle() {
+  showPage(currentArticleSource, null);
+  document.querySelector(`.nav-links button:nth-child(${currentArticleSource==='cover'?1:currentArticleSource==='articles'?2:3})`).classList.add('active');
+}
+
+// ---- QUIZZES ----
+const quizzes = {
+  friend: {
+    emoji: '🤝',
+    title: 'What Kind of Friend Are You?',
+    desc: 'Answer honestly — there are no perfect scores here, just honest ones. This quiz is based on real research about friendship and what makes relationships last.',
+    questions: [
+      { q: 'Your friend texts you that they\'re having a rough week. What do you do?', opts: [{t:'Check in right away and ask what\'s going on',v:'loyal'},{t:'Send a quick "hope it gets better" and move on',v:'casual'},{t:'Wait to see if they bring it up in person',v:'reserved'},{t:'Invite them to hang out to take their mind off it',v:'fun'}] },
+      { q: 'A friend tells you something in confidence. Later, another friend asks about it. You...', opts: [{t:'Keep it completely private — no exceptions',v:'loyal'},{t:'Share a little, since it\'s not that big a deal',v:'casual'},{t:'Change the subject and don\'t confirm or deny',v:'reserved'},{t:'Tell the other person to ask directly',v:'fun'}] },
+      { q: 'Your best friend makes a decision you think is a bad idea. You...', opts: [{t:'Tell them honestly what you think, then support them anyway',v:'loyal'},{t:'Tell them it\'ll be fine to avoid conflict',v:'casual'},{t:'Wait to see how it plays out before saying anything',v:'reserved'},{t:'Help them make the best of it and move forward',v:'fun'}] },
+      { q: 'When a friend is going through something hard, you tend to...', opts: [{t:'Show up consistently, even when it\'s been a while',v:'loyal'},{t:'Reach out once and then give them space',v:'casual'},{t:'Not know what to say, so you say nothing',v:'reserved'},{t:'Try to find ways to make them laugh or distract them',v:'fun'}] },
+      { q: 'How do you usually make new friends?', opts: [{t:'Slowly — but the ones I make tend to stick',v:'loyal'},{t:'Easily — I talk to everyone',v:'fun'},{t:'Through shared activities or interests',v:'reserved'},{t:'I don\'t try too hard, it just happens',v:'casual'}] }
+    ],
+    results: {
+      loyal: { emoji:'🛡️', title:'The Loyal One', desc:'When you\'re someone\'s friend, you really mean it. You show up, keep secrets, and stick around through the hard stuff. The people in your life are lucky to have you — even if you don\'t always say the right thing perfectly.', strengths:['You remember what people tell you','You\'re the person they call when things get real','You\'re consistent — not just there for the fun parts','You take loyalty seriously as a value'] },
+      casual: { emoji:'☀️', title:'The Easygoing One', desc:'You make friends effortlessly and bring good energy everywhere you go. The challenge is going deeper — not every friendship needs to be intense, but the ones that matter usually need more than easy vibes.', strengths:['You\'re easy to be around and low drama','You bring people together','You adapt well to different social situations','You don\'t hold grudges'] },
+      reserved: { emoji:'🌙', title:'The Deep One', desc:'You take friendship seriously and don\'t give it out lightly. You\'re thoughtful, observant, and loyal once you let someone in. The challenge is letting people know you\'re there — sometimes people need a signal that you care.', strengths:['You\'re a great listener','Your friendships tend to go deep when they form','You\'re not fake — people always know where they stand','You\'re the friend who notices the small things'] },
+      fun: { emoji:'⚡', title:'The Fun One', desc:'You make every hang feel like an event and you\'re genuinely good at bringing people joy. The growth edge: showing up in the quiet moments too, not just the highlights. That\'s what turns fun into real.', strengths:['You make people feel good when you\'re around','You\'re the reason people want to hang out','You can lift the mood in almost any room','You\'re generous with your energy and time'] }
+    }
+  },
+  style: {
+    emoji: '💬',
+    title: 'What\'s Your Conversation Style?',
+    desc: 'The way you communicate says a lot about how you connect. Find out your natural conversation style and what it means for your relationships.',
+    questions: [
+      { q: 'You\'re at a party where you don\'t know many people. You...', opts: [{t:'Find someone interesting and go deep with one conversation',v:'deep'},{t:'Work the room and talk to as many people as you can',v:'spark'},{t:'Stick with the people you came with',v:'selective'},{t:'Observe for a while before engaging',v:'thoughtful'}] },
+      { q: 'When someone is telling you a long story, you tend to...', opts: [{t:'Ask follow-up questions to understand better',v:'deep'},{t:'Share a related story of your own when there\'s a pause',v:'spark'},{t:'Listen carefully and wait for them to finish',v:'thoughtful'},{t:'Get a bit restless if it goes too long',v:'selective'}] },
+      { q: 'You\'re most comfortable in conversation when...', opts: [{t:'It\'s one-on-one and you can go somewhere real',v:'deep'},{t:'There\'s a big group and the energy is high',v:'spark'},{t:'You know and trust the people you\'re with',v:'selective'},{t:'You have time to think before you respond',v:'thoughtful'}] },
+      { q: 'When you disagree with someone, you usually...', opts: [{t:'Say what you think calmly and hear them out',v:'thoughtful'},{t:'Get excited debating it — it\'s fun to you',v:'spark'},{t:'Hold back unless it really matters',v:'selective'},{t:'Want to understand their perspective before responding',v:'deep'}] },
+      { q: 'After a long social event, you usually feel...', opts: [{t:'Energized — you love being around people',v:'spark'},{t:'Okay, but ready for quiet',v:'thoughtful'},{t:'Drained and need to recharge alone',v:'selective'},{t:'It depends on who you spent time with',v:'deep'}] }
+    ],
+    results: {
+      deep: { emoji:'🌊', title:'The Deep Diver', desc:'You\'re not interested in surface-level small talk — you want to know what people actually think and feel. You make people feel genuinely heard, and your conversations tend to go somewhere real. The growth edge: getting comfortable with lighter moments too.', strengths:['You make people feel seen and understood','Your conversations go somewhere that matters','You\'re a naturally strong listener','You build real trust quickly in one-on-one settings'] },
+      spark: { emoji:'🔥', title:'The Spark', desc:'You light up any room you\'re in and can talk to basically anyone. You\'re energetic, engaging, and genuinely good at starting conversations. The growth edge: going deeper in the connections that matter most to you.', strengths:['You make people feel welcome and included','You can find common ground with almost anyone','You bring energy that makes others comfortable','You\'re great at breaking the ice'] },
+      selective: { emoji:'💎', title:'The Selective', desc:'You\'re thoughtful about who you open up to — and when you do, those people know it means something. You\'re not performing in conversations; you\'re real. The growth edge: signaling warmth more visibly to new people.', strengths:['Your friendships and conversations are genuinely meaningful','People know they can trust what you say','You\'re consistent and present when you\'re engaged','You\'re not faking it — ever'] },
+      thoughtful: { emoji:'🌙', title:'The Thoughtful One', desc:'You process before you speak and your words actually mean something because of it. People may misread your quiet as distance — but those who know you know you\'re the most present person in the room.', strengths:['Your words carry weight because you choose them carefully','You\'re a genuinely good listener','You pick up on things others miss','You\'re calm under pressure in hard conversations'] }
+    }
+  },
+  conflict: {
+    emoji: '🌊',
+    title: 'How Do You Handle Conflict?',
+    desc: 'Nobody loves conflict — but how you handle it says everything about your emotional intelligence. Find out your default style and what to do with it.',
+    questions: [
+      { q: 'Someone says something that hurts your feelings. What\'s your first instinct?', opts: [{t:'Say something immediately — I want them to know',v:'direct'},{t:'Hold it in and act like everything\'s fine',v:'avoid'},{t:'Get quiet and pull back a little',v:'withdraw'},{t:'Figure out how to bring it up calmly later',v:'calm'}] },
+      { q: 'Two of your friends are arguing in front of you. You...', opts: [{t:'Try to help them talk it through',v:'calm'},{t:'Stay out of it — not your business',v:'avoid'},{t:'Get anxious and uncomfortable',v:'withdraw'},{t:'Take a side and get involved',v:'direct'}] },
+      { q: 'You were wronged by someone and they haven\'t apologized. After a week, you...', opts: [{t:'Bring it up — I need it resolved',v:'direct'},{t:'Let it go even though it still bothers me',v:'avoid'},{t:'Still feel distant from them without saying why',v:'withdraw'},{t:'Find a calm moment to have the conversation',v:'calm'}] },
+      { q: 'When an argument gets emotional and heated, you tend to...', opts: [{t:'Match the energy — it\'s hard to stay neutral',v:'direct'},{t:'Shut down and go quiet',v:'withdraw'},{t:'Try to calm things down even if it\'s not about me',v:'calm'},{t:'Agree to end it even if nothing was resolved',v:'avoid'}] },
+      { q: 'After a conflict is resolved, you...', opts: [{t:'Feel relieved and move forward easily',v:'calm'},{t:'Might still feel weird for a while even if it\'s "over"',v:'withdraw'},{t:'Can usually let it go pretty quickly',v:'direct'},{t:'Sometimes worry it will come up again',v:'avoid'}] }
+    ],
+    results: {
+      direct: { emoji:'⚡', title:'The Direct One', desc:'You say what you need to say and don\'t let things fester. That\'s a real strength — but the growth edge is delivering hard things with more warmth. The way you say it matters as much as that you said it.', strengths:['You don\'t let things build up into bigger problems','People always know where they stand with you','You\'re not afraid to have hard conversations','You value honesty and directness in others too'] },
+      avoid: { emoji:'☁️', title:'The Peacekeeper', desc:'You hate conflict and will do a lot to avoid it — including sometimes swallowing things that actually need to be said. You make situations comfortable, but the growth edge is learning that some discomfort now saves a lot more pain later.', strengths:['You\'re not reactive or dramatic','You bring calm to tense situations','You\'re easy to get along with','People feel safe around you'] },
+      withdraw: { emoji:'🌙', title:'The Withdrawer', desc:'When things get hard, you go quiet. It\'s a protective instinct — but people sometimes can\'t tell the difference between "I need space" and "I\'m done with you." The growth edge: a brief signal that you\'re okay and just need time.', strengths:['You rarely say things you regret in the moment','You process deeply before reacting','You\'re not dramatic or explosive','You care about relationships enough not to damage them'] },
+      calm: { emoji:'🏔️', title:'The Calm One', desc:'You have a remarkable ability to stay regulated even when things get heated — and that makes you someone people want around when things get real. Keep building that skill. It\'s one of the most powerful ones you can have.', strengths:['You can have hard conversations without it becoming a fight','You hold space for other people\'s emotions','You think before you react','People trust you in tense moments'] }
+    }
+  },
+  listen: {
+    emoji: '👂',
+    title: 'Are You Actually a Good Listener?',
+    desc: 'Real listening is a skill, not a personality type. Answer honestly — this quiz shows you where you are and where you can grow.',
+    questions: [
+      { q: 'Your friend starts telling you about their day. You...', opts: [{t:'Listen closely and ask what happened next',v:'present'},{t:'Listen but start thinking about what you\'ll share',v:'partial'},{t:'Wait for a pause to jump in with your own story',v:'responsive'},{t:'Find it hard to stay focused if it goes long',v:'growing'}] },
+      { q: 'Someone tells you about a problem. Your first instinct is to...', opts: [{t:'Ask what it\'s been like for them',v:'present'},{t:'Help them figure out a solution',v:'responsive'},{t:'Share a time you had something similar',v:'partial'},{t:'Wonder what they want from you',v:'growing'}] },
+      { q: 'When there\'s a pause in conversation, you...', opts: [{t:'Let it sit and wait for them to continue',v:'present'},{t:'Ask a follow-up question based on what they said',v:'present'},{t:'Jump in with a related story',v:'responsive'},{t:'Feel awkward and try to fill it fast',v:'partial'}] },
+      { q: 'How well do you remember what people told you before?', opts: [{t:'Really well — it matters to me',v:'present'},{t:'Decent for the important stuff',v:'partial'},{t:'Not that great honestly',v:'growing'},{t:'I often need to be reminded',v:'growing'}] },
+      { q: 'During a conversation, most of your mental energy is on...', opts: [{t:'What they\'re saying and how they seem',v:'present'},{t:'Somewhere in between',v:'partial'},{t:'What I\'ll say next',v:'responsive'},{t:'Whether I\'m coming across well',v:'growing'}] }
+    ],
+    results: {
+      present: { emoji:'🌊', title:'The Real Listener', desc:'You genuinely focus on people when they talk. You let them finish, ask real questions, and remember what they said. That kind of attention is rarer than you think — and people feel it.', strengths:['You make people feel genuinely heard','You ask questions that go deeper','You notice when something is off','People trust you with the real stuff'] },
+      responsive: { emoji:'⚡', title:'The Engaged One', desc:'You\'re energized by conversation and love to connect through sharing. The growth edge: making more space for the other person before jumping in. The conversation gets richer when both sides have room.', strengths:['You bring energy to conversations','You connect through storytelling','You\'re easy and fun to talk to','You respond quickly and naturally'] },
+      partial: { emoji:'☁️', title:'The Split-Focus One', desc:'You care about conversations — but your mind sometimes wanders to what you\'ll say next. That\'s incredibly common. Even small shifts in focus make a noticeable difference to the person you\'re with.', strengths:['You care enough to be present','You try to stay engaged','You have the foundation — it just needs practice','You\'re aware of the conversation even when distracted'] },
+      growing: { emoji:'🌱', title:'The Growing Listener', desc:'Listening is a skill, not something you either have or don\'t. The fact that you\'re here means you care about getting better — and that is actually the most important part.', strengths:['You\'re honest with yourself, which is rare','You notice when you haven\'t been fully present','You care enough to work on it','You have room to grow in ways others don\'t'] }
+    }
+  },
+  empath: {
+    emoji: '🫶',
+    title: 'What\'s Your Empathy Style?',
+    desc: 'Empathy is not one thing. There are different ways people tune in to others — find out what yours is.',
+    questions: [
+      { q: 'A friend is upset about something that seems minor to you. What do you do?', opts: [{t:'Take it seriously because it matters to them',v:'feels'},{t:'Help them see the bigger picture',v:'thinks'},{t:'Acknowledge it and move toward solutions',v:'solves'},{t:'Not sure what to say, so you say little',v:'quiet'}] },
+      { q: 'When something bad happens to someone, your first thought is...', opts: [{t:'How must that feel for them',v:'feels'},{t:'What led to this',v:'thinks'},{t:'What can be done about it',v:'solves'},{t:'I\'m not sure what to say',v:'quiet'}] },
+      { q: 'When a friend is venting, you feel most useful when you...', opts: [{t:'Are just there and let them feel heard',v:'feels'},{t:'Ask questions that help them understand what happened',v:'thinks'},{t:'Help them figure out the next step',v:'solves'},{t:'Give them honest feedback even when it\'s hard',v:'quiet'}] },
+      { q: 'You\'re more moved by...', opts: [{t:'Seeing someone in pain',v:'feels'},{t:'Understanding why they\'re in pain',v:'thinks'},{t:'Knowing there\'s a path forward for them',v:'solves'},{t:'Personal connection to the situation',v:'quiet'}] },
+      { q: 'What do people tend to come to you for?', opts: [{t:'To feel understood',v:'feels'},{t:'To get a clear read on a situation',v:'thinks'},{t:'To figure out what to do next',v:'solves'},{t:'For honest, unfiltered feedback',v:'quiet'}] }
+    ],
+    results: {
+      feels: { emoji:'💛', title:'The Heart', desc:'You feel with people before you think or solve. That\'s a rare kind of empathy — people feel genuinely safe with you because you meet them where they are, not where you think they should be.', strengths:['People feel seen and not judged around you','You notice emotional shifts others miss','You hold space without needing to fix things','You make it safe for people to be honest'] },
+      thinks: { emoji:'🔍', title:'The Understander', desc:'You empathize by trying to deeply get what someone is going through. You ask the questions that help people understand themselves better — and that\'s a form of care most people never get.', strengths:['You help people make sense of their own experiences','You ask questions others don\'t think to ask','Your empathy leads to real clarity','People leave knowing more than when they arrived'] },
+      solves: { emoji:'🛠️', title:'The Helper', desc:'Your empathy drives you toward action. You care deeply, and that care comes out as wanting to make things better. The growth edge: sometimes people need to feel heard before they\'re ready for the fix.', strengths:['Your care shows up as real, concrete help','You move on a problem rather than sitting with it','People trust you to follow through','You bring calm and direction to hard situations'] },
+      quiet: { emoji:'💎', title:'The Honest One', desc:'You show up with truth — which is its own form of care. The growth edge is leading with warmth before the honesty, so people hear it the way you mean it. Your feedback means something precisely because you don\'t give it lightly.', strengths:['Your words carry real weight','People trust that you mean what you say','You\'re not fake — ever','Your feedback is remembered long after others\' is forgotten'] }
+    }
+  },
+  comfortzone: {
+    emoji: '🌍',
+    title: 'What\'s Your Social Energy Type?',
+    desc: 'How you get energy from (or spend it on) people says a lot about how to design your social life. No type is better than another — knowing yours just helps you work with it.',
+    questions: [
+      { q: 'After a big social event with lots of people, you feel...', opts: [{t:'Energized and want to keep going',v:'extro'},{t:'Good but ready for some quiet',v:'ambi'},{t:'Drained and need solo time to recharge',v:'intro'},{t:'It really depends on who was there',v:'situ'}] },
+      { q: 'Your ideal Saturday looks like...', opts: [{t:'Plans with people, the more the better',v:'extro'},{t:'One or two people I actually like',v:'intro'},{t:'A mix of solo time and social time',v:'ambi'},{t:'No plans — I decide in the moment',v:'situ'}] },
+      { q: 'At a party where you don\'t know anyone, you usually...', opts: [{t:'See it as a challenge and work the room',v:'extro'},{t:'Find one person to talk to and stick with them',v:'intro'},{t:'Float between small conversations',v:'ambi'},{t:'Read the room and go from there',v:'situ'}] },
+      { q: 'When you need to process something stressful, you...', opts: [{t:'Talk it through with someone right away',v:'extro'},{t:'Need time alone first, then maybe talk',v:'intro'},{t:'Do both depending on what it is',v:'ambi'},{t:'It depends entirely on the situation',v:'situ'}] },
+      { q: 'People would describe you as...', opts: [{t:'Outgoing and easy to get to know',v:'extro'},{t:'Quiet but deep once you open up',v:'intro'},{t:'Hard to put in a box',v:'ambi'},{t:'Different depending on the context',v:'situ'}] }
+    ],
+    results: {
+      extro: { emoji:'🔥', title:'The Extrovert', desc:'You get energy from people. Social situations fill your tank rather than drain it, and you tend to think out loud and process by talking. Your growth edge: building in solo time to process and recharge, even when you don\'t feel like you need it.', strengths:['You make people feel welcome and included fast','You\'re energized by new people and situations','You communicate naturally and openly','Social situations are your home base'] },
+      intro: { emoji:'🌙', title:'The Introvert', desc:'You recharge in solitude and get drained by sustained social time — especially with people you don\'t know well. That\'s not shyness; it\'s wiring. The depth of your connections makes up for the smaller number of them.', strengths:['Your friendships tend to run deep','You listen more than you talk','You bring calm and presence to conversations','You\'re not scattered by social noise'] },
+      ambi: { emoji:'☀️', title:'The Ambivert', desc:'You move fluidly between introverted and extroverted modes depending on your energy and who you\'re with. You\'re one of the most socially adaptable types — you can go deep one-on-one or hold your own in a group.', strengths:['You read rooms and people quickly','You adapt to different social situations','You can go deep or wide depending on what\'s needed','You balance talking and listening well'] },
+      situ: { emoji:'🧩', title:'The Situational One', desc:'Your social energy is highly context-dependent — some groups light you up and others drain you, and your mood and environment matter a lot. You\'re attuned to your surroundings in a way most people aren\'t.', strengths:['You read the room before engaging','You don\'t waste energy on the wrong situations','You\'re self-aware about what you need','You bring intentional energy when you\'re in'] }
+    }
+  },
+  pressure: {
+    emoji: '🛡️',
+    title: 'How Do You Handle Peer Pressure?',
+    desc: 'Peer pressure isn\'t always someone telling you to do something risky. Sometimes it\'s subtler than that — a look, a silence, a vibe. Find out how you handle it.',
+    questions: [
+      { q: 'Your friends want to do something you\'re not into. You...', opts: [{t:'Say so directly and suggest something else',v:'assertive'},{t:'Go along but let your feelings show',v:'passive'},{t:'Find a middle ground that works for everyone',v:'diplomatic'},{t:'Go, then feel resentful about it later',v:'passive'}] },
+      { q: 'Someone keeps pushing after you\'ve already said no. You...', opts: [{t:'Hold firm and repeat yourself calmly',v:'assertive'},{t:'Eventually give in to end the tension',v:'passive'},{t:'Ask why it matters so much to them',v:'diplomatic'},{t:'Get frustrated and either cave or blow up',v:'reactive'}] },
+      { q: 'You\'re somewhere you don\'t want to be, doing something you don\'t want to do. You...', opts: [{t:'Find a way to leave gracefully',v:'assertive'},{t:'Stay and white-knuckle it',v:'passive'},{t:'Find the least bad version of the situation',v:'diplomatic'},{t:'Make it obvious you\'re unhappy',v:'reactive'}] },
+      { q: 'When you feel pressured, your body usually...', opts: [{t:'Stays pretty steady — pressure doesn\'t get to me much',v:'assertive'},{t:'Tenses up but I push through',v:'passive'},{t:'Gives me a signal I\'ve learned to notice',v:'diplomatic'},{t:'Gets hot or tight before I even decide what to do',v:'reactive'}] },
+      { q: 'The hardest part of saying no is...', opts: [{t:'It\'s not that hard for me',v:'assertive'},{t:'Worrying they\'ll be upset',v:'passive'},{t:'Finding the right way to say it',v:'diplomatic'},{t:'Staying calm when I\'m feeling pushed',v:'reactive'}] }
+    ],
+    results: {
+      assertive: { emoji:'🛡️', title:'The Grounded One', desc:'You hold your position without needing to make it a confrontation. You can say no, stay no, and not feel guilty about it. That\'s a genuinely rare skill — and one people around you benefit from even when they don\'t realize it.', strengths:['You know what you will and won\'t do','You don\'t need approval to hold your ground','Your nos are taken seriously','You model healthy limits for the people around you'] },
+      passive: { emoji:'☁️', title:'The Accommodator', desc:'You hate tension so much that you sometimes sacrifice what you actually want. The irony: going along to avoid conflict usually creates internal conflict instead. The growth edge is learning that a calm no is almost never as bad as the one you were imagining.', strengths:['You\'re easy to get along with','You care about keeping peace','You rarely escalate situations','You\'re not impulsive or reactive'] },
+      diplomatic: { emoji:'🤝', title:'The Diplomat', desc:'You\'re skilled at finding middle ground — you can hold your position while also understanding theirs, and you look for solutions that work for everyone. The growth edge is making sure the middle you find actually includes what you need too.', strengths:['You can navigate social situations smoothly','You make people feel heard even when you disagree','You rarely burn bridges','You\'re creative about solutions'] },
+      reactive: { emoji:'⚡', title:'The Reactive One', desc:'Pressure hits your nervous system fast — before you\'ve had a chance to think. The growth edge is building a gap between feeling the pressure and responding to it. Even two breaths can change what you say next.', strengths:['You feel things strongly, which means you care','You\'re honest about your feelings','You\'re rarely passive-aggressive','You can read tension in a room immediately'] }
+    }
+  },
+  gratitudestyle: {
+    emoji: '🌟',
+    title: 'How Do You Show Appreciation?',
+    desc: 'Everyone feels and expresses gratitude differently. Find out how yours shows up — and how to make it land better for the people around you.',
+    questions: [
+      { q: 'When someone helps you, your first instinct is to...', opts: [{t:'Tell them directly how much it meant',v:'verbal'},{t:'Do something to return the favor',v:'action'},{t:'Remember it and bring it up later',v:'thoughtful'},{t:'Feel it deeply but not always say it',v:'quiet'}] },
+      { q: 'The most meaningful way someone could thank you is...', opts: [{t:'Saying something specific about what you did',v:'verbal'},{t:'Showing up for you when you need it',v:'action'},{t:'Remembering something you said months later',v:'thoughtful'},{t:'Just being there consistently, no big words needed',v:'quiet'}] },
+      { q: 'When you appreciate someone, you usually...', opts: [{t:'Tell them out loud or send a message',v:'verbal'},{t:'Do something nice for them without being asked',v:'action'},{t:'Look for the perfect moment to bring it up',v:'thoughtful'},{t:'Feel it strongly but struggle to say it',v:'quiet'}] },
+      { q: 'Your version of gratitude looks most like...', opts: [{t:'"I want you to know what you did really mattered to me"',v:'verbal'},{t:'Showing up early to help them before they ask',v:'action'},{t:'Bringing up their win weeks later in conversation',v:'thoughtful'},{t:'Staying quietly loyal and consistent over time',v:'quiet'}] },
+      { q: 'If you had to pick one, expressing appreciation feels...', opts: [{t:'Natural and important to do out loud',v:'verbal'},{t:'Better shown than said',v:'action'},{t:'Most meaningful when it\'s well-timed',v:'thoughtful'},{t:'Personal — something between you and you',v:'quiet'}] }
+    ],
+    results: {
+      verbal: { emoji:'💬', title:'The Expresser', desc:'You show appreciation by saying it — directly, specifically, and in the moment. People feel genuinely seen when you thank them because you name what they did and why it mattered. The growth edge: some people feel uncomfortable with direct appreciation and need you to soften the delivery.', strengths:['People know where they stand with you','Your thanks feels real, not generic','You make people feel seen and valued','You build closeness through direct expression'] },
+      action: { emoji:'🧰', title:'The Doer', desc:'You show appreciation through what you do, not what you say. You show up early, help without being asked, return favors without keeping score. That consistency is a form of gratitude most people never get. The growth edge: not everyone notices actions the way you do — sometimes they need to hear it too.', strengths:['Your appreciation shows up in real, concrete ways','People feel supported by your follow-through','You don\'t just say it — you prove it','You\'re the person who shows up'] },
+      thoughtful: { emoji:'🌙', title:'The Thoughtful One', desc:'You hold gratitude carefully and express it at exactly the right moment. When you bring something up weeks or months later, it means the world — because it shows you were paying attention all along. The growth edge: sometimes people need to hear it sooner, even imperfectly.', strengths:['Your appreciation lands with real weight','You notice things others forget quickly','You make people feel remembered','You express gratitude in ways that last'] },
+      quiet: { emoji:'🌱', title:'The Deep Feeler', desc:'You feel gratitude intensely but don\'t always express it out loud. The people close to you know how much you care — but newer people may not. The growth edge is finding small ways to let the feeling out before it stays only on the inside.', strengths:['Your loyalty is a form of deep gratitude','You feel things in a way others don\'t','You don\'t perform appreciation — it\'s real','The people you care about know it in how you show up'] }
+    }
+  },
+  stresschat: {
+    emoji: '🌡️',
+    title: 'How Do You Communicate Under Pressure?',
+    desc: 'Most people communicate pretty well when things are easy. It\'s when things get hard that patterns show up. Find out what yours is.',
+    questions: [
+      { q: 'When you\'re upset with someone, you tend to...', opts: [{t:'Address it directly but try to stay calm',v:'steady'},{t:'Pull back and go quiet until you\'ve processed',v:'withdraw'},{t:'Say more than I mean to and regret it later',v:'overshare'},{t:'Explain everything in detail hoping they\'ll get it',v:'overexplain'}] },
+      { q: 'Under stress, the words that come out of your mouth tend to be...', opts: [{t:'Measured — I slow down when things get tense',v:'steady'},{t:'Fewer than usual — I need to be alone first',v:'withdraw'},{t:'More intense than I actually mean',v:'overshare'},{t:'Long and over-explained',v:'overexplain'}] },
+      { q: 'After a hard conversation, you usually feel...', opts: [{t:'Mostly okay — I said what I meant',v:'steady'},{t:'Relieved it happened but drained',v:'withdraw'},{t:'Sometimes regret what I said',v:'overshare'},{t:'Not sure they understood what I was trying to say',v:'overexplain'}] },
+      { q: 'When someone pushes back on something you said, you...', opts: [{t:'Hear them out and either adjust or hold my ground calmly',v:'steady'},{t:'Shut down a little and need time to respond',v:'withdraw'},{t:'Get defensive and say more than I should',v:'overshare'},{t:'Try to explain my reasoning until they get it',v:'overexplain'}] },
+      { q: 'What\'s hardest for you in a tense conversation?', opts: [{t:'Nothing specific — I generally feel okay in them',v:'steady'},{t:'Being present before I\'ve had time to process',v:'withdraw'},{t:'Keeping my volume and intensity in check',v:'overshare'},{t:'Keeping it brief when it feels complex',v:'overexplain'}] }
+    ],
+    results: {
+      steady: { emoji:'🏔️', title:'The Steady Communicator', desc:'Under pressure, you slow down instead of speeding up. You can hold a hard conversation without it becoming a fight, and people trust you in tense moments because you stay grounded. Keep building this — it\'s one of the rarest and most valuable social skills.', strengths:['You can be in hard conversations without escalating','People trust your words because you choose them carefully','You can hold your position and hear others at the same time','You don\'t say things you have to take back'] },
+      withdraw: { emoji:'🌙', title:'The Processor', desc:'You need time before you can communicate well under pressure. That\'s not a flaw — it\'s wiring. The growth edge is signaling to people that you\'re not shutting them out: a simple "I need a minute, I\'m not done with this" keeps the door open while you process.', strengths:['You rarely say things you regret','You come back with more clarity than most','You protect relationships by not reacting impulsively','You process deeply before responding'] },
+      overshare: { emoji:'⚡', title:'The Intense One', desc:'When you\'re under pressure, the volume and intensity go up before you can stop them. You feel things strongly and they come out that way. The growth edge is building a one-breath pause — just one breath before responding when things get heated.', strengths:['You\'re not passive-aggressive or indirect','You say what you mean, even if it comes out loud','You feel things deeply, which means you care','You rarely let things build up into bigger issues'] },
+      overexplain: { emoji:'📦', title:'The Over-Explainer', desc:'Under pressure, you feel the need to make sure the other person fully understands every part of your reasoning — which often means saying a lot more than you need to. The growth edge: a shorter, clearer sentence often lands harder than a long one.', strengths:['You care deeply about being understood','You don\'t give up on a conversation easily','You\'re thorough and rarely leave things unsaid','You\'re invested in clarity and resolution'] }
+    }
+  }
+};
+
+let currentQuiz = 'friend';
+let currentQ = 0;
+let scores = {};
+let selectedAns = null;
+
+function selectQuiz(id, btn) {
+  currentQuiz = id;
+  document.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuizIntro();
+  document.getElementById('quiz-active').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-intro').style.display = 'block';
+}
+
+function showQuizIntro(id) {
+  currentQuiz = id;
+  renderQuizIntro();
+}
+
+function renderQuizIntro() {
+  const q = quizzes[currentQuiz];
+  document.getElementById('quiz-intro').innerHTML = `
+    <div class="quiz-intro-card">
+      <div class="quiz-intro-emoji">${q.emoji}</div>
+      <div class="quiz-intro-title">${q.title}</div>
+      <p class="quiz-intro-desc">${q.desc}</p>
+      <button class="quiz-start-btn" onclick="startQuiz()">Start Quiz →</button>
+    </div>
+  `;
+}
+
+function startQuiz() {
+  currentQ = 0; scores = {}; selectedAns = null;
+  document.getElementById('quiz-intro').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-active').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizzes[currentQuiz];
+  const total = q.questions.length;
+  const item = q.questions[currentQ];
+  selectedAns = null;
+  document.getElementById('quiz-fill').style.width = `${(currentQ/total)*100}%`;
+  document.getElementById('quiz-q-label').textContent = `QUESTION ${currentQ+1} OF ${total}`;
+  document.getElementById('quiz-question').textContent = item.q;
+  document.getElementById('quiz-options').innerHTML = item.opts.map((o,i)=>`<button class="quiz-opt" onclick="selectOpt(this,'${o.v}')">${o.t}</button>`).join('');
+  const nb = document.getElementById('quiz-next');
+  nb.classList.remove('show');
+  nb.textContent = currentQ < total-1 ? 'Next →' : 'See my result →';
+}
+
+function selectOpt(el, val) {
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedAns = val;
+  document.getElementById('quiz-next').classList.add('show');
+}
+
+function nextQuestion() {
+  if (!selectedAns) return;
+  scores[selectedAns] = (scores[selectedAns]||0)+1;
+  currentQ++;
+  if (currentQ < quizzes[currentQuiz].questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const top = Object.entries(scores).sort((a,b)=>b[1]-a[1])[0][0];
+  const r = quizzes[currentQuiz].results[top];
+  document.getElementById('quiz-active').style.display = 'none';
+  const el = document.getElementById('quiz-result');
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div class="result-emoji">${r.emoji}</div>
+    <div class="result-type">YOUR RESULT</div>
+    <div class="result-title">${r.title}</div>
+    <p class="result-desc">${r.desc}</p>
+    <div class="result-strengths">
+      <h5>YOUR STRENGTHS</h5>
+      <ul>${r.strengths.map(s=>`<li>${s}</li>`).join('')}</ul>
+    </div>
+    <button class="quiz-redo" onclick="startQuiz()">↺ Retake Quiz</button>
+  `;
+}
+
+// Init
+renderQuizIntro();
+document.querySelectorAll('.nav-links button').forEach((btn,i)=>{
+  btn.addEventListener('click',function(){document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));this.classList.add('active')});
+});
+</script>
+</body>
+</html>

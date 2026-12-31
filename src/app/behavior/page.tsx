@@ -800,6 +800,50 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
 
           <YearCard />
 
+          {/*
+            The one door on this page that leads to something a STUDENT reads.
+            Everything above is written for the teacher — what to do in the
+            next few minutes, what to say — and a teacher who has worked
+            through a conflict signal is exactly the person who then wants to
+            put the skill in front of the class. It sits here rather than in
+            the header because it is the answer to a question this page
+            raises, not a fifteenth top-level destination.
+          */}
+          <Card accent={BRAND.lavenderDark}>
+            <h2
+              style={{
+                fontFamily: SANS,
+                fontSize: 21,
+                fontWeight: 800,
+                letterSpacing: "-0.4px",
+                margin: "0 0 7px",
+                lineHeight: 1.2,
+              }}
+            >
+              For the students themselves: The Social Edge
+            </h2>
+            <p style={{ fontSize: 15.5, lineHeight: 1.6, color: BRAND.mid, margin: "0 0 12px", maxWidth: "66ch" }}>
+              An SEL magazine written to be read by a class rather than about
+              them — 22 articles on friendship, conflict, body language and
+              communication, plus two quizzes and a glossary. Where this page
+              tells you what to do in the moment, that one gives students the
+              words for it afterwards.
+            </p>
+            <a
+              href="/social-edge"
+              style={{
+                fontFamily: SANS,
+                fontSize: 15,
+                fontWeight: 700,
+                color: BRAND.lavenderDark,
+                textDecoration: "underline",
+                textUnderlineOffset: 3,
+              }}
+            >
+              Open The Social Edge →
+            </a>
+          </Card>
+
           <p
             style={{
               fontSize: 13.5,
