@@ -39,8 +39,14 @@ const BRAND = {
 };
 const SANS = "Poppins, system-ui, sans-serif";
 
-/** The magazine's own accent, used here only on the thing that opens it. */
-const SIGNAL = "#FFE03D";
+/**
+ * The magazine's own accent, used here only on the thing that opens it.
+ *
+ * Copied from its --yellow, not matched by eye: the button is the one place
+ * this page and the magazine touch, and a near-miss yellow would read as a
+ * mistake rather than as a quotation.
+ */
+const SIGNAL = "#FFE135";
 
 /**
  * The five themes, in the magazine's order.
