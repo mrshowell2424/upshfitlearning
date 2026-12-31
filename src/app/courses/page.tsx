@@ -1,5 +1,6 @@
 import Header from '@/components/shared/Header'
 import Footer from '@/components/shared/Footer'
+import { ChevronField, ColorBar } from '@/components/shared/BrandMarks'
 import { db } from '@/lib/db'
 import { courses } from '@/lib/db/schema'
 import { AnnouncedCourses } from './announced'
@@ -47,10 +48,26 @@ export default async function CoursesPage() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main id="main" tabIndex={-1} className="flex-1">
-        {/* Hero */}
-        <section className="py-12 md:py-16 px-5 md:px-8 bg-gradient-to-br from-wash-teal to-white border-b border-hairline">
-          <div className="max-w-7xl mx-auto">
+        {/*
+          Hero. The washes run in logo order rather than teal to white, and the
+          chevrons sit behind the right-hand edge where the column never
+          reaches, hidden below lg so they cannot land under the headline.
+        */}
+        <section className="relative overflow-hidden py-12 md:py-20 px-5 md:px-8 bg-[linear-gradient(135deg,#FCF1F0_0%,#FBF0F4_30%,#F5F2FA_64%,#F0F6F9_100%)]">
+          <ChevronField className="hidden lg:block absolute -right-14 -top-8 w-[400px] h-[400px]" opacity={0.32} />
+
+          <div className="relative max-w-7xl mx-auto">
+            <div className="inline-flex items-center rounded-full bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-wide text-teal-ink">
+              Teacher PD · Graduate credit
+            </div>
+            <ColorBar className="mt-3 mb-5" />
+
             <h1 className="text-[30px] md:text-4xl font-bold text-charcoal">Courses</h1>
+            <p className="mt-3 max-w-2xl text-base md:text-lg text-text-body">
+              Five tracks, built to be taken a week at a time: classroom
+              management, instruction and lesson design, technology and blended
+              learning, book studies, and quick PD.
+            </p>
           </div>
         </section>
 
@@ -64,9 +81,9 @@ export default async function CoursesPage() {
                 {courseList.map(course => (
                   <article
                     key={course.id}
-                    className="border border-hairline rounded-2xl overflow-hidden hover:border-charcoal hover:shadow-lg transition-all flex flex-col"
+                    className="border border-hairline rounded-3xl overflow-hidden hover:-translate-y-1 transition-transform flex flex-col bg-white"
                   >
-                    <div className="bg-gray-100 aspect-video overflow-hidden border-b border-hairline">
+                    <div className="aspect-video overflow-hidden border-b border-hairline">
                       {course.cover_image ? (
                         <img
                           src={course.cover_image}
@@ -74,7 +91,9 @@ export default async function CoursesPage() {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-wash-teal to-gray-100" />
+                        /* No cover art: the washes stand in, in logo order, so
+                           an empty slot still looks like it belongs here. */
+                        <div className="w-full h-full bg-[linear-gradient(135deg,#FCF1F0_0%,#FBF0F4_30%,#F5F2FA_64%,#F0F6F9_100%)]" />
                       )}
                     </div>
 
@@ -108,7 +127,7 @@ export default async function CoursesPage() {
                       )}
 
                       {!course.is_free && (
-                        <span className="mt-4 inline-flex w-fit items-center rounded-full bg-gray-100 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-text-faint">
+                        <span className="mt-4 inline-flex w-fit items-center rounded-full bg-wash-lavender px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-lavender-ink">
                           All-Access
                         </span>
                       )}

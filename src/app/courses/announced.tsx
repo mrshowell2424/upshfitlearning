@@ -5,7 +5,27 @@ import { useAuth } from '@/providers/AuthProvider'
 import { CATEGORIES, COURSES, type CourseCategory } from './courses-data'
 
 const BUTTON =
-  'inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 min-h-[44px] font-semibold transition-colors text-center'
+  'inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 min-h-[44px] font-semibold transition-colors text-center'
+
+/**
+ * A tone per category, fixed by position in CATEGORIES.
+ *
+ * Keyed by index rather than by name so the colour follows the category
+ * everywhere it appears -- the dot in the sidebar, the chip on the card and
+ * the bar across its top are the same colour for the same track, which is the
+ * only thing making the filter and the grid feel like one control. Five
+ * categories against four tones means Quick PD comes back round to coral;
+ * that is the logo order repeating, not a collision to fix.
+ */
+const TONES = [
+  { wash: 'bg-wash-coral', ink: 'text-coral-ink', soft: '#EC9388' },
+  { wash: 'bg-wash-pink', ink: 'text-pink-ink', soft: '#DE8FAD' },
+  { wash: 'bg-wash-lavender', ink: 'text-lavender-ink', soft: '#B19FDB' },
+  { wash: 'bg-wash-teal', ink: 'text-teal-ink', soft: '#89BECF' },
+] as const
+
+const toneFor = (category: CourseCategory) =>
+  TONES[Math.max(0, CATEGORIES.indexOf(category)) % TONES.length]
 
 /**
  * The Google Classroom link is All-Access only, so it's rendered for members and
@@ -52,8 +72,8 @@ function ClassroomAccess({ url }: { url: string }) {
 function HowItWorks() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-      <div className="rounded-2xl border border-hairline bg-gray-050 p-5">
-        <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-charcoal mb-1.5">
+      <div className="rounded-3xl border border-white bg-wash-coral p-5">
+        <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-coral-ink mb-1.5">
           With All-Access
         </h3>
         <p className="text-sm text-text-body">
@@ -62,13 +82,13 @@ function HowItWorks() {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-hairline bg-gray-050 p-5">
-        <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-charcoal mb-1.5">
+      <div className="rounded-3xl border border-white bg-wash-teal p-5">
+        <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-teal-ink mb-1.5">
           For graduate credit
         </h3>
         <p className="text-sm text-text-body">
           Courses marked{' '}
-          <span className="inline-flex items-center rounded-full bg-wash-teal px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-teal-ink align-middle">
+          <span className="inline-flex items-center rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-teal-ink align-middle">
             Grad credit
           </span>{' '}
           carry credit through Malone University — open to anyone, no membership
@@ -123,13 +143,19 @@ export function AnnouncedCourses() {
             {available.map(category => (
               <label
                 key={category}
-                className="flex items-center gap-2 cursor-pointer min-h-[36px] rounded-md px-1 -mx-1 hover:bg-gray-050"
+                className="flex items-center gap-2 cursor-pointer min-h-[36px] rounded-lg px-1 -mx-1 hover:bg-gray-050"
               >
                 <input
                   type="checkbox"
                   checked={active === category}
                   onChange={() => setActive(active === category ? 'All' : category)}
                   className="w-4 h-4 cursor-pointer"
+                />
+                {/* Same colour this category carries on its cards. */}
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
+                  style={{ backgroundColor: toneFor(category).soft }}
                 />
                 <span className="text-sm text-charcoal">{category}</span>
                 <span className="text-xs text-text-muted ml-auto">{countFor(category)}</span>
@@ -148,13 +174,20 @@ export function AnnouncedCourses() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-            {visible.map(course => (
+            {visible.map(course => {
+              const tone = toneFor(course.category)
+              return (
               <article
                 key={course.title}
-                className="flex flex-col rounded-2xl border border-hairline bg-white p-6 transition-colors hover:border-charcoal"
+                className="flex flex-col rounded-3xl border border-hairline bg-white p-6 transition-transform hover:-translate-y-1"
               >
+                <span
+                  aria-hidden="true"
+                  className="mb-4 block h-1.5 w-12 rounded-full"
+                  style={{ backgroundColor: tone.soft }}
+                />
                 <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-text-faint">
+                  <span className={`inline-flex items-center rounded-full ${tone.wash} px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${tone.ink}`}>
                     {course.category}
                   </span>
                   {course.gradCredit && (
@@ -189,7 +222,8 @@ export function AnnouncedCourses() {
                   <ClassroomAccess url={course.classroomUrl} />
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>

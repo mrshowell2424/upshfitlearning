@@ -1,6 +1,7 @@
 import { ogCard, twitterCard } from "@/lib/constants/metadata";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
+import { ChevronField, ColorBar } from "@/components/shared/BrandMarks";
 import { SIGNALS, EF, EF_MEANING, strategyIndex, type EFKey, type Signal } from "./signals";
 import { EF_YEAR } from "./ef-weeks";
 
@@ -56,6 +57,37 @@ const BRAND = {
   tealDark: "#345561",
 };
 const GRADIENT = "linear-gradient(135deg, #EC9388, #DE8FAD, #B19FDB, #89BECF)";
+/** The four washes in logo order, for panels that need a background. */
+const WASH_GRADIENT =
+  "linear-gradient(135deg, #FCF1F0 0%, #FBF0F4 30%, #F5F2FA 64%, #F0F6F9 100%)";
+
+/**
+ * A tone per PICKED signal, assigned by its position among the picks.
+ *
+ * This is the one piece of colour on the page that carries navigation rather
+ * than meaning. Teal is still what to do and coral is still what not to; a
+ * signal's tone says only "this pill, that jump chip and that card are the
+ * same thing", which is what the page needed once more than one signal could
+ * be picked at a time. Pick three and you get three cards with no way to tell
+ * at a glance which pill produced which, and scrolling to find out is the
+ * whole problem.
+ *
+ * It has to be the position among the picks and not the position in SIGNALS.
+ * Twelve signals against four tones means a fixed index repeats every fourth
+ * one, and Shuts down and Blows up over something small are exactly four
+ * apart: the two signals most likely to be picked together came out the same
+ * colour, which is the one case the colour existed to tell apart. By pick
+ * order the first four picks are always four different colours, and five at
+ * once is rarer than the failure it would cause.
+ */
+const TONES = [
+  { soft: "#EC9388", wash: "#FCF1F0", ink: "#733A32" },
+  { soft: "#DE8FAD", wash: "#FBF0F4", ink: "#6A374A" },
+  { soft: "#B19FDB", wash: "#F5F2FA", ink: "#4E4168" },
+  { soft: "#89BECF", wash: "#F0F6F9", ink: "#345561" },
+] as const;
+type Tone = (typeof TONES)[number];
+const toneAt = (i: number): Tone => TONES[((i % TONES.length) + TONES.length) % TONES.length];
 // The brand book, in globals.css: Poppins is the whole interface,
 // headings and running text alike, because it is the brand's face.
 // The serif is for lines a child reads, and nothing on this page is
@@ -82,7 +114,7 @@ const label: React.CSSProperties = {
  * Same geometry as the pills on /math/cases, so a teacher moving between
  * the two is pressing the same button twice rather than learning two.
  */
-function pill(on: boolean, color: string): React.CSSProperties {
+function pill(on: boolean, tone: Tone): React.CSSProperties {
   return {
     fontFamily: "Poppins, system-ui, sans-serif",
     fontSize: 13,
@@ -91,11 +123,16 @@ function pill(on: boolean, color: string): React.CSSProperties {
     minHeight: 40,
     display: "inline-flex",
     alignItems: "center",
+    gap: 7,
     borderRadius: 999,
     textDecoration: "none",
-    border: `1.5px solid ${on ? color : BRAND.line}`,
-    background: on ? color : "#FFFFFF",
-    color: on ? "#FFFFFF" : BRAND.ink,
+    // Charcoal on the soft colours, never white: on this palette white runs
+    // about 2:1 and charcoal runs 7.8 to 9.3, which is why the brand kit
+    // forbids the first. A picked pill is the soft colour itself so it reads
+    // as filled from across a room, and the charcoal rides on top of it.
+    border: `1.5px solid ${on ? tone.soft : BRAND.line}`,
+    background: on ? tone.soft : "#FFFFFF",
+    color: BRAND.ink,
   };
 }
 
@@ -127,16 +164,32 @@ const tag = (color: string): React.CSSProperties => ({
  * Ink top edge, rounded at the bottom only — the same card as the cases and
  * review pages, so the three read as one site.
  */
-function Card({ children, accent }: { children: React.ReactNode; accent?: string }) {
+function Card({
+  children,
+  accent,
+  id,
+  background,
+}: {
+  children: React.ReactNode;
+  accent?: string;
+  /** Set on a card the jump bar links to; the scroll margin clears the header. */
+  id?: string;
+  background?: string;
+}) {
   return (
     <div
+      id={id}
       style={{
-        background: "#FFFFFF",
+        background: background || "#FFFFFF",
         border: `1px solid ${BRAND.line}`,
-        borderTop: `3px solid ${accent || BRAND.ink}`,
-        borderRadius: "3px 3px 18px 18px",
+        // Neutral unless the card is one of the picked signals. Colour on
+        // this page means "you chose this"; a reference fold does not get to
+        // shout louder than the answer above it.
+        borderTop: `4px solid ${accent || "#D7D7D7"}`,
+        borderRadius: "4px 4px 20px 20px",
         padding: "20px 22px 18px",
         margin: "0 0 18px",
+        scrollMarginTop: 90,
       }}
     >
       {children}
@@ -290,11 +343,11 @@ function Fold({ heading, count, children }: { heading: string; count: number; ch
   );
 }
 
-function SignalCard({ s, remove }: { s: Signal; remove: string }) {
+function SignalCard({ s, remove, tone }: { s: Signal; remove: string; tone: Tone }) {
   return (
-    <Card>
+    <Card id={`sig-${s.id}`} accent={tone.soft}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-        <p style={{ ...label, margin: 0, color: BRAND.coralDark }}>What you are seeing</p>
+        <p style={{ ...label, margin: 0, color: tone.ink }}>What you are seeing</p>
         <a href={remove} style={{ ...label, margin: 0, color: BRAND.soft, textDecoration: "none" }}>
           Remove ✕
         </a>
@@ -450,6 +503,15 @@ function SignalCard({ s, remove }: { s: Signal; remove: string }) {
           ))}
         </div>
       </section>
+
+      {/* A card runs long enough that the picker is off-screen by the time
+          you reach the bottom of one, and with three picked you are four
+          screens from it. This is the way back up. */}
+      <p style={{ margin: "16px 0 0", borderTop: `1px solid ${BRAND.line}`, paddingTop: 13 }}>
+        <a href="#signals" style={{ ...label, color: BRAND.soft, textDecoration: "none" }}>
+          ↑ Back to the signals
+        </a>
+      </p>
     </Card>
   );
 }
@@ -587,6 +649,9 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
   const toggle = (id: string) =>
     href(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]);
 
+  /** The tone a signal carries right now, which is only defined once picked. */
+  const toneOf = (id: string): Tone => toneAt(chosen.findIndex((c) => c.id === id));
+
   // With more than one signal picked, the overlap is what to act on first.
   const skillLoad = new Map<EFKey, string[]>();
   for (const s of chosen) {
@@ -613,35 +678,57 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
         <div style={{ height: 4, background: GRADIENT }} />
 
         <div style={{ maxWidth: 880, margin: "0 auto", padding: "32px 5% 80px", color: BRAND.ink }}>
-          <p style={{ ...label, margin: "0 0 6px", color: BRAND.coralDark }}>
-            Start from what you can see
-          </p>
-          <h1
+          {/* The title block sits on the washes rather than on bare white,
+              with the chevrons behind its right-hand edge. Both are
+              decoration: the field is hidden below md, where the column
+              fills the screen and the mark would land under the headline. */}
+          <div
             style={{
-              fontFamily: "Poppins, sans-serif",
-              fontSize: 40,
-              fontWeight: 900,
-              letterSpacing: "-1px",
-              margin: "0 0 6px",
-              lineHeight: 1.1,
-            }}
-          >
-            Behavior Strategies
-          </h1>
-          <p
-            style={{
-              fontFamily: SANS,
-              fontSize: 17,
-              lineHeight: 1.65,
-              color: BRAND.mid,
-              maxWidth: "62ch",
+              position: "relative",
+              overflow: "hidden",
+              background: WASH_GRADIENT,
+              border: "1px solid #FFFFFF",
+              borderRadius: 24,
+              padding: "28px 26px 26px",
               margin: "0 0 26px",
             }}
           >
-            Most behavior resources are filed by strategy, which only helps if you already know
-            what you are looking at. This one starts where you actually start: with what you can
-            see from across the room.
-          </p>
+            <ChevronField
+              className="hidden md:block absolute -right-10 -top-14 w-[300px] h-[300px]"
+              opacity={0.3}
+            />
+            <div style={{ position: "relative", maxWidth: "62ch" }}>
+              <p style={{ ...label, margin: "0 0 6px", color: BRAND.coralDark }}>
+                Start from what you can see
+              </p>
+              <h1
+                style={{
+                  fontFamily: "Poppins, sans-serif",
+                  fontSize: 40,
+                  fontWeight: 900,
+                  letterSpacing: "-1px",
+                  margin: "0 0 10px",
+                  lineHeight: 1.1,
+                }}
+              >
+                Behavior Strategies
+              </h1>
+              <ColorBar className="mb-4" />
+              <p
+                style={{
+                  fontFamily: SANS,
+                  fontSize: 17,
+                  lineHeight: 1.65,
+                  color: BRAND.mid,
+                  margin: 0,
+                }}
+              >
+                Most behavior resources are filed by strategy, which only helps if you already know
+                what you are looking at. This one starts where you actually start: with what you can
+                see from across the room.
+              </p>
+            </div>
+          </div>
 
           {/* Before anything is picked, what a card holds comes first and the
               signals come after it. A teacher who has not clicked yet is not
@@ -651,7 +738,25 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
               puts the signals back at the top where a second pick is made. */}
           {chosen.length === 0 && <WhatYouGet />}
 
-          <p style={{ ...label, margin: "0 0 10px" }}>What are you seeing?</p>
+          <div
+            id="signals"
+            style={{
+              scrollMarginTop: 90,
+              display: "flex",
+              alignItems: "baseline",
+              justifyContent: "space-between",
+              gap: 12,
+              flexWrap: "wrap",
+              margin: "0 0 10px",
+            }}
+          >
+            <p style={{ ...label, margin: 0 }}>What are you seeing?</p>
+            <p style={{ ...label, margin: 0, color: BRAND.soft, letterSpacing: "0.04em" }}>
+              {picked.length > 0
+                ? `${picked.length} of ${SIGNALS.length} picked · pick as many as apply`
+                : `${SIGNALS.length} signals · pick as many as apply`}
+            </p>
+          </div>
           <div
             style={{
               display: "flex",
@@ -660,22 +765,77 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
               margin: picked.length > 0 ? "0 0 14px" : "0 0 26px",
             }}
           >
-            {SIGNALS.map((s) => (
-              <a key={s.id} href={toggle(s.id)} style={pill(picked.includes(s.id), BRAND.ink)} title={s.short}>
-                {s.name}
-              </a>
-            ))}
+            {SIGNALS.map((s) => {
+              const on = picked.includes(s.id);
+              return (
+                <a key={s.id} href={toggle(s.id)} style={pill(on, toneOf(s.id))} title={s.short}>
+                  {s.name}
+                  {on && <span aria-hidden="true">✕</span>}
+                </a>
+              );
+            })}
           </div>
+
           {picked.length > 0 && (
-            <p style={{ margin: "0 0 24px" }}>
-              <a href="/behavior" style={{ ...label, color: BRAND.coralDark, textDecoration: "none" }}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", margin: "0 0 24px" }}>
+              <a
+                href="/behavior"
+                style={{
+                  ...label,
+                  color: BRAND.coralDark,
+                  textDecoration: "none",
+                  border: `1.5px solid ${BRAND.line}`,
+                  borderRadius: 999,
+                  padding: "7px 13px",
+                  minHeight: 36,
+                  display: "inline-flex",
+                  alignItems: "center",
+                }}
+              >
                 Clear all ✕
               </a>
-            </p>
+
+              {/* Jump bar. Two cards is already more than one screen, so from
+                  the third pick onward the only way to reach the card you
+                  wanted was to scroll past the others and read the headings.
+                  Below two picks there is nothing to jump between and this
+                  would just be a second copy of the picker. */}
+              {chosen.length > 1 &&
+                chosen.map((s, i) => {
+                  const tone = toneAt(i);
+                  return (
+                    <a
+                      key={s.id}
+                      href={`#sig-${s.id}`}
+                      style={{
+                        fontFamily: SANS,
+                        fontSize: 13,
+                        fontWeight: 700,
+                        color: BRAND.ink,
+                        textDecoration: "none",
+                        background: tone.wash,
+                        border: `1.5px solid ${tone.soft}`,
+                        borderRadius: 999,
+                        padding: "7px 13px",
+                        minHeight: 36,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                      }}
+                    >
+                      {s.name} <span aria-hidden="true">↓</span>
+                    </a>
+                  );
+                })}
+            </div>
           )}
 
+          {/* Wash background, neutral top. A coloured top bar on this page
+              means "a signal you picked", and this card is the summary across
+              them -- giving it lavender made it read as the third pick, which
+              is the one thing it is not. */}
           {chosen.length > 1 && (
-            <Card accent={BRAND.lavenderDark}>
+            <Card background="#F5F2FA">
               <p style={{ ...label, margin: "0 0 3px", color: BRAND.lavenderDark }}>
                 {`Across the ${chosen.length} you picked`}
               </p>
@@ -730,8 +890,13 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
             </Card>
           )}
 
-          {chosen.map((s) => (
-            <SignalCard key={s.id} s={s} remove={href(picked.filter((x) => x !== s.id))} />
+          {chosen.map((s, i) => (
+            <SignalCard
+              key={s.id}
+              s={s}
+              tone={toneAt(i)}
+              remove={href(picked.filter((x) => x !== s.id))}
+            />
           ))}
 
           {/* Reference, folded. The eleven skills and the strategy index are
@@ -809,7 +974,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
             the header because it is the answer to a question this page
             raises, not a fifteenth top-level destination.
           */}
-          <Card accent={BRAND.lavenderDark}>
+          <Card accent="#B19FDB" background="#F5F2FA">
             <h2
               style={{
                 fontFamily: SANS,
