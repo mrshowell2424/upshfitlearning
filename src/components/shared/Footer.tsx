@@ -28,6 +28,12 @@ const links = [
   { label: "Design Thinking", href: "/design-thinking" },
   { label: "Behavior Strategies", href: "/behavior" },
   { label: "The EF Year", href: "/behavior/year" },
+  // With the behavior pair rather than at the end, because that is where it
+  // belongs by subject and because this list is read in groups: reading, then
+  // maths, then projects, then behavior. It is also the only entry here a
+  // student might be handed directly, so it needs to be findable from a page
+  // that is not /behavior.
+  { label: "The Social Edge", href: "/social-edge" },
   { label: "Resources", href: "/resources" },
   { label: "Courses", href: "/courses" },
   { label: "Teacher's Lounge", href: "/lounge" },
