@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Source_Serif_4 } from "next/font/google";
 import { AuthProvider } from "@/providers/AuthProvider";
+import { WebAnalytics } from "@/components/shared/WebAnalytics";
 import { siteUrl } from "@/lib/utils/site-origin";
 import { TITLE_TEMPLATE, OG_DEFAULT, ogCard, twitterCard } from "@/lib/constants/metadata";
 import "./globals.css";
@@ -67,6 +68,7 @@ export default function RootLayout({
           Skip to the content
         </a>
         <AuthProvider>{children}</AuthProvider>
+        <WebAnalytics />
       </body>
     </html>
   );
