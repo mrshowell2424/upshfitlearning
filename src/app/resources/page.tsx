@@ -5,10 +5,14 @@ import { useSearchParams } from 'next/navigation'
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import ResourceCard from "@/components/shared/ResourceCard";
+import { ChevronField, ColorBar } from "@/components/shared/BrandMarks";
 import { RESOURCE_TOTAL } from "@/lib/constants/totals";
 import { SignInGate } from "@/components/shared/SignInGate";
 import { PAYMENTS_ENABLED } from "@/lib/constants/access";
 import { categorySlug } from "@/lib/utils/resources";
+
+/** The four soft brand colours in logo order, for the category dots. */
+const CATEGORY_DOTS = ['#EC9388', '#DE8FAD', '#B19FDB', '#89BECF'];
 
 interface Resource {
   id: string;
@@ -158,6 +162,72 @@ function ResourcesContent() {
         title="The whole resource library"
         blurb={`All ${RESOURCE_TOTAL.toLocaleString()} resources, searchable and matched to the standard you are teaching. Free — an account is all it takes.`}
       >
+      {/*
+        The title, the count and the search box, full width above the split.
+
+        They used to sit inside the results column, which put the page's own
+        name in the right-hand two thirds with the filter sidebar level with
+        it -- the one page on the site whose h1 was not the first thing across
+        the top. Lifting them out also gives the search box the full width it
+        wants, and lets the washes run edge to edge the way they do on every
+        other page.
+      */}
+      <section className="relative overflow-hidden px-5 md:px-8 py-10 md:py-12 bg-[linear-gradient(135deg,#FCF1F0_0%,#FBF0F4_30%,#F5F2FA_64%,#F0F6F9_100%)]">
+        <ChevronField className="hidden lg:block absolute -right-14 -top-10 w-[380px] h-[380px]" opacity={0.3} />
+
+        <div className="relative max-w-7xl mx-auto">
+          <div className="inline-flex items-center rounded-full bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-wide text-coral-ink">
+            Everything in one place
+          </div>
+          <ColorBar className="mt-3 mb-5" />
+
+          <div className="flex items-end justify-between gap-4 flex-wrap">
+            <div>
+              <h1 className="text-[34px] md:text-4xl font-bold text-charcoal mb-2">Resource library</h1>
+              <p className="text-text-body">
+                {search || filterType !== 'all' || category !== 'all'
+                  ? `${total.toLocaleString()} matching • ${RESOURCE_TOTAL.toLocaleString()} in the library`
+                  : `${total.toLocaleString()} in the library`}
+              </p>
+            </div>
+            {/* Only offered when there is something to clear — the button was
+                previously always shown and wired to nothing at all. */}
+            {(search || filterType !== 'all' || category !== 'all') && (
+              <button
+                onClick={() => {
+                  setSearchInput('');
+                  setSearch('');
+                  setFilterType('all');
+                  setCategory('all');
+                  setPage(1);
+                }}
+                className="shrink-0 min-h-[40px] text-sm font-semibold text-charcoal bg-white border border-white px-4 rounded-full hover:-translate-y-0.5 transition-transform"
+              >
+                Clear filters ✕
+              </button>
+            )}
+          </div>
+
+          {/* Searches the whole library server-side, not the page on screen */}
+          <div className="relative mt-6 max-w-3xl">
+            <span
+              aria-hidden="true"
+              className="absolute left-5 top-1/2 -translate-y-1/2 text-text-faint"
+            >
+              ⌕
+            </span>
+            <input
+              type="search"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Search by title, skill or purpose — try “fractions” or “phonics”"
+              aria-label="Search the resource library"
+              className="w-full min-h-[52px] pl-12 pr-4 rounded-2xl border border-white bg-white text-[15px] text-charcoal placeholder:text-text-faint focus:outline-none focus:border-charcoal transition-colors"
+              style={{ boxShadow: '0 10px 28px rgba(17,17,17,.07)' }}
+            />
+          </div>
+        </div>
+      </section>
       {/* The filters were a fixed 320px column beside the results at every
           width. On a phone that left the list 70px wide, so it ran off the
           side of the screen -- the library was the one page on the site you
@@ -226,10 +296,10 @@ function ResourcesContent() {
             <div>
               <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-charcoal mb-3">Category</h3>
               <div className="space-y-1">
-                {categories.map((c) => (
+                {categories.map((c, i) => (
                   <label
                     key={c.value}
-                    className="flex items-center gap-2 cursor-pointer min-h-[36px] rounded-md px-1 -mx-1 hover:bg-gray-050"
+                    className="flex items-center gap-2 cursor-pointer min-h-[36px] rounded-lg px-1 -mx-1 hover:bg-gray-050"
                   >
                     <input
                       type="checkbox"
@@ -240,6 +310,13 @@ function ResourcesContent() {
                         setPage(1);
                       }}
                       className="w-4 h-4 cursor-pointer"
+                    />
+                    {/* A tone per bucket, in logo order, so the filter row
+                        and the shelf below it are one control by eye. */}
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
+                      style={{ backgroundColor: CATEGORY_DOTS[i % CATEGORY_DOTS.length] }}
                     />
                     <span className="text-sm text-charcoal">{c.value}</span>
                     <span className="text-xs text-text-muted ml-auto">{c.count}</span>
@@ -300,10 +377,10 @@ function ResourcesContent() {
             <div>
               <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-charcoal mb-3">Category</h3>
               <div className="space-y-1">
-                {categories.map((c) => (
+                {categories.map((c, i) => (
                   <label
                     key={c.value}
-                    className="flex items-center gap-2 cursor-pointer min-h-[36px] rounded-md px-1 -mx-1 hover:bg-gray-050"
+                    className="flex items-center gap-2 cursor-pointer min-h-[36px] rounded-lg px-1 -mx-1 hover:bg-gray-050"
                   >
                     <input
                       type="checkbox"
@@ -314,6 +391,13 @@ function ResourcesContent() {
                         setPage(1);
                       }}
                       className="w-4 h-4 cursor-pointer"
+                    />
+                    {/* A tone per bucket, in logo order, so the filter row
+                        and the shelf below it are one control by eye. */}
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
+                      style={{ backgroundColor: CATEGORY_DOTS[i % CATEGORY_DOTS.length] }}
                     />
                     <span className="text-sm text-charcoal">{c.value}</span>
                     <span className="text-xs text-text-muted ml-auto">{c.count}</span>
@@ -328,52 +412,6 @@ function ResourcesContent() {
         {/* min-w-0: without it the card grid's own minimum width keeps this
             column from shrinking, and it pushes out of the viewport instead. */}
         <main id="main" tabIndex={-1} className="flex-1 min-w-0 px-5 md:px-8 py-8">
-          <div className="mb-6">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h1 className="text-[34px] font-bold mb-2">Resource library</h1>
-                <p className="text-text-muted">
-                  {search || filterType !== 'all' || category !== 'all'
-                    ? `${total.toLocaleString()} matching • ${RESOURCE_TOTAL.toLocaleString()} in the library`
-                    : `${total.toLocaleString()} in the library`}
-                </p>
-              </div>
-              {/* Only offered when there is something to clear — the button was
-                  previously always shown and wired to nothing at all. */}
-              {(search || filterType !== 'all' || category !== 'all') && (
-                <button
-                  onClick={() => {
-                    setSearchInput('');
-                    setSearch('');
-                    setFilterType('all');
-                    setCategory('all');
-                    setPage(1);
-                  }}
-                  className="shrink-0 text-sm font-semibold text-charcoal border border-border px-3 py-1.5 rounded-lg hover:bg-gray-050"
-                >
-                  Clear filters
-                </button>
-              )}
-            </div>
-
-            {/* Searches the whole library server-side, not the page on screen */}
-            <div className="relative mt-5">
-              <span
-                aria-hidden="true"
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-text-faint"
-              >
-                ⌕
-              </span>
-              <input
-                type="search"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search by title, skill or purpose — try “fractions” or “phonics”"
-                aria-label="Search the resource library"
-                className="w-full min-h-[48px] pl-10 pr-4 rounded-xl border border-border-strong bg-white text-[15px] text-charcoal placeholder:text-text-faint focus:outline-none focus:border-charcoal transition-colors"
-              />
-            </div>
-          </div>
 
           {/*
             Buttons rather than links. As links each one navigated to a URL it
@@ -394,10 +432,10 @@ function ResourcesContent() {
                   setPage(1);
                 }}
                 aria-pressed={sort === option.value}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+                className={`px-4 min-h-[40px] rounded-full text-sm font-semibold border transition-transform hover:-translate-y-0.5 ${
                   sort === option.value
-                    ? 'bg-charcoal text-white'
-                    : 'bg-gray-100 text-charcoal hover:bg-gray-200'
+                    ? 'bg-coral text-charcoal border-coral'
+                    : 'bg-white text-charcoal border-hairline'
                 }`}
               >
                 {option.label}
@@ -407,9 +445,9 @@ function ResourcesContent() {
 
           {/* Grid */}
           {loading ? (
-            <div className="text-center py-16 border-2 border-hairline rounded-[16px]">
-              <p className="text-text-muted mb-4">Loading resources...</p>
-              <p className="text-sm text-text-muted">Fetching your resources from the library...</p>
+            <div className="text-center py-16 rounded-3xl bg-wash-lavender border border-white">
+              <p className="text-charcoal font-semibold mb-1">Loading resources…</p>
+              <p className="text-sm text-text-muted">Fetching your resources from the library.</p>
             </div>
           ) : filteredItems.length > 0 ? (
             <>
@@ -436,18 +474,18 @@ function ResourcesContent() {
                 {page > 1 && (
                   <a
                     href={`/resources?page=${page - 1}`}
-                    className="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200"
+                    className="inline-flex items-center px-5 min-h-[44px] rounded-full bg-white border border-hairline font-semibold hover:-translate-y-0.5 transition-transform"
                   >
                     Previous
                   </a>
                 )}
-                <span className="px-4 py-2 text-sm text-text-muted">
+                <span className="inline-flex items-center px-4 text-sm text-text-muted">
                   Page {page} of {totalPages}
                 </span>
                 {page < totalPages && (
                   <a
                     href={`/resources?page=${page + 1}`}
-                    className="px-4 py-2 rounded-lg bg-coral-ink text-white hover:bg-coral-ink-press"
+                    className="inline-flex items-center px-5 min-h-[44px] rounded-full bg-coral-ink text-white font-semibold hover:bg-coral-ink-press transition-colors"
                   >
                     Show 30 more
                   </a>
@@ -455,9 +493,9 @@ function ResourcesContent() {
               </div>
             </>
           ) : (
-            <div className="text-center py-16 border-2 border-hairline rounded-[16px]">
-              <p className="text-text-muted mb-4">No resources found</p>
-              <p className="text-sm text-text-muted">Try adjusting your search or filters</p>
+            <div className="text-center py-16 rounded-3xl bg-wash-coral border border-white">
+              <p className="text-charcoal font-semibold mb-1">No resources found</p>
+              <p className="text-sm text-text-muted">Try adjusting your search or filters.</p>
             </div>
           )}
         </main>

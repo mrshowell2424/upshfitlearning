@@ -93,9 +93,13 @@ function HowItWorks() {
           </span>{' '}
           carry credit through Malone University — open to anyone, no membership
           needed. Email{' '}
+          {/* The site's link blue is 4.47:1 on this panel's teal wash, which
+              is under AA for 14px text. The panel's own ink is 7.35:1 on it,
+              and the underline is permanent so the link still reads as one
+              without the blue doing that job. */}
           <a
             href="mailto:hello@upshiftlearning.org"
-            className="text-link-blue font-semibold hover:underline"
+            className="text-teal-ink font-semibold underline underline-offset-2"
           >
             hello@upshiftlearning.org
           </a>{' '}
