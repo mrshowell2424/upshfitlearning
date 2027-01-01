@@ -974,7 +974,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
             the header because it is the answer to a question this page
             raises, not a fifteenth top-level destination.
           */}
-          <Card accent="#B19FDB" background="#F5F2FA">
+          <Card background="#F5F2FA">
             <h2
               style={{
                 fontFamily: SANS,
