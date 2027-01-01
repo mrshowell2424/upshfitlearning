@@ -221,6 +221,21 @@ export function categoryFromSlug(value?: string | null): ResourceCategory | null
 }
 
 /**
+ * Where a category sits in RESOURCE_CATEGORIES, for anything that colours by
+ * it.
+ *
+ * The order in that list is the one thing both ends can agree on. The filter
+ * sidebar renders whatever order the API hands back, which is by count, so
+ * keying a colour off the rendered position would reshuffle every dot and
+ * every card the day one category overtakes another. Accepts a display name
+ * or a slug, since callers have one or the other.
+ */
+export function categoryIndex(value?: string | null): number {
+  const category = categoryFromSlug(value ?? null)
+  return category ? RESOURCE_CATEGORIES.indexOf(category) : 0
+}
+
+/**
  * Every Purpose in the sheet, mapped to its category. Keys are lower-cased
  * because the sheet's capitalisation is inconsistent ("Science Instructional
  * strategies"). Anything unrecognized falls back to Instructional Strategies,

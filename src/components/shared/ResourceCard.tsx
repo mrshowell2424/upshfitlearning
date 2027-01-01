@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useAuth } from "@/providers/AuthProvider";
+import { categoryIndex } from "@/lib/utils/resources";
 import SaveButton from "@/components/shared/SaveButton";
 
 interface ResourceCardProps {
@@ -9,6 +10,8 @@ interface ResourceCardProps {
   title: string;
   purpose: string;
   format: string;
+  /** One of the five browsing categories. Decides the card's colour. */
+  category?: string;
   grade_band: string;
   skill: string;
   youtube_id: string;
@@ -22,6 +25,7 @@ export default function ResourceCard({
   title,
   purpose,
   format,
+  category,
   grade_band,
   skill,
   youtube_id,
@@ -32,28 +36,27 @@ export default function ResourceCard({
   const { isPremium } = useAuth();
 
   /**
-   * One format, one colour, used by both the chip and the placeholder.
+   * One colour per category, in the order RESOURCE_CATEGORIES declares them.
    *
-   * These were two maps before, and they had already drifted: the placeholder
-   * keyed on "Worksheet" while the chip keyed on "Sheet", so whichever name
-   * the sheet actually uses, one of the two fell through to grey. The chip map
-   * was the worse loss -- it was computed on every card and never rendered,
-   * because the chip it was written for is not in the markup at all.
+   * This used to key off format, which was the wrong column to colour by:
+   * every resource in the library is a Video, so every card came out the same
+   * pink and the colour carried no information at all. Category actually
+   * varies, and it is what the sidebar filters on, so the dot beside a filter
+   * and the card it produces are now the same colour.
    *
-   * The kit gives four hues and these are six formats, so amber stays on as
-   * the fifth and Link keeps the neutral. Every pair clears AA on its wash,
-   * which is why the chip takes the ink and never white.
+   * Five categories against the kit's four hues would have meant a repeat, so
+   * amber is the fifth -- the same call this file already made when it needed
+   * a fifth for formats. Each ink clears AA on its own tint; none of them is
+   * ever white on a colour.
    */
-  const FORMATS: Record<string, { wash: string; ink: string; tint: string }> = {
-    Video: { wash: "bg-wash-pink", ink: "text-pink-ink", tint: "#F3D8E2" },
-    Slides: { wash: "bg-wash-teal", ink: "text-teal-ink", tint: "#D6E8EE" },
-    Doc: { wash: "bg-wash-amber", ink: "text-amber-ink", tint: "#FFF3DE" },
-    Sheet: { wash: "bg-wash-coral", ink: "text-coral-ink", tint: "#F8D9D5" },
-    Worksheet: { wash: "bg-wash-coral", ink: "text-coral-ink", tint: "#F8D9D5" },
-    Guide: { wash: "bg-wash-lavender", ink: "text-lavender-ink", tint: "#E4DDF2" },
-    Link: { wash: "bg-gray-100", ink: "text-gray-700", tint: "#E9E9E9" },
-  };
-  const tone = FORMATS[format] ?? FORMATS.Link;
+  const CATEGORY_TONES = [
+    { ink: "text-coral-ink", tint: "#F8D9D5" },
+    { ink: "text-pink-ink", tint: "#F3D8E2" },
+    { ink: "text-lavender-ink", tint: "#E4DDF2" },
+    { ink: "text-teal-ink", tint: "#D6E8EE" },
+    { ink: "text-amber-ink", tint: "#FFF3DE" },
+  ];
+  const tone = CATEGORY_TONES[categoryIndex(category) % CATEGORY_TONES.length];
 
   const thumbnailUrl = thumbnail_url || (youtube_id ? `https://i.ytimg.com/vi/${youtube_id}/mqdefault.jpg` : undefined);
 
@@ -236,12 +239,12 @@ export default function ResourceCard({
           {title}
         </h3>
 
-        <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-text-faint mb-2">
+        <p className={`text-[10.5px] font-bold uppercase tracking-[0.16em] mb-2 ${tone.ink}`}>
           {purpose}
         </p>
 
         <div className="flex gap-1 mt-auto flex-wrap">
-          <span className={`text-[10.5px] font-semibold px-2 py-1 rounded-full ${tone.wash} ${tone.ink}`}>
+          <span className="text-[10.5px] font-semibold px-2 py-1 rounded-full bg-gray-100 text-gray-700">
             {format}
           </span>
           <span className="text-[10.5px] font-semibold px-2 py-1 rounded-full bg-wash-lavender text-lavender-ink">

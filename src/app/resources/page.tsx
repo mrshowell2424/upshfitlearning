@@ -9,16 +9,21 @@ import { ChevronField, ColorBar } from "@/components/shared/BrandMarks";
 import { RESOURCE_TOTAL } from "@/lib/constants/totals";
 import { SignInGate } from "@/components/shared/SignInGate";
 import { PAYMENTS_ENABLED } from "@/lib/constants/access";
-import { categorySlug } from "@/lib/utils/resources";
+import { categoryIndex, categorySlug } from "@/lib/utils/resources";
 
-/** The four soft brand colours in logo order, for the category dots. */
-const CATEGORY_DOTS = ['#EC9388', '#DE8FAD', '#B19FDB', '#89BECF'];
+/**
+ * One dot colour per category, in the order RESOURCE_CATEGORIES declares
+ * them, matching the tint ResourceCard gives the same category. Five
+ * categories, so amber is the fifth after the kit's four.
+ */
+const CATEGORY_DOTS = ['#EC9388', '#DE8FAD', '#B19FDB', '#89BECF', '#FFB13F'];
 
 interface Resource {
   id: string;
   title: string;
   purpose: string;
   format: string;
+  category?: string;
   grade_band: string;
   skill: string;
   is_free: boolean;
@@ -296,7 +301,7 @@ function ResourcesContent() {
             <div>
               <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-charcoal mb-3">Category</h3>
               <div className="space-y-1">
-                {categories.map((c, i) => (
+                {categories.map((c) => (
                   <label
                     key={c.value}
                     className="flex items-center gap-2 cursor-pointer min-h-[36px] rounded-lg px-1 -mx-1 hover:bg-gray-050"
@@ -316,7 +321,10 @@ function ResourcesContent() {
                     <span
                       aria-hidden="true"
                       className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
-                      style={{ backgroundColor: CATEGORY_DOTS[i % CATEGORY_DOTS.length] }}
+                      style={{
+                        backgroundColor:
+                          CATEGORY_DOTS[categoryIndex(c.value) % CATEGORY_DOTS.length],
+                      }}
                     />
                     <span className="text-sm text-charcoal">{c.value}</span>
                     <span className="text-xs text-text-muted ml-auto">{c.count}</span>
@@ -377,7 +385,7 @@ function ResourcesContent() {
             <div>
               <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-charcoal mb-3">Category</h3>
               <div className="space-y-1">
-                {categories.map((c, i) => (
+                {categories.map((c) => (
                   <label
                     key={c.value}
                     className="flex items-center gap-2 cursor-pointer min-h-[36px] rounded-lg px-1 -mx-1 hover:bg-gray-050"
@@ -397,7 +405,10 @@ function ResourcesContent() {
                     <span
                       aria-hidden="true"
                       className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
-                      style={{ backgroundColor: CATEGORY_DOTS[i % CATEGORY_DOTS.length] }}
+                      style={{
+                        backgroundColor:
+                          CATEGORY_DOTS[categoryIndex(c.value) % CATEGORY_DOTS.length],
+                      }}
                     />
                     <span className="text-sm text-charcoal">{c.value}</span>
                     <span className="text-xs text-text-muted ml-auto">{c.count}</span>
@@ -459,6 +470,7 @@ function ResourcesContent() {
                     title={item.title}
                     purpose={item.purpose || ""}
                     format={item.format || "Link"}
+                    category={item.category}
                     grade_band={item.grade_band || "3-8"}
                     skill={item.skill || "General"}
                     youtube_id={item.youtube_id || ""}
