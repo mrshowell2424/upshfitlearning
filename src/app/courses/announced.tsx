@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useAuth } from '@/providers/AuthProvider'
+import { Staircase } from '@/components/shared/BrandMarks'
 import { CATEGORIES, COURSES, type CourseCategory } from './courses-data'
 
 const BUTTON =
@@ -31,17 +32,33 @@ const toneFor = (category: CourseCategory) =>
  * The Google Classroom link is All-Access only, so it's rendered for members and
  * replaced with a plans prompt for everyone else.
  */
-function ClassroomAccess({ url }: { url: string }) {
+function ClassroomAccess({ url, ink }: { url: string; ink: string }) {
   const { isPremium, isLoading } = useAuth()
 
   if (isLoading) {
-    return <div className="h-11 rounded-lg bg-gray-100 animate-pulse" aria-hidden="true" />
+    return <div className="h-11 rounded-lg bg-white/70 animate-pulse" aria-hidden="true" />
   }
 
+  /**
+   * Signed out, this link is the same on all thirteen cards: the same words
+   * to the same page. Drawn as a full-width outlined button it became the
+   * heaviest thing in the grid, repeated thirteen times, which buried the
+   * titles -- the one thing that differs between the cards. That is the
+   * mistake HowItWorks was pulled out of the cards to fix, committed again
+   * one element lower down.
+   *
+   * So it stays, because it is how a teacher signs up, but quietly: a text
+   * link in the card's own ink. min-h-[44px] keeps the touch target even
+   * though the text no longer fills a box.
+   */
   if (!isPremium) {
     return (
-      <a href="/auth/signup" className={`${BUTTON} border border-border-strong text-charcoal hover:bg-gray-050`}>
+      <a
+        href="/auth/signup"
+        className={`inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold ${ink} underline underline-offset-4 decoration-1 hover:decoration-2`}
+      >
         Create a free account to join
+        <span aria-hidden="true">→</span>
       </a>
     )
   }
@@ -166,6 +183,16 @@ export function AnnouncedCourses() {
               </label>
             ))}
           </div>
+
+          {/*
+            Five filters against a grid thirteen cards tall leaves most of this
+            column empty on a desktop. The kit's staircase is what goes in the
+            corner of an empty space, and its four colours are the four the
+            dots above are drawn from, so it reads as the legend it nearly is.
+            Hidden below lg, where the sidebar is a short row and there is no
+            empty space to fill.
+          */}
+          <Staircase className="hidden lg:flex mt-10" />
         </aside>
 
         {/* Course grid */}
@@ -177,35 +204,52 @@ export function AnnouncedCourses() {
             {active !== 'All' ? ` in ${active}` : ''}
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          {/*
+            items-start, so a card is as tall as what is in it.
+
+            Stretched to the row, a one-line title like "Positive Perks" left
+            a hole between the title and the link with nothing to put in it,
+            because no course here has a blurb yet. Ragged bottoms are the
+            better trade: the gap between cards reads as layout, the gap
+            inside one reads as something that failed to load. When the
+            blurbs land this can go back to stretching.
+          */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-start">
             {visible.map(course => {
               const tone = toneFor(course.category)
               return (
+              /*
+                The card carries its track's wash rather than white, so the
+                grid is colour-coded at a glance and matches the dot in the
+                sidebar without needing a legend. The chips then go white on
+                the wash, the reverse of what they were on a white card --
+                same two colours, swapped, so nothing new was introduced.
+
+                This also fixes the hole in the middle of a short card. Every
+                course here is missing its blurb, so a card is a title and a
+                gap; on white that gap read as something failing to load,
+                and on a wash it reads as space.
+              */
               <article
                 key={course.title}
-                className="flex flex-col rounded-3xl border border-hairline bg-white p-6 transition-transform hover:-translate-y-1"
+                className={`flex flex-col rounded-3xl border border-white ${tone.wash} p-6 transition-transform hover:-translate-y-1`}
               >
-                <span
-                  aria-hidden="true"
-                  className="mb-4 block h-1.5 w-12 rounded-full"
-                  style={{ backgroundColor: tone.soft }}
-                />
                 <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className={`inline-flex items-center rounded-full ${tone.wash} px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${tone.ink}`}>
+                  <span className={`inline-flex items-center rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${tone.ink}`}>
                     {course.category}
                   </span>
                   {course.gradCredit && (
-                    <span className="inline-flex items-center rounded-full bg-wash-teal px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-teal-ink">
+                    <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-teal-ink">
                       Grad credit
                     </span>
                   )}
                   {course.status && (
                     <span
                       // White on brand amber is 1.80:1, the worst ratio on
-                      // the site. The chip keeps the amber; the text goes to
-                      // the ink of the same hue on a pale wash of it.
-                      className="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em]"
-                      style={{ backgroundColor: '#FFF3DE', color: 'var(--color-amber-ink)' }}
+                      // the site. The chip keeps the amber ink and sits on
+                      // white, which every other chip on this card does too.
+                      className="inline-flex items-center rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em]"
+                      style={{ color: 'var(--color-amber-ink)' }}
                     >
                       {course.status}
                     </span>
@@ -222,8 +266,8 @@ export function AnnouncedCourses() {
                   <p className="text-sm text-text-body leading-relaxed mb-4">{course.blurb}</p>
                 )}
 
-                <div className="mt-auto pt-4">
-                  <ClassroomAccess url={course.classroomUrl} />
+                <div className="pt-1">
+                  <ClassroomAccess url={course.classroomUrl} ink={tone.ink} />
                 </div>
               </article>
               )
