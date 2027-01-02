@@ -11,6 +11,13 @@
  * worse failure than a slightly stale count. Update them when the underlying
  * content changes — `bun run scripts/seed-standards-*.ts` reports the totals,
  * and /api/health shows both counts on demand.
+ *
+ * `bun run check:totals` compares both against the live sheet and database and
+ * prints the line to change. It is in `check:db` rather than `check`, because
+ * it needs the network and DATABASE_URL and `check` runs offline. Run it after
+ * adding to the sheet: the constant is a published claim, and a stale one is
+ * visible — the library hero counts the sheet live while the sign-in panel
+ * reads this file, so the two sat on one screen disagreeing by 22.
  */
 
 /**
