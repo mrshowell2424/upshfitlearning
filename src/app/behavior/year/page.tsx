@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ogCard, twitterCard } from "@/lib/constants/metadata";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
-import { EF_YEAR, blockForWeek } from "../ef-weeks";
+import { EF_YEAR, blockForWeek, efTone } from "../ef-weeks";
 import { EF_MEANING, type EFKey } from "../signals";
 
 /**
@@ -70,9 +70,15 @@ const reading: React.CSSProperties = {
   lineHeight: 1.6,
 };
 
-/** The four ramp darks, cycled, so neighbouring blocks never share a colour. */
-const RAMP = [BRAND.tealDark, BRAND.lavenderDark, BRAND.coralDark, BRAND.pinkDark];
-const inkFor = (i: number) => RAMP[i % RAMP.length];
+/** The ramp dark for a block, from the same shared tone as its wash. */
+const inkFor = (i: number) => efTone(i).ink;
+
+/**
+ * The wash and the soft colour come from efTone in ef-weeks, which the
+ * behavior page reads too, so a skill is one colour on both pages.
+ */
+const washFor = (i: number) => efTone(i).wash;
+const softFor = (i: number) => efTone(i).soft;
 
 /** First and last week of a block, read off the span it already carries. */
 function span(weeks: string): [number, number] {
@@ -148,23 +154,39 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
 
             {/* ---------- the year, as a strip ---------- */}
             <p style={{ ...label, margin: "0 0 8px" }}>The year</p>
+            {/*
+              Each segment shows its place in the eleven, not an emoji. The
+              kit's line is "No emoji in finished designs", and these were
+              carrying the whole label: a segment held one picture and no
+              text, so taking the emoji out without putting something back
+              would have left eleven blank boxes to choose between.
+
+              The number is what the card below already calls it -- "skill 4
+              of 11" -- so the strip and the card now say the same thing. An
+              unpicked segment takes its own wash and ink, which is how the
+              strip reads as a year of distinct blocks rather than a row of
+              empty outlines. title= still carries the name and the weeks.
+            */}
             <div style={{ display: "flex", gap: 3, margin: "0 0 10px" }}>
-              {EF_YEAR.map((b) => {
+              {EF_YEAR.map((b, i) => {
                 const [f, t] = span(b.weeks);
                 const on = b.key === block.key;
+                const segInk = inkFor(i);
                 return (
                   <Link
                     key={b.key}
                     href={`/behavior/year?s=${b.key}`}
                     title={`${b.name} · ${b.weeks}`}
+                    aria-label={`${b.name}, ${b.weeks}`}
+                    aria-current={on ? "true" : undefined}
                     style={{
                       flexGrow: t - f + 1,
                       flexBasis: 0,
                       height: 34,
                       borderRadius: 7,
-                      background: on ? ink : BRAND.white,
-                      border: `1.5px solid ${on ? ink : BRAND.line}`,
-                      color: on ? BRAND.white : BRAND.mid,
+                      background: on ? segInk : washFor(i),
+                      border: `1.5px solid ${on ? segInk : "#FFFFFF"}`,
+                      color: on ? BRAND.white : segInk,
                       textDecoration: "none",
                       display: "flex",
                       alignItems: "center",
@@ -173,7 +195,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
                       fontWeight: 800,
                     }}
                   >
-                    {b.icon}
+                    {i + 1}
                   </Link>
                 );
               })}
@@ -271,7 +293,19 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
                   lineHeight: 1.15,
                 }}
               >
-                <span style={{ marginRight: 10 }}>{block.icon}</span>
+                {/* The same dot the behavior page puts on this skill's chip. */}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    display: "inline-block",
+                    width: 12,
+                    height: 12,
+                    borderRadius: 999,
+                    background: softFor(index),
+                    marginRight: 11,
+                    verticalAlign: "middle",
+                  }}
+                />
                 {block.name}
               </h2>
               <p style={{ ...reading, color: BRAND.mid, margin: "0 0 18px" }}>

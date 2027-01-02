@@ -18,6 +18,33 @@
  * one. The lessons themselves are ours.
  */
 
+/**
+ * One colour per skill, by position in EF_YEAR, shared by every page that
+ * draws them.
+ *
+ * It lives here rather than on either page because both of them draw the
+ * same eleven skills: the chip row on /behavior and the year strip and
+ * heading on /behavior/year. When each page kept its own ramp, Task
+ * initiation was coral in one place and teal in the other, which makes the
+ * colour decoration rather than identification -- the one job it has.
+ *
+ * Four colours against eleven skills repeat, and that is fine: the number
+ * beside them says which is which. The order is the ramp the year page
+ * already used, so the page with the most colour on it did not change.
+ */
+const EF_TONES = [
+  { soft: "#89BECF", wash: "#F0F6F9", ink: "#345561" },
+  { soft: "#B19FDB", wash: "#F5F2FA", ink: "#4E4168" },
+  { soft: "#EC9388", wash: "#FCF1F0", ink: "#733A32" },
+  { soft: "#DE8FAD", wash: "#FBF0F4", ink: "#6A374A" },
+] as const;
+
+export type EFTone = (typeof EF_TONES)[number];
+
+/** The tone for the skill at this position in EF_YEAR. */
+export const efTone = (i: number): EFTone =>
+  EF_TONES[((i % EF_TONES.length) + EF_TONES.length) % EF_TONES.length];
+
 export interface EFDay {
   day: string;
   text: string;
@@ -29,7 +56,6 @@ export interface EFBlock {
   name: string;
   /** The weeks of a 36-week year this block covers. */
   weeks: string;
-  icon: string;
   /** What the class can say about itself by the end. */
   ican: string;
   /** The one thing that goes on the wall and stays there. */
@@ -45,7 +71,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "initiation",
     name: "Task initiation",
     weeks: "Weeks 1–4",
-    icon: "🚦",
     ican: "I can start without being asked twice.",
     tool: "A start step written on the board before every task.",
     home: "Ask what the first step is, not whether they have started.",
@@ -61,7 +86,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "working",
     name: "Working memory",
     weeks: "Weeks 5–8",
-    icon: "🧠",
     ican: "I can hold a direction long enough to do it.",
     tool: "Steps stay visible until the task is finished. Nothing is given by voice alone.",
     home: "Give one instruction, then wait. Two at once is one too many on a tired day.",
@@ -77,7 +101,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "planning",
     name: "Planning & prioritizing",
     weeks: "Weeks 9–12",
-    icon: "🗺️",
     ican: "I can decide what comes first.",
     tool: "Any task over three steps gets the steps listed before it is begun.",
     home: "Ask what they are doing first tonight, and why that one.",
@@ -93,7 +116,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "attention",
     name: "Sustained attention",
     weeks: "Weeks 13–16",
-    icon: "🎯",
     ican: "I can keep going after it stops being interesting.",
     tool: "A visible timer, and work in blocks the class agreed to.",
     home: "Agree a length before they begin, not a finish line they cannot see.",
@@ -109,7 +131,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "emotional",
     name: "Emotional control",
     weeks: "Weeks 17–20",
-    icon: "🌡️",
     ican: "I can notice I am getting upset before it is too late.",
     tool: "A signal every student can use, taught on a calm day.",
     home: "Ask what their early sign is. Hot face, tight hands, loud voice. Name it, do not fix it.",
@@ -125,7 +146,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "inhibition",
     name: "Response inhibition",
     weeks: "Weeks 21–23",
-    icon: "✋",
     ican: "I can wait before I answer.",
     tool: "Wait time. Nobody answers until the whole class has had five seconds.",
     home: "Count to five before you answer them, too. They will notice.",
@@ -141,7 +161,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "flexibility",
     name: "Flexibility",
     weeks: "Weeks 24–26",
-    icon: "🔀",
     ican: "I can change plan when the plan stops working.",
     tool: "A named moment in each task where changing approach is allowed.",
     home: "When something goes wrong, ask what else they could try before you suggest anything.",
@@ -157,7 +176,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "organization",
     name: "Organization",
     weeks: "Weeks 27–29",
-    icon: "🗂️",
     ican: "I can find what I need without looking for it.",
     tool: "One place for the thing that matters today, checked at a transition that already happens.",
     home: "Build one routine, not a system. Same pocket, same time, every day.",
@@ -173,7 +191,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "time",
     name: "Time management",
     weeks: "Weeks 30–32",
-    icon: "⏳",
     ican: "I can tell how long something will really take.",
     tool: "Guess the minutes before the task, write the real number after.",
     home: "Ask for a guess before, and the real answer after. Children are not bad at time, they are unpracticed.",
@@ -189,7 +206,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "persistence",
     name: "Goal-directed persistence",
     weeks: "Weeks 33–34",
-    icon: "🧗",
     ican: "I can keep going when the reward is not today.",
     tool: "A visible run of small wins toward one thing that takes weeks.",
     home: "Point at what is already done, not at what is left.",
@@ -205,7 +221,6 @@ export const EF_YEAR: EFBlock[] = [
     key: "metacognition",
     name: "Metacognition",
     weeks: "Weeks 35–36",
-    icon: "🪞",
     ican: "I can tell how my own thinking is going.",
     tool: "One question at the end of a task: what worked, what did not.",
     home: "Ask what they would do differently, not how it went.",

@@ -3,7 +3,7 @@ import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import { ChevronField, ColorBar } from "@/components/shared/BrandMarks";
 import { SIGNALS, EF, EF_MEANING, strategyIndex, type EFKey, type Signal } from "./signals";
-import { EF_YEAR } from "./ef-weeks";
+import { EF_YEAR, efTone } from "./ef-weeks";
 
 /**
  * Behavior Strategies — start from what you can see.
@@ -619,15 +619,16 @@ function YearCard() {
         {`All ${EF_YEAR.length} skills named on this page, taught across ${weeks} weeks at two minutes a day — five lessons a week, an I-can statement the class ends up saying, and something to send home. →`}
       </p>
       {/*
-        A dot in the kit's colours, not the emoji EFBlock.icon carries.
-        The brand kit has one line on this -- "No emoji in finished designs"
-        -- and eleven of them in a row was the loudest thing on a page whose
+        A dot in the skill's own colour. Each chip carried an emoji here,
+        and the brand kit has one line on that -- "No emoji in finished
+        designs" -- so eleven in a row was the loudest thing on a page whose
         whole manner is quiet. The dot does the same job of giving the eye
-        something to land on per chip, in colours the rest of the page
-        already uses, and it cycles in logo order so the row reads as one
-        set rather than eleven unrelated pictures.
+        somewhere to land per chip, without eleven unrelated pictures.
 
-        EF_YEAR.icon is untouched and /behavior/year still renders it.
+        The colour comes from efTone in ef-weeks rather than this page's own
+        TONES, because /behavior/year draws these same eleven skills. Keyed
+        to each page's own ramp, Task initiation was coral here and teal
+        there, which makes the colour decoration rather than identification.
       */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         {EF_YEAR.map((bk, i) => (
@@ -640,7 +641,7 @@ function YearCard() {
               fontSize: 12,
               fontWeight: 700,
               color: BRAND.ink,
-              background: toneAt(i).wash,
+              background: efTone(i).wash,
               border: "1px solid #FFFFFF",
               borderRadius: 999,
               padding: "4px 11px",
@@ -653,7 +654,7 @@ function YearCard() {
                 width: 7,
                 height: 7,
                 borderRadius: 999,
-                background: toneAt(i).soft,
+                background: efTone(i).soft,
                 flexShrink: 0,
               }}
             />
