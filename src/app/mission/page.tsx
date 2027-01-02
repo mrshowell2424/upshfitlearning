@@ -4,6 +4,18 @@ import Footer from "@/components/shared/Footer";
 import { BELIEFS } from "@/lib/constants/org";
 
 /**
+ * The kit's four, in logo order. Kept in step with the About page, which
+ * renders the same four beliefs: they are the same list in the same order,
+ * so belief three is lavender on both pages.
+ */
+const BELIEF_TONES = [
+  { dot: "#EC9388", wash: "bg-wash-coral" },
+  { dot: "#DE8FAD", wash: "bg-wash-pink" },
+  { dot: "#B19FDB", wash: "bg-wash-lavender" },
+  { dot: "#89BECF", wash: "bg-wash-teal" },
+] as const;
+
+/**
  * Why Upshift Learning exists.
  *
  * Carried over from upshiftlearning.org, which was a second site saying who
@@ -72,16 +84,22 @@ export default function MissionPage() {
             <h2 className="text-2xl md:text-3xl font-bold text-charcoal mb-8">
               Built on beliefs that drive real change.
             </h2>
+            {/* A wash per belief where an emoji used to sit. See BELIEFS. */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {BELIEFS.map((b) => (
-                <div key={b.name} className="bg-white border border-hairline rounded-2xl p-6">
-                  <div className="text-3xl mb-3" aria-hidden="true">
-                    {b.icon}
+              {BELIEFS.map((b, i) => {
+                const tone = BELIEF_TONES[i % BELIEF_TONES.length];
+                return (
+                  <div key={b.name} className={`border border-white rounded-2xl p-6 ${tone.wash}`}>
+                    <span
+                      aria-hidden="true"
+                      className="mb-4 block h-1.5 w-10 rounded-full"
+                      style={{ backgroundColor: tone.dot }}
+                    />
+                    <h3 className="text-lg font-bold text-charcoal mb-2">{b.name}</h3>
+                    <p className="text-sm text-text-body leading-relaxed">{b.blurb}</p>
                   </div>
-                  <h3 className="text-lg font-bold text-charcoal mb-2">{b.name}</h3>
-                  <p className="text-sm text-text-body leading-relaxed">{b.blurb}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

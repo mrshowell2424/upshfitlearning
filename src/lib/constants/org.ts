@@ -101,25 +101,29 @@ export const SERVICES = [
   },
 ] as const
 
-/** The four beliefs, as both the About and Mission pages state them. */
+/**
+ * The four beliefs, as both the About and Mission pages state them.
+ *
+ * Each carried an emoji, and the brand kit has one line on that: "No emoji
+ * in finished designs." Both pages now give a belief its own wash from the
+ * kit's four, in logo order, which is a colour per belief the way the emoji
+ * was a picture per belief -- and the order is the order they are written
+ * in here, so the two pages cannot drift apart.
+ */
 export const BELIEFS = [
   {
-    icon: "🚀",
     name: "Innovation with Purpose",
     blurb: "Ethical, intentional, learner-centered use of tools and technology.",
   },
   {
-    icon: "🤝",
     name: "Community + Belonging",
     blurb: "Safe spaces, global teamwork, and ongoing support for all learners.",
   },
   {
-    icon: "🧠",
     name: "Intentional Learning Design",
     blurb: "Project-based learning, visible thinking, and strategy that leads the way.",
   },
   {
-    icon: "⚡",
     name: "Learning for Impact",
     blurb: "Owning your story, building your brand, and pushing past self-doubt.",
   },

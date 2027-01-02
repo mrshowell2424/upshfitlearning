@@ -4,7 +4,16 @@ import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import { RESOURCE_TOTAL, STANDARD_TOTAL } from "@/lib/constants/totals";
 import OrgDetails from "@/components/shared/OrgDetails";
+import { ChevronField, ColorBar } from "@/components/shared/BrandMarks";
 import { BELIEFS, DIFFERENCE, ORG, TEAM, TESTIMONIALS } from "@/lib/constants/org";
+
+/** The kit's four, in logo order, for the lists this page colours by position. */
+const BELIEF_TONES = [
+  { dot: "#EC9388", wash: "bg-wash-coral" },
+  { dot: "#DE8FAD", wash: "bg-wash-pink" },
+  { dot: "#B19FDB", wash: "bg-wash-lavender" },
+  { dot: "#89BECF", wash: "bg-wash-teal" },
+] as const;
 
 /**
  * Who is behind this.
@@ -51,16 +60,23 @@ export default function AboutPage() {
       <Header />
 
       <main id="main" tabIndex={-1} className="flex-1">
-        {/* Hero */}
-        <section className="px-5 md:px-8 py-14 md:py-20 border-b border-hairline bg-gradient-to-br from-gray-050 to-white">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] gap-10 md:gap-12 items-center">
+        {/*
+          Hero. The wash gradient and chevrons the rest of the site opens on;
+          this was grey-to-white, which is the one backdrop on the site that
+          belongs to no colour at all.
+        */}
+        <section className="relative overflow-hidden px-5 md:px-8 py-14 md:py-20 bg-[linear-gradient(135deg,#FCF1F0_0%,#FBF0F4_30%,#F5F2FA_64%,#F0F6F9_100%)]">
+          <ChevronField className="hidden xl:block absolute -left-28 -bottom-36 w-[290px] h-[290px]" opacity={0.22} />
+
+          <div className="relative max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] gap-10 md:gap-12 items-center">
             <div className="order-2 md:order-1">
               <p
-                className="text-[13px] font-bold uppercase tracking-[0.16em] mb-4"
+                className="text-[13px] font-bold uppercase tracking-[0.16em] mb-3"
                 style={{ color: "var(--color-teal-ink)" }}
               >
                 The person behind Upshift
               </p>
+              <ColorBar className="mb-5" />
               <h1 className="text-[34px] md:text-[46px] font-bold text-charcoal leading-[1.08] mb-4">
                 Stephanie Howell
               </h1>
@@ -75,17 +91,21 @@ export default function AboutPage() {
             </div>
 
             {/*
-              The cut-out sits on the brand palette rather than the gradient it
-              arrived on, so the backdrop echoing the four-chevron mark reads as
-              deliberate instead of coincidental. Priority, because it is the
-              largest thing above the fold on this page.
+              The cut-out sits on the four chevron colours, so the backdrop
+              echoing the mark reads as deliberate instead of coincidental.
+              Priority, because it is the largest thing above the fold.
+
+              These are the kit's measured soft set. The gradient here used
+              four colours close to them but in none of the kit's sets, and
+              at the strength it carried it would now vanish into the wash
+              behind it -- a pale ring on a pale panel.
             */}
             <div className="order-1 md:order-2 justify-self-center">
               <div
-                className="relative w-[240px] h-[240px] md:w-[300px] md:h-[300px] rounded-full overflow-hidden"
+                className="relative w-[240px] h-[240px] md:w-[300px] md:h-[300px] rounded-full overflow-hidden ring-4 ring-white"
                 style={{
                   background:
-                    "linear-gradient(150deg, rgba(228,102,75,0.22) 0%, rgba(196,80,124,0.20) 35%, rgba(122,94,192,0.20) 68%, rgba(79,157,181,0.22) 100%)",
+                    "linear-gradient(150deg, #EC9388 0%, #DE8FAD 35%, #B19FDB 68%, #89BECF 100%)",
                 }}
               >
                 <Image
@@ -154,7 +174,7 @@ export default function AboutPage() {
                 href={BOOK.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-xl bg-charcoal px-6 py-3 font-semibold text-white hover:bg-charcoal/90 transition-colors mt-6"
+                className="inline-flex items-center justify-center rounded-xl bg-coral-ink px-6 py-3 font-semibold text-white hover:bg-coral-ink-press transition-colors mt-6"
               >
                 Find it on Amazon
               </a>
@@ -214,11 +234,11 @@ export default function AboutPage() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {TEAM.map((t) => (
-                <div key={t.name} className="bg-white border border-hairline rounded-2xl p-6">
+              {TEAM.map((t, i) => (
+                <div key={t.name} className={`border border-white rounded-2xl p-6 ${BELIEF_TONES[i % BELIEF_TONES.length].wash}`}>
                   <div
                     aria-hidden="true"
-                    className="w-10 h-10 rounded-full bg-gray-050 border border-hairline flex items-center justify-center font-bold text-charcoal mb-3"
+                    className="w-10 h-10 rounded-full bg-white flex items-center justify-center font-bold text-charcoal mb-3"
                   >
                     {t.initial}
                   </div>
@@ -241,16 +261,27 @@ export default function AboutPage() {
             <h2 className="text-2xl md:text-3xl font-bold text-charcoal mb-8">
               Built on beliefs that drive real change.
             </h2>
+            {/*
+              A wash per belief, in logo order, where an emoji used to sit.
+              The kit's line is "No emoji in finished designs", and four
+              pictures at 3xl were carrying more weight than the four
+              sentences beside them.
+            */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {BELIEFS.map((b) => (
-                <div key={b.name} className="border border-hairline rounded-2xl p-6">
-                  <div className="text-3xl mb-3" aria-hidden="true">
-                    {b.icon}
+              {BELIEFS.map((b, i) => {
+                const tone = BELIEF_TONES[i % BELIEF_TONES.length];
+                return (
+                  <div key={b.name} className={`border border-white rounded-2xl p-6 ${tone.wash}`}>
+                    <span
+                      aria-hidden="true"
+                      className="mb-4 block h-1.5 w-10 rounded-full"
+                      style={{ backgroundColor: tone.dot }}
+                    />
+                    <h3 className="text-lg font-bold text-charcoal mb-2">{b.name}</h3>
+                    <p className="text-sm text-text-body leading-relaxed">{b.blurb}</p>
                   </div>
-                  <h3 className="text-lg font-bold text-charcoal mb-2">{b.name}</h3>
-                  <p className="text-sm text-text-body leading-relaxed">{b.blurb}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -289,10 +320,10 @@ export default function AboutPage() {
               Real words from real people.
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {TESTIMONIALS.map((t) => (
+              {TESTIMONIALS.map((t, i) => (
                 <figure
                   key={t.who}
-                  className="bg-white border border-hairline rounded-2xl p-6 flex flex-col gap-4"
+                  className={`border border-white rounded-2xl p-6 flex flex-col gap-4 ${BELIEF_TONES[i % BELIEF_TONES.length].wash}`}
                 >
                   <blockquote className="text-[15.5px] text-charcoal leading-relaxed">
                     &ldquo;{t.quote}&rdquo;
