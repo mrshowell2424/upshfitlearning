@@ -546,16 +546,33 @@ function WhatYouGet() {
         executive function skill, that skill is the thing to work on — not the behaviors one at a
         time — and the page says so.
       </p>
+      {/*
+        Four parts, four washes, in logo order -- these are fixed positions
+        rather than picks, so colouring them by index collides with nothing.
+        The numbered tone is what the picked signals below already do, said
+        once up here before a teacher meets it as a live control.
+      */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(255px, 1fr))", gap: 10 }}>
-        {parts.map(([h, t], i) => (
-          <div key={h} style={{ border: `1px solid ${BRAND.line}`, borderRadius: 12, padding: "12px 14px" }}>
-            <p style={{ ...label, margin: "0 0 4px", fontSize: 10, color: BRAND.soft }}>{i + 1}</p>
-            <p style={{ fontFamily: "Poppins, sans-serif", fontSize: 14.5, fontWeight: 800, margin: "0 0 3px" }}>
-              {h}
-            </p>
-            <p style={{ fontSize: 14, lineHeight: 1.55, color: BRAND.mid, margin: 0 }}>{t}</p>
-          </div>
-        ))}
+        {parts.map(([h, t], i) => {
+          const tone = toneAt(i);
+          return (
+            <div
+              key={h}
+              style={{
+                background: tone.wash,
+                border: "1px solid #FFFFFF",
+                borderRadius: 12,
+                padding: "12px 14px",
+              }}
+            >
+              <p style={{ ...label, margin: "0 0 4px", fontSize: 10, color: tone.ink }}>{i + 1}</p>
+              <p style={{ fontFamily: "Poppins, sans-serif", fontSize: 14.5, fontWeight: 800, margin: "0 0 3px" }}>
+                {h}
+              </p>
+              <p style={{ fontSize: 14, lineHeight: 1.55, color: BRAND.mid, margin: 0 }}>{t}</p>
+            </div>
+          );
+        })}
       </div>
       {/* The instruction sits at the foot of the card, under the fourth
           part, because that is where the eye is when it has finished
@@ -601,23 +618,45 @@ function YearCard() {
       <p style={{ margin: "0 0 14px", fontSize: 15, color: BRAND.mid, lineHeight: 1.6, maxWidth: "62ch" }}>
         {`All ${EF_YEAR.length} skills named on this page, taught across ${weeks} weeks at two minutes a day — five lessons a week, an I-can statement the class ends up saying, and something to send home. →`}
       </p>
+      {/*
+        A dot in the kit's colours, not the emoji EFBlock.icon carries.
+        The brand kit has one line on this -- "No emoji in finished designs"
+        -- and eleven of them in a row was the loudest thing on a page whose
+        whole manner is quiet. The dot does the same job of giving the eye
+        something to land on per chip, in colours the rest of the page
+        already uses, and it cycles in logo order so the row reads as one
+        set rather than eleven unrelated pictures.
+
+        EF_YEAR.icon is untouched and /behavior/year still renders it.
+      */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-        {EF_YEAR.map((bk) => (
+        {EF_YEAR.map((bk, i) => (
           <span
             key={bk.key}
             style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
               fontSize: 12,
               fontWeight: 700,
               color: BRAND.ink,
-              border: `1px solid ${BRAND.line}`,
+              background: toneAt(i).wash,
+              border: "1px solid #FFFFFF",
               borderRadius: 999,
-              padding: "4px 10px",
+              padding: "4px 11px",
               whiteSpace: "nowrap",
             }}
           >
-            <span aria-hidden="true" style={{ marginRight: 5 }}>
-              {bk.icon}
-            </span>
+            <span
+              aria-hidden="true"
+              style={{
+                width: 7,
+                height: 7,
+                borderRadius: 999,
+                background: toneAt(i).soft,
+                flexShrink: 0,
+              }}
+            />
             {bk.name}
           </span>
         ))}
