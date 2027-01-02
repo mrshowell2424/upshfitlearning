@@ -10,7 +10,7 @@ import { ChevronField, ColorBar, Highlight, Staircase } from '@/components/share
 import { isStandardCode, standardHref } from '@/lib/utils/standards'
 import { RESOURCE_TOTAL, STANDARD_TOTAL } from '@/lib/constants/totals'
 import { PRINCIPLES } from '@/lib/constants/learning-science'
-import { IMPACT, ORG, SERVICES } from '@/lib/constants/org'
+import { IMPACT, ORG, SERVICES, serviceTone } from '@/lib/constants/org'
 import HUB from '@/../scripts/reading-hub-counts.json'
 
 /**
@@ -365,13 +365,19 @@ export default function Home() {
             </div>
 
             <div className="flex flex-wrap gap-2 mb-8">
-              {SERVICES.map((s) => (
+              {SERVICES.map((s, i) => (
                 <Link
                   key={s.name}
                   href="/services"
                   className="inline-flex items-center gap-2 min-h-[44px] px-4 bg-white border border-hairline rounded-full text-sm font-semibold text-charcoal hover:border-charcoal transition-colors"
                 >
-                  <span aria-hidden="true">{s.icon}</span>
+                  {/* The same colour this service's card carries on
+                      /services, so the pill and the card are one thing. */}
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 flex-shrink-0 rounded-full"
+                    style={{ backgroundColor: serviceTone(i).dot }}
+                  />
                   {s.name}
                 </Link>
               ))}

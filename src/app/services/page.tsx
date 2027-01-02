@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
-import { SERVICES } from "@/lib/constants/org";
+import { SERVICES, serviceTone } from "@/lib/constants/org";
 
 /**
  * What Upshift Learning offers, beyond what a teacher can download here.
@@ -36,14 +36,17 @@ export default function ServicesPage() {
 
         <section className="px-5 md:px-8 py-14 md:py-20">
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SERVICES.map((s) => (
+            {SERVICES.map((s, i) => (
               <div
                 key={s.name}
-                className="bg-white border border-hairline rounded-2xl p-6 flex flex-col gap-3 hover:border-charcoal transition-colors"
+                className={`border border-white rounded-2xl p-6 flex flex-col gap-3 transition-transform hover:-translate-y-1 ${serviceTone(i).wash}`}
               >
-                <div className="text-3xl" aria-hidden="true">
-                  {s.icon}
-                </div>
+                {/* A bar in the service's colour, where a 3xl emoji sat. */}
+                <span
+                  aria-hidden="true"
+                  className="block h-1.5 w-10 rounded-full"
+                  style={{ backgroundColor: serviceTone(i).dot }}
+                />
                 <h2 className="text-xl font-bold text-charcoal">{s.name}</h2>
                 <p className="text-sm text-text-body leading-relaxed">{s.blurb}</p>
                 <ul className="mt-1 flex flex-col gap-1.5">

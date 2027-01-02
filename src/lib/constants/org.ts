@@ -48,58 +48,78 @@ export const IMPACT = [
   { figure: "Global", label: "Communities across the world moving forward together" },
 ] as const
 
-/** What Upshift offers, as the services page states it. */
+/**
+ * What Upshift offers, as the services page states it.
+ *
+ * Each carried an emoji, dropped for the same reason as BELIEFS: the kit's
+ * line is "No emoji in finished designs". Use serviceTone below for the
+ * colour that replaced it. Seven services against four colours repeat, and
+ * the name beside each one says which is which.
+ */
 export const SERVICES = [
   {
-    icon: "🎯",
     name: "Workshops",
     blurb:
       "Hands-on, high-energy learning sessions designed to spark real change. We bring bold ideas and practical tools your team can use right away.",
     points: ["In-person or virtual", "Half-day, full-day, or multi-day", "Built for K–12 and corporate teams"],
   },
   {
-    icon: "🧭",
     name: "Coaching",
     blurb:
       "One-on-one or small group support that meets you where you are. We help educators and leaders grow with confidence — at their own pace.",
     points: ["Instructional coaching", "Leadership coaching", "AI integration support"],
   },
   {
-    icon: "🗺️",
     name: "Consulting",
     blurb:
       "Big-picture thinking for schools, districts, and organizations ready to level up. We help you build smarter systems and stronger teams.",
     points: ["Strategic planning", "Program design", "Organizational growth"],
   },
   {
-    icon: "💻",
     name: "Online Courses",
     blurb:
       "Learn on your own time with courses built around real needs. No fluff — just practical, flexible learning you can act on fast.",
     points: ["Self-paced modules", "K–12 and corporate tracks", "AI and instructional design topics"],
   },
   {
-    icon: "🎤",
     name: "Speaking",
     blurb:
       "Need an energizing voice for your next event? We bring fresh ideas, real stories, and a spark that gets people thinking and moving.",
     points: ["Keynotes", "Panel discussions", "Professional learning events"],
   },
   {
-    icon: "🛠️",
     name: "Custom Resources + Tools",
     blurb:
       "Got a specific need? We design custom tools, templates, and resources built around your goals and your learners.",
     points: ["Workshop materials", "Implementation guides", "Coaching tools and frameworks"],
   },
   {
-    icon: "🤖",
     name: "AI Integration Support",
     blurb:
       "We help schools and teams use AI in ways that are ethical, intentional, and learner-centered — so the tools work for people, not the other way around.",
     points: ["AI readiness planning", "Staff training and support", "Policy and practice guidance"],
   },
 ] as const
+
+/**
+ * One colour per service, by position, shared by both pages that draw them.
+ *
+ * /services gives each card a wash and a bar; the home page gives each pill
+ * a dot. Keyed to each page's own list they would have disagreed, and the
+ * colour is only worth having if Workshops is the same colour in both.
+ */
+const SERVICE_TONES = [
+  { dot: "#EC9388", wash: "bg-wash-coral" },
+  { dot: "#DE8FAD", wash: "bg-wash-pink" },
+  { dot: "#B19FDB", wash: "bg-wash-lavender" },
+  { dot: "#89BECF", wash: "bg-wash-teal" },
+] as const;
+
+export type ServiceTone = (typeof SERVICE_TONES)[number];
+
+/** The tone for the service at this position in SERVICES. */
+export const serviceTone = (i: number): ServiceTone =>
+  SERVICE_TONES[((i % SERVICE_TONES.length) + SERVICE_TONES.length) % SERVICE_TONES.length];
 
 /**
  * The four beliefs, as both the About and Mission pages state them.
