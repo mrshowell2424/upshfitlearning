@@ -13,8 +13,14 @@
  * and /api/health shows both counts on demand.
  */
 
-/** Resources in the library, from the Google Sheet. */
-export const RESOURCE_TOTAL = 2787
+/**
+ * Resources in the library, from the Google Sheet.
+ *
+ * Last checked against /api/health on 2027-01-02: 2809. It had read 2787,
+ * which the library's own hero contradicted on screen, because the hero
+ * counts what the sheet returns and this did not.
+ */
+export const RESOURCE_TOTAL = 2809
 
 /** Standards carrying a full unpack and lesson blueprint. */
 export const STANDARD_TOTAL = 355

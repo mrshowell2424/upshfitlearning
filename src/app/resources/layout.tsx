@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TITLE_TEMPLATE } from "@/lib/constants/metadata";
+import { RESOURCE_TOTAL } from "@/lib/constants/totals";
 
 /**
  * A 'use client' page cannot export metadata, so the title and description
@@ -13,8 +14,7 @@ export const metadata: Metadata = {
     default: "Resource library",
     template: TITLE_TEMPLATE,
   },
-  description:
-    "2,787 teacher resources - videos, lesson plans, anchor charts and more - searchable and filtered by access and category.",
+  description: `${RESOURCE_TOTAL.toLocaleString()} teacher resources - videos, lesson plans, anchor charts and more - searchable and filtered by access and category.`,
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
